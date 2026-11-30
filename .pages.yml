@@ -47,7 +47,9 @@ content:
 
           - name: fin
             label: Fin
-            description: Le même jour que le début (un événement qui passe minuit n'est pas affiché).
+            description: >-
+              Le même jour que le début (un événement qui passe minuit n'est pas affiché
+              dans la grille ; un événement spécial, lui, est quand même mis en avant).
             type: date
             required: true
             options:
@@ -112,6 +114,18 @@ content:
                   label: Important
                 - value: tres-important
                   label: Très important
+
+          # Choix de l'événement à mettre en avant : fr/special.js (partagé par l'accueil et l'agenda)
+          - name: special
+            label: Événement spécial
+            description: >-
+              Mis en avant par un cercle bleu sur la page d'accueil et un demi-cercle en
+              bas de l'agenda, jusqu'à la fin de l'événement (il reste aussi dans la grille).
+              Il peut tomber un week-end, finir après 21h ou durer plusieurs jours. S'il y a
+              plusieurs événements spéciaux à venir, c'est le plus bas de cette liste (le
+              dernier ajouté) qui est mis en avant.
+            type: boolean
+            default: false
 
           - name: quoi
             label: Quoi ?

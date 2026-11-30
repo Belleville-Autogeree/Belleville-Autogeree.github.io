@@ -1,0 +1,164 @@
+/* ==========================================================
+   ÉVÉNEMENT SPÉCIAL – styles partagés (accueil et agenda)
+   À charger après grain.css (le bruit) et couleurs.css (les
+   couleurs : --couleur-special, --couleur-picots-special…).
+
+   La même structure sur les deux pages :
+     .special            le lien (accueil) ou le bouton (agenda)
+       .special-picots   les pointes jaunes grainées, derrière
+       .special-disque   le disque bleu intense grainé
+       .special-texte    l'annonce (lecteurs d'écran) et le titre le long du bord (svg.special-courbe)
+
+   Chaque page règle, sur .special (voir home.css, agenda.css) :
+     --special-cx, --special-cy : centre du disque, dans la boîte des calques
+     --rayon-special            : rayon du disque
+   et place .special-texte. La longueur des pointes suit le rayon
+   (--proportion-picots, plus bas).
+   ========================================================== */
+
+/* Ces deux variables sont « déclarées » pour que le navigateur puisse
+   les animer en douceur (sinon, elles sauteraient d'une valeur à l'autre) :
+   le rayon (le disque grandit) et l'angle des picots (ils tournent). */
+@property --rayon-special {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 0px;
+}
+
+@property --rotation-picots {
+    syntax: "<angle>";
+    inherits: true;
+    initial-value: 0deg;
+}
+
+@keyframes tourner-picots {
+    to { --rotation-picots: 360deg; }
+}
+
+/* Longueur des picots, en proportion du rayon du disque (0.2 = 20 %).
+   Avec NB_PICOTS (special.js), elle donne la forme des triangles isocèles.
+   Utilisée aussi par home.css et agenda.css pour la place du cercle. */
+:root {
+    --proportion-picots: 0.2;
+}
+
+/* Les tailles comprennent les marges intérieures (l'accueil ne le fait pas par défaut) */
+.special,
+.special * {
+    box-sizing: border-box;
+}
+
+.special {
+    --duree-tour-survol: 6s;          /* un tour complet des picots, au survol */
+    --duree-tour-lent: 40s;           /* un tour complet, en continu (écrans sans survol) */
+    /* Les picots suivent le rayon : quand le disque grandit (survol sur l'accueil),
+       ils grandissent avec lui et gardent leur forme */
+    --longueur-picots: calc(var(--rayon-special) * var(--proportion-picots));
+    animation: tourner-picots var(--duree-tour-survol) linear infinite paused;
+}
+
+.special[hidden] {
+    display: none;
+}
+
+/* Au survol (ou atteint au clavier) : les picots tournent */
+.special:hover,
+.special:focus-visible {
+    animation-play-state: running;
+}
+
+/* Téléphone, tablette : pas de survol possible → rotation lente, en continu */
+@media (hover: none) {
+    .special {
+        animation-duration: var(--duree-tour-lent);
+        animation-play-state: running;
+    }
+}
+
+/* La personne a désactivé les animations dans son système : les picots ne tournent pas */
+@media (prefers-reduced-motion: reduce) {
+    .special {
+        animation: none;
+    }
+}
+
+/* Les deux calques couvrent toute leur boîte et sont découpés (clip-path).
+   Seule la découpe bouge (rotation, agrandissement), jamais le grain :
+   comme sur les autres disques du site. */
+.special-picots,
+.special-disque {
+    position: absolute;
+    inset: 0;
+    isolation: isolate;               /* le grain ne se mélange qu'avec la couleur du calque */
+    pointer-events: none;
+}
+
+/* Les picots : une étoile de pointes collées les unes aux autres, autour du disque.
+   Son contour (--forme-picots) est écrit par special.js. */
+.special-picots {
+    background-color: var(--couleur-picots-special);
+    clip-path: var(--forme-picots, circle(0));
+}
+
+.special-disque {
+    background-color: var(--couleur-special);
+    clip-path: circle(var(--rayon-special) at var(--special-cx) var(--special-cy));
+}
+
+/* Le grain : mêmes réglages que les disques de l'accueil
+   (jaune : lumière crue, contraste 0.8 ; bleu : incrustation, contraste 2.1) */
+.special-picots::before,
+.special-disque::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: var(--grain-image);
+    background-size: var(--grain-tile);
+    image-rendering: var(--grain-rendering);
+}
+
+.special-picots::before {
+    filter: contrast(0.8);
+    mix-blend-mode: hard-light;
+}
+
+.special-disque::before {
+    filter: contrast(2.1);
+    mix-blend-mode: overlay;
+}
+
+/* Le titre, écrit le long du bord du disque (comme les liens des autres cercles).
+   Le tracé et la taille du texte sont réglés dans le HTML et le CSS de chaque page ;
+   un titre trop long est rapetissé (puis coupé) par special.js. */
+.special-courbe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.special-courbe text {
+    fill: var(--couleur-texte-special);
+    text-anchor: middle;              /* startOffset = milieu du titre */
+}
+
+/* Disque d'une couleur claire (special.js ajoute la classe) : le jaune se lirait mal,
+   il reçoit un fin contour sombre, dessiné SOUS les lettres (paint-order) pour ne pas
+   les amincir. Sur le bleu ou une couleur foncée : pas de contour. */
+.special.sur-couleur-claire .special-courbe text {
+    stroke: var(--couleur-contour-titre-special);
+    stroke-width: 1.6px;              /* en unités du dessin du cercle (voir le viewBox de chaque page) */
+    stroke-linejoin: round;
+    paint-order: stroke;
+}
+
+/* « Événement spécial : titre, date » : lu par les lecteurs d'écran, invisible à l'écran */
+.special-annonce {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

@@ -163,6 +163,45 @@
       "debut": "2026-11-06T07:00",
       "fin": "2026-11-06T08:30",
       "type": "formation"
+    },
+    {
+      "titre": "Spécial déjà passé (ne doit jamais apparaître)",
+      "debut": "2026-11-06T09:00",
+      "fin": "2026-11-06T10:00",
+      "type": "reunion",
+      "special": true
+    },
+    {
+      "titre": "Fête de soutien du jeudi (spécial, mais pas le dernier de la liste)",
+      "debut": "2026-12-03T18:00",
+      "fin": "2026-12-03T20:30",
+      "sujets": [
+        "fr/sujets/rassemblement.json"
+      ],
+      "type": "moment-festif",
+      "special": true
+    },
+    {
+      "titre": "INVALIDE – spécial sans fin",
+      "debut": "2026-12-04T10:00",
+      "fin": "",
+      "type": "reunion",
+      "special": true
+    },
+    {
+      "titre": "Grande nuit de soutien à l'école occupée",
+      "debut": "2026-12-05T18:00",
+      "fin": "2026-12-06T02:00",
+      "sujets": [
+        "fr/sujets/occupation-ecole.json"
+      ],
+      "type": "moment-festif",
+      "importance": "tres-important",
+      "quoi": "Concerts, cantine, projections",
+      "qui": "Tout le monde",
+      "ou": "Cour d'entrée",
+      "description": "Événement spécial de test : un samedi, qui passe minuit. Il doit être mis en avant (dernier de la liste), même s'il n'a pas de place dans la grille.",
+      "special": true
     }
   ]
 }

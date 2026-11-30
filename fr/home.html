@@ -6,7 +6,13 @@
     <title>Accueil</title>
     <link href="./home.css" rel="stylesheet"/>
     <link rel="stylesheet" href="grain.css">
+    <!-- couleurs.css + special.css : l'événement spécial (couleurs et style partagés avec l'agenda) -->
+    <link rel="stylesheet" href="couleurs.css">
+    <link rel="stylesheet" href="special.css">
     <script src="grain.js" defer></script> <!-- optionnel -->
+    <!-- special.js (choix de l'événement spécial, partagé avec l'agenda) doit être chargé avant home.js -->
+    <script src="special.js" defer></script>
+    <script src="home.js" defer></script>
 </head>
 <body>
     <section class="grain-scene demo">
@@ -54,6 +60,28 @@
             </a>
         </svg>
 
+        <!-- Événement spécial : cercle bleu intense entouré de picots jaunes, au milieu à gauche.
+             Caché tant qu'aucun événement spécial n'est en cours ou à venir ; rempli par home.js
+             d'après calendar/agenda.json. Au clic : l'agenda s'ouvre sur l'événement.
+             Styles : special.css (partagé avec l'agenda) et home.css (taille, place). -->
+        <a class="special" id="special" href="calendar/agenda.html" hidden>
+            <span class="special-picots" aria-hidden="true"></span>
+            <span class="special-disque" aria-hidden="true"></span>
+            <span class="special-texte">
+                <!-- Lu par les lecteurs d'écran : « Événement spécial : titre, date » -->
+                <span class="special-annonce"></span>
+                <!-- Le titre, écrit le long du bord du disque (diamètre = 100 unités).
+                     Tracé : centre (50,50), rayon 38, parti du BAS et tournant par la gauche :
+                     0% = bas, 25% = gauche, 50% = haut, 75% = droite.
+                     data-part-max : le titre occupe au plus 75 % du tour (sinon il rapetisse). -->
+                <svg class="special-courbe" viewBox="0 0 100 100" aria-hidden="true">
+                    <defs>
+                        <path id="arc-special" d="M 50,88 A 38,38 0 1,1 50,12 A 38,38 0 1,1 50,88"/>
+                    </defs>
+                    <text data-part-max="0.75"><textPath href="#arc-special" startOffset="50%"></textPath></text>
+                </svg>
+            </span>
+        </a>
 
         <!-- ton contenu ici : il passe au-dessus des cercles -->
         <h1 class="titresite">Belleville Autogeree</h1>

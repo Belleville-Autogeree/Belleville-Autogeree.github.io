@@ -9,8 +9,12 @@
     <link rel="stylesheet" href="../grain.css">
     <!-- couleurs.css : la palette des sujets (couleur des cartes), partagée avec Ressources -->
     <link rel="stylesheet" href="../couleurs.css">
+    <!-- special.css : le demi-cercle de l'événement spécial (style partagé avec l'accueil) -->
+    <link rel="stylesheet" href="../special.css">
     <link rel="stylesheet" href="agenda.css">
     <script src="../grain.js" defer></script>
+    <!-- special.js (choix de l'événement spécial, partagé avec l'accueil) doit être chargé avant agenda.js -->
+    <script src="../special.js" defer></script>
     <!-- defer : le script s'exécute une fois le HTML lu, il trouve donc tous les éléments -->
     <script src="agenda.js" defer></script>
 </head>
@@ -79,12 +83,36 @@
         <div class="agenda-grille" id="agenda-grille"></div>
     </main>
 
+    <!-- Événement spécial : demi-cercle bleu intense à picots jaunes, en bas au centre.
+         Caché tant qu'aucun événement spécial n'est en cours ou à venir ; rempli par agenda.js.
+         Au clic : la popup de l'événement. Styles : special.css (partagé) et agenda.css. -->
+    <button type="button" class="special" id="special" hidden>
+        <span class="special-picots" aria-hidden="true"></span>
+        <span class="special-disque" aria-hidden="true"></span>
+        <span class="special-texte">
+            <!-- Lu par les lecteurs d'écran : « Événement spécial : titre, date » -->
+            <span class="special-annonce"></span>
+            <!-- Le titre, écrit le long de l'arc. La boîte fait 240 × 120 unités :
+                 disque de rayon 100 et picots de 20, centrés au milieu du bord bas (120,120).
+                 Tracé : arc de rayon 80, de la gauche vers la droite en passant par le haut
+                 (50% = en haut). data-part-max : le titre occupe au plus 90 % de l'arc. -->
+            <svg class="special-courbe" viewBox="0 0 240 120" aria-hidden="true">
+                <defs>
+                    <path id="arc-special" d="M 40,120 A 80,80 0 0,1 200,120"/>
+                </defs>
+                <text data-part-max="0.9"><textPath href="#arc-special" startOffset="50%"></textPath></text>
+            </svg>
+        </span>
+    </button>
+
     <!-- Popup d'un événement, remplie par agenda.js au clic sur une carte.
          Le <dialog> lui-même sert de fond : tout le contenu est dans .popup-contenu. -->
     <dialog class="popup" id="popup" aria-labelledby="popup-titre">
         <div class="popup-contenu">
             <button type="button" class="popup-fermer" id="popup-fermer"><span aria-hidden="true">×</span></button>
             <p class="popup-type" id="popup-type"></p>
+            <!-- « Événement spécial » (seulement si la case est cochée) -->
+            <p class="popup-special" id="popup-special" hidden></p>
             <!-- « Important » / « Très important » (rien pour un événement normal) -->
             <p class="popup-importance" id="popup-importance" hidden></p>
             <h2 class="popup-titre" id="popup-titre"></h2>

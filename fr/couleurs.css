@@ -19,4 +19,14 @@
     /* Texte posé sur un sujet de couleur foncée (cartes de l'agenda, filtre sélectionné).
        ⚠️ Même valeur que TEXTE_CLAIR dans sujets.mjs. */
     --couleur-texte-sur-sujet-fonce: #f5f9a3;
+
+    /* ÉVÉNEMENT SPÉCIAL (cercle de l'accueil, demi-cercle de l'agenda, voir special.css)
+       Le disque prend la couleur du PREMIER sujet de l'événement (comme sa carte dans
+       l'agenda). special.js la remplace alors directement sur le cercle. */
+    --couleur-special: #2b279f;          /* le disque d'un événement sans sujet : bleu intense */
+    --couleur-picots-special: #ffdd3e;   /* les picots autour : jaune soutenu (visible aussi sur le fond jaune de l'agenda) */
+    --couleur-texte-special: #f5f9a3;    /* titre écrit le long du disque : le jaune des titres des autres
+                                            cercles (« Ressources », « Accueil »…) */
+    --couleur-contour-titre-special: #2b1a1f; /* fin contour autour des lettres, seulement sur un
+                                                 sujet de couleur claire (pour que le jaune reste lisible) */
 }

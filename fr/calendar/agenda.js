@@ -57,6 +57,10 @@ const MODE_TEST = new URLSearchParams(location.search).has("test");
 // S'il manque, l'agenda s'affiche quand même, avec des cartes de couleur neutre.
 const FICHIER_SUJETS = "../sujets.json";
 
+// Arrivée depuis le cercle de l'accueil : agenda.html?special#2026-12-05
+// → la popup de l'événement spécial s'ouvre toute seule
+const PARAMETRE_SPECIAL = "special";
+
 /* ----------------------------------------------------------
    TEXTES DE L'INTERFACE – tout est regroupé ici.
    Pour l'anglais : ajouter une entrée "en-GB" et changer LANGUE.
@@ -83,6 +87,9 @@ const TEXTES = {
         fermer: "Fermer",
         // « lundi 9 novembre, 10h – 11h30 »
         dateEtHoraire: (jour, plage) => `${jour}, ${plage}`,
+        // Événement spécial sur plusieurs jours : « du samedi 5 décembre, 18h, au dimanche 6 décembre, 2h »
+        dateSurPlusieursJours: (jourDebut, heureDebut, jourFin, heureFin) =>
+            `du ${jourDebut}, ${heureDebut}, au ${jourFin}, ${heureFin}`,
         // Nom affiché de chaque type (étiquette de la carte et popup)
         types: {
             reunion: "Réunion",
@@ -314,6 +321,30 @@ function lireImportance(valeur, avertir) {
     return "normal";
 }
 
+// Un événement prêt à afficher (carte, popup), à partir de sa fiche brute.
+// debut et fin : { cle: "AAAA-MM-JJ", minutes } (déjà vérifiés). i : sa place dans le fichier.
+function creerEvenement(brut, i, debut, fin, avertir) {
+    const type = texte(brut.type).toLowerCase();
+    return {
+        id: i,                  // numéro unique (sa place dans le fichier)
+        titre: texte(brut.titre),
+        sujets: lireSujetsEvenement(brut.sujets, avertir), // ["occupation-ecole", …] ; le 1er donne la couleur
+        type: TYPES_CONNUS.includes(type) ? type : null,
+        typeBrut: texte(brut.type), // pour afficher quand même un type inconnu
+        importance: lireImportance(brut.importance, avertir),
+        special: brut.special === true || brut.special === "true", // case « Événement spécial »
+        quoi: texte(brut.quoi),
+        qui: texte(brut.qui),
+        ou: texte(brut.ou),
+        description: texte(brut.description),
+        image: texte(brut.image),   // chemin écrit par Pages CMS, ex. "/generalitems/images/agenda/affiche.jpg"
+        jour: debut.cle,
+        jourFin: fin.cle,       // différent de jour seulement pour un événement spécial sur plusieurs jours
+        debut: debut.minutes,   // vraies heures (pour les textes)
+        fin: fin.minutes,
+    };
+}
+
 function preparerEvenements(donnees) {
     if (!donnees || !Array.isArray(donnees.evenements)) {
         console.warn("[agenda] Le fichier ne contient pas de liste « evenements ».", donnees);
@@ -347,22 +378,8 @@ function preparerEvenements(donnees) {
         }
         if (rangDansSemaine(debut.cle) >= JOURS_PAR_SEMAINE) return ignorer("il tombe un week-end (jamais affiché)");
 
-        const type = texte(brut.type).toLowerCase();
         valides.push({
-            id: i,                  // numéro unique (sa place dans le fichier)
-            titre: texte(brut.titre),
-            sujets: lireSujetsEvenement(brut.sujets, avertir), // ["occupation-ecole", …] ; le 1er donne la couleur
-            type: TYPES_CONNUS.includes(type) ? type : null,
-            typeBrut: texte(brut.type), // pour afficher quand même un type inconnu
-            importance: lireImportance(brut.importance, avertir),
-            quoi: texte(brut.quoi),
-            qui: texte(brut.qui),
-            ou: texte(brut.ou),
-            description: texte(brut.description),
-            image: texte(brut.image),   // chemin écrit par Pages CMS, ex. "/generalitems/images/agenda/affiche.jpg"
-            jour: debut.cle,
-            debut: debut.minutes,   // vraies heures (pour les textes)
-            fin: fin.minutes,
+            ...creerEvenement(brut, i, debut, fin, avertir),
             debutAffiche: Math.max(debut.minutes, debutPlage), // coupées aux bords de la grille
             finAffiche: Math.min(fin.minutes, finPlage),
         });
@@ -577,7 +594,7 @@ function creerCarte({ ev, ligneDebut, ligneFin, colonne, nbColonnes }) {
     const carte = creer("button", `agenda-carte importance-${ev.importance}`);
     carte.type = "button";
     carte.dataset.id = ev.id; // pour rendre le focus à la bonne carte quand la popup se ferme
-    carte.addEventListener("click", () => ouvrirPopup(ev));
+    carte.addEventListener("click", () => ouvrirPopup(ev, carte));
 
     // Couleur du premier sujet (sans sujet : le CSS met la couleur neutre)
     appliquerCouleur(carte, ev);
@@ -867,7 +884,8 @@ function afficher() {
    ferme toute seule. On ajoute : le bouton ×, le clic en dehors,
    et le retour du focus sur la carte.
    ---------------------------------------------------------- */
-let idPopupOuverte = null; // id de l'événement affiché, pour rendre le focus à sa carte
+let idPopupOuverte = null;  // id de l'événement affiché, pour rendre le focus à sa carte
+let declencheurPopup = null; // l'élément qui a ouvert la popup (carte, demi-cercle) : il retrouve le focus
 
 // Une ligne « Quoi ? / valeur » de la popup (rien si la valeur est vide)
 function ajouterLignePopup(liste, etiquette, valeur, modificateur) {
@@ -884,18 +902,28 @@ function remplirOuCacher(id, contenu) {
     element.hidden = !contenu;
 }
 
-function ouvrirPopup(ev) {
+// La date de la popup : « lundi 9 novembre, 10h – 11h30 »,
+// ou, sur plusieurs jours, « du samedi 5 décembre, 18h, au dimanche 6 décembre, 2h »
+function textePopupDate(ev) {
+    const jour = formatJourPopup.format(dateDepuisCle(ev.jour));
+    if (ev.jourFin && ev.jourFin !== ev.jour) {
+        const jourFin = formatJourPopup.format(dateDepuisCle(ev.jourFin));
+        return T.dateSurPlusieursJours(jour, T.horaire(ev.debut), jourFin, T.horaire(ev.fin));
+    }
+    return T.dateEtHoraire(jour, T.plage(T.horaire(ev.debut), T.horaire(ev.fin)));
+}
+
+// Ouvre la popup d'un événement. declencheur : l'élément cliqué (il retrouve le focus à la fermeture).
+function ouvrirPopup(ev, declencheur = null) {
     const popup = document.getElementById("popup");
     // Même couleur que la carte (sans sujet : le CSS met la couleur neutre)
     appliquerCouleur(popup, ev);
 
     remplirOuCacher("popup-type", nomType(ev));
+    remplirOuCacher("popup-special", ev.special ? EvenementSpecial.T.annonce : ""); // « Événement spécial »
     remplirOuCacher("popup-importance", T.importances[ev.importance] ?? ""); // normal : rien
     remplirOuCacher("popup-titre", ev.titre);
-    remplirOuCacher("popup-date", T.dateEtHoraire(
-        formatJourPopup.format(dateDepuisCle(ev.jour)),
-        T.plage(T.horaire(ev.debut), T.horaire(ev.fin)),
-    ));
+    remplirOuCacher("popup-date", textePopupDate(ev));
 
     const image = document.getElementById("popup-image");
     if (ev.image) {
@@ -918,6 +946,7 @@ function ouvrirPopup(ev) {
     remplirOuCacher("popup-description", ev.description);
 
     idPopupOuverte = ev.id;
+    declencheurPopup = declencheur;
     popup.showModal();
     popup.scrollTop = 0; // toujours ouverte en haut
 }
@@ -939,9 +968,63 @@ function preparerPopup() {
         e.target.hidden = true;
     });
 
-    // À la fermeture (bouton, Échap ou clic dehors) : le focus revient sur la carte
+    // À la fermeture (bouton, Échap ou clic dehors) : le focus revient sur ce qui a ouvert
+    // la popup ; si la grille a été redessinée entre-temps, sur la carte du même événement
     popup.addEventListener("close", () => {
-        document.querySelector(`.agenda-carte[data-id="${idPopupOuverte}"]`)?.focus();
+        if (declencheurPopup?.isConnected) declencheurPopup.focus();
+        else document.querySelector(`.agenda-carte[data-id="${idPopupOuverte}"]`)?.focus();
+    });
+}
+
+/* ----------------------------------------------------------
+   ÉVÉNEMENT SPÉCIAL : demi-cercle en bas au centre de la page
+   Le choix (en cours ou à venir ; s'il y en a plusieurs, le
+   dernier de la liste) est fait par special.js, partagé avec
+   l'accueil. L'événement reste aussi dans la grille, à son
+   horaire. Au clic sur le demi-cercle : sa popup.
+   ---------------------------------------------------------- */
+let donneesAgenda = null;    // contenu brut de agenda.json (pour choisir l'événement spécial)
+let evenementSpecial = null; // l'événement montré par le demi-cercle, ou null
+
+function afficherSpecial() {
+    const choisi = donneesAgenda ? EvenementSpecial.choisir(donneesAgenda) : null;
+    evenementSpecial = null;
+    if (choisi) {
+        // Même préparation que pour la grille, mais sans ses limites (week-end, 9h–21h, un seul jour).
+        // (Les avertissements éventuels sont déjà écrits par preparerEvenements.)
+        evenementSpecial = creerEvenement(choisi.brut, choisi.index, lireDate(choisi.debut), lireDate(choisi.fin), () => {});
+        // Même couleur que sa carte : celle de son premier sujet (sans sujet : le bleu intense)
+        EvenementSpecial.appliquerCouleur(document.getElementById("special"), couleurDe(evenementSpecial));
+        EvenementSpecial.remplir(document.getElementById("special"), choisi);
+    }
+    document.getElementById("special").hidden = !evenementSpecial;
+    // Une fois visible : le titre doit tenir sur l'arc (sinon il rapetisse)
+    if (evenementSpecial) EvenementSpecial.ajusterTitre(document.getElementById("special"));
+    // Le CSS laisse alors de la place sous la grille, pour que le demi-cercle ne cache rien
+    document.body.classList.toggle("a-special", Boolean(evenementSpecial));
+}
+
+// Arrivée depuis l'accueil (?special) : la popup de l'événement spécial s'ouvre.
+// Le paramètre est retiré de l'adresse : recharger la page ne la rouvre pas.
+function ouvrirSpecialDemande() {
+    const parametres = new URLSearchParams(location.search);
+    if (!parametres.has(PARAMETRE_SPECIAL)) return;
+    parametres.delete(PARAMETRE_SPECIAL);
+    const recherche = parametres.toString();
+    history.replaceState(null, "", `${location.pathname}${recherche ? `?${recherche}` : ""}${location.hash}`);
+    if (evenementSpecial) ouvrirPopup(evenementSpecial, document.getElementById("special"));
+}
+
+function preparerSpecial() {
+    const bouton = document.getElementById("special");
+    // Le contour des picots (calculé une fois : il tourne grâce aux variables CSS)
+    bouton.querySelector(".special-picots").style.setProperty("--forme-picots", EvenementSpecial.formePicots());
+    bouton.addEventListener("click", () => {
+        if (evenementSpecial) ouvrirPopup(evenementSpecial, bouton);
+    });
+    // Quand les polices sont chargées, la longueur du titre change : on réajuste sa taille
+    document.fonts.ready.then(() => {
+        if (!bouton.hidden) EvenementSpecial.ajusterTitre(bouton);
     });
 }
 
@@ -981,6 +1064,7 @@ async function chargerEvenements() {
         const donnees = await chargerJson(fichier);
         sujets = await sujetsEnCours;    // il faut les sujets avant de préparer les événements
         evenements = preparerEvenements(donnees);
+        donneesAgenda = donnees;         // gardé pour choisir l'événement spécial (et le revérifier)
         etatChargement = "charge";
     } catch (erreur) {
         console.error("[agenda] Chargement impossible :", erreur);
@@ -988,6 +1072,8 @@ async function chargerEvenements() {
         afficherMessage(T.erreurChargement);
     }
     afficher();
+    afficherSpecial();
+    ouvrirSpecialDemande();
 }
 
 /* ----------------------------------------------------------
@@ -1000,6 +1086,7 @@ if (MODE_TEST) {
 
 remplirTextesFixes();
 preparerPopup();
+preparerSpecial();
 lireAdresse();                               // jour choisi = celui de l'adresse, sinon aujourd'hui
 afficher();                                   // grille vide tout de suite
 nbJours = calculerNbJours();                  // maintenant que la page existe, on peut la mesurer
@@ -1026,4 +1113,8 @@ new ResizeObserver(() => {
     }
 }).observe(document.getElementById("barre-jours"));
 
-setInterval(placerTraitMaintenant, 60 * 1000); // le trait de l'heure avance chaque minute
+// Chaque minute : le trait de l'heure avance, et le demi-cercle disparaît si l'événement spécial est fini
+setInterval(() => {
+    placerTraitMaintenant();
+    afficherSpecial();
+}, 60 * 1000);

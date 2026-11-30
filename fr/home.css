@@ -193,3 +193,81 @@ h1 {
 .titresite {
     pointer-events: none;
 }
+
+/* ==========================================================
+   ÉVÉNEMENT SPÉCIAL : cercle bleu intense à picots jaunes
+   Couleurs, grain et rotation des picots : special.css
+   (partagé avec l'agenda). Ici : sa taille et sa place.
+   Comme les autres cercles, le disque et les picots sont des
+   boîtes de la taille de la section, découpées en rond : au
+   survol, seul le rayon grandit (le grain ne bouge pas).
+   ========================================================== */
+
+/* ---------- RÉGLAGES DU CERCLE SPÉCIAL : c'est ici que tu modifies ---------- */
+.grain-scene {
+    --special-d: 15cqw;           /* diamètre du disque bleu */
+    --special-picot: calc(var(--special-d) / 2 * var(--proportion-picots)); /* longueur des picots au repos
+                                                      (proportion du rayon : réglée dans special.css) */
+    --special-gauche: 6cqw;       /* distance entre le bord gauche de la page et le disque */
+    --special-sous-cercles: 31cqw; /* le haut des picots ne monte jamais plus haut :
+                                     il reste sous les cercles bleu et jaune */
+}
+
+@media (max-width: 767px) {
+    .grain-scene {
+        --special-d: 36cqw;
+        --special-gauche: 6cqw;
+    }
+}
+
+.special {
+    /* Centre du disque, dans la section.
+       Ordinateur : au milieu de la hauteur, à gauche (mais toujours sous les cercles bleu et jaune). */
+    --special-cx: calc(var(--special-gauche) + var(--special-picot) + var(--special-d) / 2);
+    --special-cy: max(50%, calc(var(--special-sous-cercles) + var(--special-picot) + var(--special-d) / 2));
+    --rayon-special: calc(var(--special-d) / 2);
+    transition: --rayon-special .8s ease;   /* même agrandissement que les autres cercles */
+}
+
+/* Téléphone : le titre occupe le milieu ; le cercle se met en bas à gauche, à côté du cercle noir */
+@media (max-width: 767px) {
+    .special {
+        --special-cy: calc(100% - 5cqw - var(--special-picot) - var(--special-d) / 2);
+    }
+}
+
+/* Survol (ou clavier) : le disque grandit jusqu'à couvrir la page, et les picots avec lui */
+.special:hover,
+.special:focus-visible {
+    --rayon-special: 150vmax;
+}
+
+/* Derrière le contenu, comme les autres cercles (placé après le noir dans le HTML :
+   agrandi, il passe par-dessus) */
+.special-picots,
+.special-disque {
+    z-index: -1;
+}
+
+/* La zone cliquable et le titre : un rond de la taille du disque, au même endroit.
+   Comme les liens des autres cercles, il ne grandit pas avec le disque. */
+.special-texte {
+    position: absolute;
+    left: calc(var(--special-cx) - var(--special-d) / 2);
+    top: calc(var(--special-cy) - var(--special-d) / 2);
+    width: var(--special-d);
+    height: var(--special-d);
+    border-radius: 50%;
+}
+
+/* Le titre le long du bord : taille en unités du disque (diamètre = 100), même police que
+   les liens des autres cercles. Un titre trop long est rapetissé par special.js. */
+.special-courbe text {
+    font-family: 'raleway-bold', sans-serif;
+    font-size: 12px;
+}
+
+.special,
+.special:hover {
+    text-decoration: none;
+}

@@ -90,6 +90,12 @@
     --taille-texte-accueil: 11px;     /* « Accueil », en unités du rouge (diamètre = 100) : à peu près la même taille à l'écran */
     --duree-agrandissement: .8s;
 
+    /* ---------- Événement spécial : demi-cercle en bas au centre ---------- */
+    /* (couleurs : fr/couleurs.css ; grain et rotation des picots : fr/special.css) */
+    --rayon-demi-cercle: clamp(95px, 9vw, 130px);              /* rayon du disque bleu */
+    --picot-demi-cercle: calc(var(--rayon-demi-cercle) * var(--proportion-picots)); /* longueur des picots
+                                                                   (proportion du rayon : réglée dans special.css) */
+
     /* ---------- Popup ---------- */
     --largeur-popup: 380px;
     --hauteur-min-popup: 560px;       /* rectangle allongé en hauteur */
@@ -803,6 +809,63 @@ body[data-mode="semaine"] .agenda {
     transform: translateY(-50%);
 }
 
+/* ==========================================================
+   Événement spécial : demi-cercle en bas au centre de l'écran
+   C'est un disque dont le centre est posé sur le bord bas :
+   on n'en voit que la moitié du haut, avec ses picots.
+   Couleurs, grain, rotation des picots : special.css.
+   ========================================================== */
+.special {
+    /* Pour special.css : centre du disque (milieu du bord bas de la boîte) et rayon */
+    --special-cx: 50%;
+    --special-cy: 100%;
+    --rayon-special: var(--rayon-demi-cercle);
+
+    position: fixed;
+    left: 50%;
+    bottom: 0;
+    z-index: 8;                       /* au-dessus de la grille, sous les cercles du haut */
+    width: calc(2 * (var(--rayon-demi-cercle) + var(--picot-demi-cercle)));
+    height: calc(var(--rayon-demi-cercle) + var(--picot-demi-cercle));
+    transform: translateX(-50%);
+    padding: 0;
+    border: none;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+    /* Seule la forme (disque + picots) est cliquable, pas les coins de la boîte */
+    clip-path: circle(calc(var(--rayon-demi-cercle) + var(--picot-demi-cercle)) at 50% 100%);
+}
+
+/* Le titre le long de l'arc : un calque de la taille de la boîte (voir le svg dans agenda.html).
+   Taille du texte en unités de la boîte (disque de rayon 100) ; un titre trop long est
+   rapetissé par special.js. */
+.special-texte {
+    position: absolute;
+    inset: 0;
+}
+
+.special-courbe text {
+    font-family: var(--police);
+    font-weight: 700;
+    font-size: 17px;
+}
+
+/* Au clavier : le titre est souligné (le contour du bouton serait coupé par la forme) */
+.special:focus-visible {
+    outline: none;
+}
+
+.special:focus-visible .special-courbe text {
+    text-decoration: underline;
+}
+
+/* Quand le demi-cercle est là : de la place sous la grille, pour que le bas de la journée
+   puisse remonter au-dessus de lui */
+body.a-special .agenda {
+    padding-bottom: calc(var(--rayon-demi-cercle) + var(--picot-demi-cercle) + var(--espace));
+}
+
 /* ---------- Messages ---------- */
 .agenda-message {
     color: var(--couleur-bordeaux);
@@ -887,6 +950,19 @@ body[data-mode="semaine"] .agenda {
     padding-right: 40px;              /* ne passe pas sous le × */
     font-size: 0.8rem;
     font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* « ÉVÉNEMENT SPÉCIAL » : aux couleurs du demi-cercle (bleu intense, texte jaune) */
+.popup-special {
+    align-self: flex-start;
+    margin: 0;
+    padding: 2px 8px;
+    background: var(--couleur-special);
+    color: var(--couleur-texte-special);
+    font-size: 0.8rem;
+    font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
 }
