@@ -37,10 +37,10 @@
     --couleur-trait: var(--couleur-bordeaux);        /* traits des heures pleines */
     --couleur-separateur: rgb(145 58 78 / 20%);      /* séparation entre colonnes de jours */
 
-    /* Cartes : la couleur de fond est celle du PREMIER sujet de l'événement.
-       La palette est dans fr/couleurs.css (partagée avec Ressources) ;
-       sans sujet : --couleur-sujet-neutre (crème). agenda.js écrit la couleur
-       de chaque carte dans la variable --couleur-carte. */
+    /* Cartes : la couleur de fond est celle du PREMIER sujet de l'événement
+       (code saisi dans Pages CMS ; sans sujet : --couleur-sujet-neutre, crème,
+       dans fr/couleurs.css). agenda.js l'écrit dans la variable --couleur-carte.
+       Sur une couleur foncée, la carte a la classe .est-fonce : texte clair. */
     --couleur-texte-carte: #2b1a1f;
     --fond-type-carte: rgb(43 26 31 / 12%);  /* fond de l'étiquette du type : le texte, très transparent */
     --taille-type-carte: 0.6rem;             /* « RÉUNION », en haut de la carte */
@@ -676,6 +676,14 @@ body[data-mode="semaine"] .agenda {
 
 .agenda-carte.importance-tres-important {
     z-index: 3;
+}
+
+/* Sujet de couleur foncée (calculé à la construction) : texte clair,
+   sur la carte comme dans la popup. Les filets et l'étiquette du type suivent. */
+.est-fonce {
+    --couleur-texte-carte: var(--couleur-texte-sur-sujet-fonce);
+    --couleur-filet: rgb(245 249 163 / 35%);
+    --fond-type-carte: rgb(245 249 163 / 18%);
 }
 
 /* Étiquette du type (« RÉUNION ») : petit rectangle au fond légèrement teinté, sans contour,

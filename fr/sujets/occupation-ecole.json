@@ -1,5 +1,6 @@
 {
   "nom": "Occupation école",
-  "couleur": "rose",
-  "ordre": 6
+  "couleur": "#f79cea",
+  "ordre": 6,
+  "masquer_filtres": false
 }

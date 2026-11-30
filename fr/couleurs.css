@@ -2,33 +2,21 @@
    COULEURS PARTAGÉES ENTRE LES PAGES
    Chargé par les pages qui en ont besoin (Ressources, Agenda…).
 
-   PALETTE DES SUJETS
-   Chaque sujet (Pages CMS → « Sujets ») choisit une de ces
-   couleurs par son nom : « menthe » → --palette-menthe.
-   Changer un code couleur ici change tous les sujets qui
-   l'utilisent, sur tout le site.
+   COULEURS DES SUJETS
+   Chaque sujet a sa couleur, saisie en code hexadécimal dans
+   Pages CMS (entrée « Sujets », ex. #9fe2bf). Elle n'est donc
+   pas ici : les pages la reçoivent avec la liste des sujets.
+   La palette conseillée est rappelée dans .pages.yml.
 
-   ⚠️ Les noms (--palette-NOM) doivent rester identiques aux
-   valeurs du champ « couleur » des sujets, dans .pages.yml.
-   Pour ajouter une couleur : une ligne ici, et la même valeur
-   dans .pages.yml. Une couleur inconnue donne la couleur neutre.
-
-   Toutes ces couleurs sont assez claires pour qu'un texte
-   sombre reste lisible dessus, et se distinguent du fond jaune
-   de l'agenda.
+   Sur une couleur claire, le texte est sombre ; sur une couleur
+   foncée, il passe tout seul en clair (calculé à la construction
+   du site, dans fr/ressources/_construction/sujets.mjs).
    ========================================================== */
 :root {
-    --palette-rouge: #ff4d4d;
-    --palette-corail: #ff9f8a;
-    --palette-peche: #ffd9a1;
-    --palette-rose: #f79cea;
-    --palette-mauve: #cfadff;
-    --palette-lavande: #ba89ff;
-    --palette-menthe: #9fe2bf;
-    --palette-vert-anis: #c8e66b;
-    --palette-bleu-ciel: #9cc9ff;
-    --palette-turquoise: #1fafdb;
-
-    /* Sans sujet, ou couleur inconnue : crème */
+    /* Sans sujet, ou code couleur mal écrit : crème */
     --couleur-sujet-neutre: #fff4e9;
+
+    /* Texte posé sur un sujet de couleur foncée (cartes de l'agenda, filtre sélectionné).
+       ⚠️ Même valeur que TEXTE_CLAIR dans sujets.mjs. */
+    --couleur-texte-sur-sujet-fonce: #f5f9a3;
 }

@@ -103,14 +103,22 @@ function lireListe(liste) {
     return resultat;
 }
 
-// [{ valeur, couleur }, …] → Map valeur → nom de la couleur dans la palette (fr/couleurs.css).
-// Seuls les noms simples (lettres, chiffres, tirets) sont gardés ; sans couleur = neutre.
-function lireCouleurs(liste) {
+// Sujets de index.json → Map valeur → { couleur, fonce, masque }
+//   couleur : code "#rrggbb" saisi dans Pages CMS, ou null (couleur neutre)
+//   fonce   : vrai si un texte clair est plus lisible sur cette couleur (calculé à la construction)
+//   masque  : vrai si le sujet est caché des filtres (case « Masquer dans les filtres de Ressources »)
+function lireDetailsSujets(liste) {
     const resultat = new Map();
     if (!Array.isArray(liste)) return resultat;
     for (const element of liste) {
-        const couleur = texte(element?.couleur);
-        if (texte(element?.valeur) && /^[a-z0-9-]+$/.test(couleur)) resultat.set(texte(element.valeur), couleur);
+        const valeur = texte(element?.valeur);
+        if (!valeur) continue;
+        const couleur = /^#[0-9a-f]{6}$/i.test(texte(element.couleur)) ? texte(element.couleur) : null;
+        resultat.set(valeur, {
+            couleur,
+            fonce: Boolean(couleur) && element.fonce === true,
+            masque: element.masque === true,
+        });
     }
     return resultat;
 }
@@ -137,7 +145,9 @@ function comparerDocuments(a, b) {
 function preparerIndex(donnees) {
     natures = lireListe(donnees?.natures);
     sujets = lireListe(donnees?.sujets);
-    couleursSujets = lireCouleurs(donnees?.sujets);
+    detailsSujets = lireDetailsSujets(donnees?.sujets);
+    // Les sujets qui ont un bouton de filtre : tous, sauf ceux masqués dans Pages CMS
+    sujetsFiltres = new Map([...sujets].filter(([valeur]) => !detailsSujets.get(valeur)?.masque));
 
     if (!Array.isArray(donnees?.documents)) {
         console.warn("[ressources] Le fichier ne contient pas de liste « documents ».", donnees);
@@ -292,8 +302,9 @@ function creerPreview(doc) {
    ---------------------------------------------------------- */
 let documents = [];               // liste préparée par preparerIndex(), déjà triée
 let natures = new Map();          // valeur → nom affiché (« compte-rendu » → « Compte rendu »)
-let sujets = new Map();           // valeur → nom affiché (« paysage » → « Paysage »)
-let couleursSujets = new Map();   // valeur → nom de la couleur dans la palette (« paysage » → « menthe »)
+let sujets = new Map();           // valeur → nom affiché (« paysage » → « Paysage »), tous les sujets
+let detailsSujets = new Map();    // valeur → { couleur, fonce, masque }
+let sujetsFiltres = new Map();    // valeur → nom, seulement les sujets qui ont un bouton de filtre
 let etatChargement = "en-cours";  // "en-cours", "charge" ou "erreur"
 let visibles = [];                // documents qui passent les filtres (recalculé à chaque clic)
 let nbAffiches = 0;               // combien de previews sont dans la page
@@ -321,17 +332,18 @@ function correspond(doc) {
 const filtresActifs = () => filtres.natures.size > 0 || filtres.sujets.size > 0;
 
 // Un bandeau de boutons : un bouton par valeur, qui s'allume et s'éteint au clic.
-// couleurs (facultatif, bandeau des sujets) : chaque bouton prend la couleur de son sujet
+// details (facultatif, bandeau des sujets) : chaque bouton prend la couleur de son sujet
 // (contour, puis fond quand il est choisi : voir .filtre--sujet dans ressources.css).
-// La couleur vient de la palette (fr/couleurs.css) ; inconnue ou absente = couleur neutre.
-function remplirBandeau(idConteneur, valeurs, choix, couleurs = null) {
+// Sans couleur valide : couleur neutre. Sur une couleur foncée : texte clair une fois choisi.
+function remplirBandeau(idConteneur, valeurs, choix, details = null) {
     const conteneur = document.getElementById(idConteneur);
     conteneur.replaceChildren(...[...valeurs].map(([valeur, nom]) => {
         const bouton = creer("button", "filtre", nom);
-        if (couleurs) {
+        if (details) {
             bouton.classList.add("filtre--sujet");
-            const couleur = couleurs.get(valeur);
-            if (couleur) bouton.style.setProperty("--couleur-sujet", `var(--palette-${couleur}, var(--couleur-sujet-neutre))`);
+            const { couleur, fonce } = details.get(valeur) ?? {};
+            if (couleur) bouton.style.setProperty("--couleur-sujet", couleur);
+            if (fonce) bouton.classList.add("filtre--fonce");
         }
         bouton.type = "button";
         bouton.dataset.valeur = valeur;
@@ -370,7 +382,10 @@ function effacerFiltres() {
 
 function preparerFiltres() {
     remplirBandeau("bandeau-natures", natures, filtres.natures);
-    remplirBandeau("bandeau-sujets", sujets, filtres.sujets, couleursSujets);
+    remplirBandeau("bandeau-sujets", sujetsFiltres, filtres.sujets, detailsSujets);
+    // Tous les sujets masqués : pas de titre « Sujet » au-dessus d'une ligne vide
+    // (la ligne reste, pour le bouton « Effacer les filtres »)
+    document.getElementById("titre-sujets").hidden = sujetsFiltres.size === 0;
     afficherEtatFiltres();
     document.getElementById("filtres").hidden = false;
 }
@@ -394,7 +409,7 @@ function lireAdresse() {
         }
     };
     lire(PARAMETRE_NATURE, natures, filtres.natures);
-    lire(PARAMETRE_SUJET, sujets, filtres.sujets);
+    lire(PARAMETRE_SUJET, sujetsFiltres, filtres.sujets); // un sujet masqué ne filtre pas
     ecrireAdresse(); // nettoie l'adresse si elle contenait des valeurs inconnues
 }
 
@@ -407,7 +422,7 @@ function ecrireAdresse() {
     const enTexte = (connues, choix) => [...connues.keys()].filter((v) => choix.has(v)).map(encodeURIComponent).join(",");
     const morceaux = [parametres.toString()];
     if (filtres.natures.size) morceaux.push(`${PARAMETRE_NATURE}=${enTexte(natures, filtres.natures)}`);
-    if (filtres.sujets.size) morceaux.push(`${PARAMETRE_SUJET}=${enTexte(sujets, filtres.sujets)}`);
+    if (filtres.sujets.size) morceaux.push(`${PARAMETRE_SUJET}=${enTexte(sujetsFiltres, filtres.sujets)}`);
     const recherche = morceaux.filter(Boolean).join("&");
     history.replaceState(null, "", `${location.pathname}${recherche ? `?${recherche}` : ""}${location.hash}`);
 }

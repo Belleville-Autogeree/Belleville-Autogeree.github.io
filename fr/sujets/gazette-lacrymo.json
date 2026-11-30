@@ -1,5 +1,6 @@
 {
   "nom": "Gazette lacrymo",
-  "couleur": "rouge",
-  "ordre": 5
+  "couleur": "#ff4d4d",
+  "ordre": 5,
+  "masquer_filtres": false
 }

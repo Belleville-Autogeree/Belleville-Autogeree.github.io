@@ -1,5 +1,6 @@
 {
   "nom": "Paysage",
-  "couleur": "menthe",
-  "ordre": 3
+  "couleur": "#9fe2bf",
+  "ordre": 3,
+  "masquer_filtres": false
 }

@@ -1,5 +1,6 @@
 {
   "nom": "Mal-logement",
-  "couleur": "corail",
-  "ordre": 7
+  "couleur": "#ff9f8a",
+  "ordre": 7,
+  "masquer_filtres": false
 }

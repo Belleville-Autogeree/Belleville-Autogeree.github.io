@@ -1,5 +1,6 @@
 {
   "nom": "Structure",
-  "couleur": "vert-anis",
-  "ordre": 8
+  "couleur": "#c8e66b",
+  "ordre": 8,
+  "masquer_filtres": false
 }

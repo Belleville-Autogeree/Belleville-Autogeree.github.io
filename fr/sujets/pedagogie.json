@@ -1,5 +1,6 @@
 {
   "nom": "Pédagogie",
-  "couleur": "bleu-ciel",
-  "ordre": 4
+  "couleur": "#9cc9ff",
+  "ordre": 4,
+  "masquer_filtres": false
 }

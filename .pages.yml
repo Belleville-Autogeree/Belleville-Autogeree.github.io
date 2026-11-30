@@ -292,7 +292,7 @@ content:
     format: json
     filename: "{primary}.json"        # ex. « Mal-logement » → mal-logement.json
     view:
-      fields: [nom, couleur, ordre]
+      fields: [nom, couleur, masquer_filtres, ordre]
       primary: nom
       sort: [ordre, nom]
       default:
@@ -307,37 +307,31 @@ content:
         options:
           maxlength: 40
 
-      # Les valeurs doivent rester identiques aux noms --palette-… de fr/couleurs.css
-      # (c'est là que chaque couleur est réglée).
+      # Code hexadécimal (#rrggbb). Mal écrit malgré tout → couleur neutre (crème).
+      # Sur une couleur foncée, le texte passe tout seul en clair.
       - name: couleur
-        label: Couleur
+        label: Couleur (code hexadécimal)
         description: >-
           Couleur des cartes de l'agenda et du bouton de ce sujet dans les filtres
-          de la page Ressources. Choisis une couleur qu'aucun autre sujet n'utilise.
-        type: select
+          de la page Ressources. Un # suivi de 6 chiffres ou lettres de a à f.
+          Choisis une couleur qu'aucun autre sujet n'utilise. Palette du site :
+          rouge #ff4d4d · corail #ff9f8a · pêche #ffd9a1 · rose #f79cea ·
+          mauve #cfadff · lavande #ba89ff · menthe #9fe2bf · vert anis #c8e66b ·
+          bleu ciel #9cc9ff · turquoise #1fafdb.
+        type: string
         required: true
-        options:
-          values:
-            - value: rouge
-              label: Rouge
-            - value: corail
-              label: Corail
-            - value: peche
-              label: Pêche
-            - value: rose
-              label: Rose
-            - value: mauve
-              label: Mauve
-            - value: lavande
-              label: Lavande
-            - value: menthe
-              label: Menthe
-            - value: vert-anis
-              label: Vert anis
-            - value: bleu-ciel
-              label: Bleu ciel
-            - value: turquoise
-              label: Turquoise
+        pattern:
+          regex: "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})$"
+          message: "Un code couleur commence par # suivi de 6 chiffres ou lettres de a à f, par exemple #9fe2bf."
+
+      - name: masquer_filtres
+        label: Masquer dans les filtres de Ressources
+        description: >-
+          Le sujet n'a plus de bouton de filtre sur la page Ressources. Il reste
+          utilisable partout ailleurs (agenda, documents), et son nom reste
+          affiché sur les documents qui le citent.
+        type: boolean
+        default: false
 
       - name: ordre
         label: Ordre d'affichage

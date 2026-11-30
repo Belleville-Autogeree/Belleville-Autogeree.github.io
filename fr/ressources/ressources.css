@@ -28,8 +28,9 @@
     --couleur-filtre-actif: #913a4e;  /* fond d'un bouton sélectionné : le rouge du site */
     --couleur-texte-filtre-actif: #f5f9a3;
     --couleur-titre-bandeau: #f5f9a3; /* « Nature », « Sujet », sur le bleu */
-    --couleur-texte-sujet-actif: #2b1a1f; /* texte d'un sujet sélectionné : sombre, lisible
-                                             sur toutes les couleurs de fr/couleurs.css */
+    --couleur-texte-sujet-actif: #2b1a1f; /* texte d'un sujet sélectionné, sur une couleur claire
+                                             (sur une couleur foncée : --couleur-texte-sur-sujet-fonce,
+                                             dans fr/couleurs.css) */
     --couleur-ligne: #913a4e;         /* lignes entre les bandeaux et sous les bandeaux */
 
     /* Previews */
@@ -312,13 +313,18 @@ html {
 
 /* Filtres des sujets : la couleur du sujet remplace le bordeaux.
    Non sélectionné : contour de la couleur du sujet (texte clair, sans fond).
-   Sélectionné : fond de la couleur du sujet, texte sombre.
+   Sélectionné : fond de la couleur du sujet, texte sombre (clair si la couleur est foncée).
    Survol : le contour s'épaissit, dans la même couleur.
-   --couleur-sujet est écrite par ressources.js (la couleur choisie dans Pages CMS). */
+   --couleur-sujet est écrite par ressources.js (le code saisi dans Pages CMS).
+   Un sujet masqué dans Pages CMS n'a pas de bouton. */
 .filtre--sujet {
     --couleur-filtre: var(--couleur-sujet, var(--couleur-sujet-neutre));
     --couleur-filtre-actif: var(--couleur-sujet, var(--couleur-sujet-neutre));
     --couleur-texte-filtre-actif: var(--couleur-texte-sujet-actif);
+}
+
+.filtre--sujet.filtre--fonce {
+    --couleur-texte-filtre-actif: var(--couleur-texte-sur-sujet-fonce);
 }
 
 /* « Effacer les filtres » : au bout de la ligne des sujets, seulement quand un filtre est actif */

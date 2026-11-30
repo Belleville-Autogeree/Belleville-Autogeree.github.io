@@ -50,9 +50,8 @@ export default function (eleventyConfig) {
     // Les sujets (fr/sujets/, gérés dans Pages CMS) sont lus à la construction
     // pour fabriquer /fr/sujets.json et l'index des ressources (voir
     // fr/ressources/_construction/sujets.mjs). Avec « npm run local »,
-    // modifier un sujet (ou la palette) reconstruit le site.
+    // modifier un sujet reconstruit le site.
     eleventyConfig.addWatchTarget("./fr/sujets/");
-    eleventyConfig.addWatchTarget("./fr/couleurs.css");
 
     /* ----------------------------------------------------------
        2. CE QU'ELEVENTY NE DOIT PAS PUBLIER

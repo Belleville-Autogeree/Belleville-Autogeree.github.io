@@ -244,8 +244,9 @@ const texte = (valeur) => (typeof valeur === "string" ? valeur.trim() : "");
 // (Un identifiant seul, « paysage », est aussi accepté.)
 const identifiantSujet = (valeur) => texte(valeur).split("/").pop().replace(/\.json$/i, "").trim();
 
-// Contenu de sujets.json → Map identifiant → { nom, couleur }.
-// couleur = nom dans la palette (fr/couleurs.css), ou null (couleur neutre).
+// Contenu de sujets.json → Map identifiant → { nom, couleur, fonce }.
+// couleur = code "#rrggbb" (saisi dans Pages CMS), ou null (couleur neutre) ;
+// fonce = vrai si un texte clair est plus lisible sur cette couleur (calculé à la construction).
 function lireSujets(donnees) {
     const resultat = new Map();
     if (!Array.isArray(donnees?.sujets)) {
@@ -256,7 +257,13 @@ function lireSujets(donnees) {
         const valeur = texte(sujet?.valeur);
         const nom = texte(sujet?.nom);
         const couleur = texte(sujet?.couleur);
-        if (valeur && nom) resultat.set(valeur, { nom, couleur: /^[a-z0-9-]+$/.test(couleur) ? couleur : null });
+        if (!valeur || !nom) continue;
+        const couleurValide = /^#[0-9a-f]{6}$/i.test(couleur);
+        resultat.set(valeur, {
+            nom,
+            couleur: couleurValide ? couleur : null,
+            fonce: couleurValide && sujet.fonce === true,
+        });
     }
     return resultat;
 }
@@ -277,11 +284,20 @@ function lireSujetsEvenement(valeur, avertir) {
     return resultat;
 }
 
-// Couleur d'une carte ou d'une popup, pour la variable CSS --couleur-carte :
-// celle du premier sujet, ou null (le CSS met alors la couleur neutre).
+// Couleur d'une carte ou d'une popup : celle du premier sujet.
+// → { couleur: "#rrggbb" ou null (le CSS met alors la couleur neutre), fonce: vrai/faux }
 function couleurDe(ev) {
-    const couleur = ev.sujets.length ? sujets.get(ev.sujets[0]).couleur : null;
-    return couleur ? `var(--palette-${couleur}, var(--couleur-sujet-neutre))` : null;
+    const premier = ev.sujets.length ? sujets.get(ev.sujets[0]) : null;
+    return { couleur: premier?.couleur ?? null, fonce: premier?.fonce ?? false };
+}
+
+// Applique la couleur d'un événement à une carte ou à la popup :
+// variable CSS --couleur-carte, et classe est-fonce (texte clair) si la couleur est foncée
+function appliquerCouleur(element, ev) {
+    const { couleur, fonce } = couleurDe(ev);
+    if (couleur) element.style.setProperty("--couleur-carte", couleur);
+    else element.style.removeProperty("--couleur-carte");
+    element.classList.toggle("est-fonce", fonce);
 }
 
 // Nom affiché du type : « Réunion », ou le texte brut d'un type inconnu, ou ""
@@ -564,8 +580,7 @@ function creerCarte({ ev, ligneDebut, ligneFin, colonne, nbColonnes }) {
     carte.addEventListener("click", () => ouvrirPopup(ev));
 
     // Couleur du premier sujet (sans sujet : le CSS met la couleur neutre)
-    const couleur = couleurDe(ev);
-    if (couleur) carte.style.setProperty("--couleur-carte", couleur);
+    appliquerCouleur(carte, ev);
 
     // Forme en zigzag (important, très important) : calculée dès que la carte a sa taille
     const forme = FORMES[ev.importance];
@@ -872,9 +887,7 @@ function remplirOuCacher(id, contenu) {
 function ouvrirPopup(ev) {
     const popup = document.getElementById("popup");
     // Même couleur que la carte (sans sujet : le CSS met la couleur neutre)
-    const couleur = couleurDe(ev);
-    if (couleur) popup.style.setProperty("--couleur-carte", couleur);
-    else popup.style.removeProperty("--couleur-carte");
+    appliquerCouleur(popup, ev);
 
     remplirOuCacher("popup-type", nomType(ev));
     remplirOuCacher("popup-importance", T.importances[ev.importance] ?? ""); // normal : rien

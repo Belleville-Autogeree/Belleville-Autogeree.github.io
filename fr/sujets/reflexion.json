@@ -1,5 +1,6 @@
 {
   "nom": "Réflexion",
-  "couleur": "lavande",
-  "ordre": 9
+  "couleur": "#ba89ff",
+  "ordre": 9,
+  "masquer_filtres": false
 }

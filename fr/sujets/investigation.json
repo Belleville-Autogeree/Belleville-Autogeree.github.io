@@ -1,5 +1,6 @@
 {
   "nom": "Investigation",
-  "couleur": "turquoise",
-  "ordre": 2
+  "couleur": "#1fafdb",
+  "ordre": 2,
+  "masquer_filtres": false
 }
