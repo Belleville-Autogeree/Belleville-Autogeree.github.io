@@ -33,6 +33,12 @@ export const IMAGES = {
     page: [540, 1080],        // image en haut de la page d'un document
     partage: 720,             // image des aperçus WhatsApp, Instagram… (en JPG : mieux reconnu)
     texte: [700, 1400],       // images insérées dans le corps d'un texte
+
+    // AGENDA : l'image d'un événement (affiche…), réduite pour sa fenêtre (environ 340 px de large ;
+    // 760 pour les écrans haute définition). Rangées à part, dans _site/fr/calendar/img/.
+    // Aucune image de l'agenda n'est refusée : l'originale reste publiée, en secours.
+    dossierAgenda: "/fr/calendar/img/",
+    agenda: [380, 760],
 };
 
 /* ----------------------------------------------------------

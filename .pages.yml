@@ -147,10 +147,14 @@ content:
 
           - name: image
             label: Image
-            description: Facultatif (affiche, photo…). Affichée dans la fenêtre de l'événement. Pas de visage reconnaissable sans accord.
+            description: >-
+              Facultatif (affiche, photo…). Affichée dans la fenêtre de l'événement. Elle est
+              réduite automatiquement à la publication : pas de limite de poids. Pas de visage
+              reconnaissable sans accord.
             type: image
             options:
               media: agenda             # le dossier des images de l'agenda (voir media: en haut)
+              rename: safe              # nom de fichier sans espaces ni accents (les anciens restent valables)
 
   # ==========================================================
   # RESSOURCES

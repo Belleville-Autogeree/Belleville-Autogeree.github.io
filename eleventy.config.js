@@ -53,6 +53,11 @@ export default function (eleventyConfig) {
     // modifier un sujet reconstruit le site.
     eleventyConfig.addWatchTarget("./fr/sujets/");
 
+    // Les images de l'agenda sont réduites à la construction (fr/calendar/images.11ty.mjs,
+    // d'après agenda.json) : avec « npm run local », modifier l'agenda reconstruit le site.
+    eleventyConfig.addWatchTarget("./fr/calendar/agenda.json");
+    eleventyConfig.addWatchTarget("./fr/calendar/agenda-test.json");
+
     /* ----------------------------------------------------------
        2. CE QU'ELEVENTY NE DOIT PAS PUBLIER
        (node_modules/ et _site/ sont déjà ignorés d'office)

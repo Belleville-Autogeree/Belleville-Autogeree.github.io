@@ -57,6 +57,12 @@ const MODE_TEST = new URLSearchParams(location.search).has("test");
 // S'il manque, l'agenda s'affiche quand même, avec des cartes de couleur neutre.
 const FICHIER_SUJETS = "../sujets.json";
 
+// Versions réduites des images des événements, fabriquées par Eleventy à chaque publication
+// (voir images.11ty.mjs). S'il manque, les images s'affichent telles qu'elles ont été envoyées.
+const FICHIER_IMAGES = "images.json";
+// Largeur de l'image dans la fenêtre : 340 px sur ordinateur, presque tout l'écran sur téléphone
+const TAILLES_IMAGE_POPUP = "(min-width: 420px) 340px, calc(92vw - 40px)";
+
 // Arrivée depuis le cercle de l'accueil : agenda.html?special#2026-12-05
 // → la popup de l'événement spécial s'ouvre toute seule
 const PARAMETRE_SPECIAL = "special";
@@ -687,6 +693,7 @@ function placerTraitMaintenant() {
    ---------------------------------------------------------- */
 let evenements = [];                // liste préparée par preparerEvenements()
 let sujets = new Map();             // identifiant → { nom, couleur }, lu dans sujets.json
+let imagesReduites = {};            // image envoyée → { src, srcset, largeur, hauteur }, lu dans images.json
 let etatChargement = "en-cours";    // "en-cours", "charge" ou "erreur"
 let jourSelectionne = jourOuvre(maintenantParis().cle); // jour choisi (aussi dans l'adresse : #2026-11-09)
 let nbJours = 1;                    // 5, 3 ou 1 selon la largeur de l'écran
@@ -902,6 +909,37 @@ function remplirOuCacher(id, contenu) {
     element.hidden = !contenu;
 }
 
+// L'image de la popup : la version réduite si elle existe (légère), sinon l'image envoyée.
+// L'adresse de l'image envoyée est gardée (data-original) : si la version réduite ne
+// se charge pas, on se rabat dessus (voir preparerPopup).
+function afficherImagePopup(ev) {
+    const image = document.getElementById("popup-image");
+    image.removeAttribute("srcset");
+    image.removeAttribute("width");
+    image.removeAttribute("height");
+    delete image.dataset.secours;
+
+    if (!ev.image) {
+        image.removeAttribute("src");
+        image.hidden = true;
+        return;
+    }
+
+    const reduite = imagesReduites[ev.image];
+    if (reduite) {
+        image.srcset = reduite.srcset;
+        image.sizes = TAILLES_IMAGE_POPUP;
+        image.width = reduite.largeur;   // réserve la place avant le chargement (la fenêtre ne saute pas)
+        image.height = reduite.hauteur;
+        image.src = reduite.src;
+    } else {
+        image.src = ev.image;
+    }
+    image.dataset.original = ev.image;
+    image.alt = ev.titre;
+    image.hidden = false;
+}
+
 // La date de la popup : « lundi 9 novembre, 10h – 11h30 »,
 // ou, sur plusieurs jours, « du samedi 5 décembre, 18h, au dimanche 6 décembre, 2h »
 function textePopupDate(ev) {
@@ -925,15 +963,7 @@ function ouvrirPopup(ev, declencheur = null) {
     remplirOuCacher("popup-titre", ev.titre);
     remplirOuCacher("popup-date", textePopupDate(ev));
 
-    const image = document.getElementById("popup-image");
-    if (ev.image) {
-        image.src = ev.image;
-        image.alt = ev.titre;
-        image.hidden = false;
-    } else {
-        image.removeAttribute("src");
-        image.hidden = true;
-    }
+    afficherImagePopup(ev);
 
     const infos = document.getElementById("popup-infos");
     infos.replaceChildren();
@@ -963,9 +993,19 @@ function preparerPopup() {
         if (e.target === popup) popup.close();
     });
 
-    // Image introuvable : on la cache plutôt qu'afficher une icône cassée
+    // Image qui ne se charge pas : d'abord, on essaie l'image envoyée (si c'était la version
+    // réduite) ; si elle manque aussi, on la cache plutôt qu'afficher une icône cassée.
     document.getElementById("popup-image").addEventListener("error", (e) => {
-        e.target.hidden = true;
+        const image = e.target;
+        if (image.hasAttribute("srcset") && !image.dataset.secours && image.dataset.original) {
+            image.dataset.secours = "oui";
+            image.removeAttribute("srcset");
+            image.removeAttribute("width");
+            image.removeAttribute("height");
+            image.src = image.dataset.original;
+            return;
+        }
+        image.hidden = true;
     });
 
     // À la fermeture (bouton, Échap ou clic dehors) : le focus revient sur ce qui a ouvert
@@ -1057,12 +1097,33 @@ async function chargerSujets() {
     }
 }
 
+// Les versions réduites des images. Chaque entrée est vérifiée (une adresse du site, des
+// dimensions) ; en cas d'échec, liste vide : les images s'affichent telles qu'envoyées.
+async function chargerImages() {
+    try {
+        const donnees = await chargerJson(FICHIER_IMAGES);
+        const valides = {};
+        for (const [original, r] of Object.entries(donnees ?? {})) {
+            const adresseDuSite = typeof r?.src === "string" && /^\/(?!\/)/.test(r.src);
+            if (adresseDuSite && typeof r.srcset === "string" && r.largeur > 0 && r.hauteur > 0) {
+                valides[original] = { src: r.src, srcset: r.srcset, largeur: Number(r.largeur), hauteur: Number(r.hauteur) };
+            }
+        }
+        return valides;
+    } catch (erreur) {
+        console.warn("[agenda] Images réduites indisponibles : les images s'affichent telles qu'envoyées.", erreur);
+        return {};
+    }
+}
+
 async function chargerEvenements() {
     const fichier = MODE_TEST ? FICHIER_TEST : FICHIER_DONNEES;
-    const sujetsEnCours = chargerSujets(); // les deux fichiers sont demandés en même temps
+    const sujetsEnCours = chargerSujets(); // les fichiers sont demandés en même temps
+    const imagesEnCours = chargerImages();
     try {
         const donnees = await chargerJson(fichier);
         sujets = await sujetsEnCours;    // il faut les sujets avant de préparer les événements
+        imagesReduites = await imagesEnCours;
         evenements = preparerEvenements(donnees);
         donneesAgenda = donnees;         // gardé pour choisir l'événement spécial (et le revérifier)
         etatChargement = "charge";
