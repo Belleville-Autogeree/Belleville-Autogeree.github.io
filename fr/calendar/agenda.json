@@ -293,6 +293,17 @@
       "qui": "tout le monde",
       "ou": "Agora",
       "image": "/generalitems/images/agenda/mardi parasite-1.jpeg"
+    },
+    {
+      "titre": "FRERES: projection et discussion avec le Réalisateur ",
+      "debut": "2026-12-03T18:00",
+      "fin": "2026-12-03T18:00",
+      "type": "discussion",
+      "quoi": "Projection du film et rencontre ",
+      "qui": "Ugo Simon ",
+      "ou": "Amphi ",
+      "description": "Ce film s'inscrit dans le cycle autour des violences policières. Il suit le deuil et le combat pour la vérité de Mahamadou Camara, Diané Bah et Farid El Yamni, qui ont chacun perdu un frère à la suite d'une intervention de police.\nLeurs histoires sont loin d'être isolées: la France est l'un des pays d'Europe où la police est la plus meurtrière avec au moins 137 personnes tuées depuis 2024 et la situation s'aggrave encore aujourd'hui avec l'adoption au Sénat de la loi Permis de tuer…",
+      "image": "/generalitems/images/agenda/film.jpeg"
     }
   ]
 }
