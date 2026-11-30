@@ -501,6 +501,19 @@
       "qui": "Tout le monde",
       "ou": "D1",
       "description": "- Récapitulatif des actions / productions / ateliers de la semaine dernière\n- Organisation de la semaine\n- Point commun et échange"
+    },
+    {
+      "titre": "Arrivée des Architinérants à Paris",
+      "debut": "2026-12-14T09:00",
+      "fin": "2026-12-14T18:00",
+      "sujets": [
+        "fr/sujets/rassemblement.json"
+      ],
+      "type": "manif",
+      "importance": "important",
+      "special": false,
+      "quoi": "Événement inter-ensa : accueil des architinérants et manif écoles de la culture",
+      "qui": "tout le monde"
     }
   ]
 }
