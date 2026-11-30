@@ -458,6 +458,49 @@
       "qui": "tous les inscrit.es de la section",
       "ou": "D1",
       "description": "Ce moment d'échange sera l'occasion de :\n- Faire un point sur l'avancement / les productions des différents groupes (venez parler de votre travail, vos productions, vos projets...)\n- Présenter l'organisation de la semaine\n- Parler de la validation du semestre (! point important sur les examens et l'expo !)"
+    },
+    {
+      "titre": "Réunion revue",
+      "debut": "2026-12-07T13:00",
+      "fin": "2026-12-07T14:00",
+      "sujets": [
+        "fr/sujets/gazette-lacrymo.json"
+      ],
+      "type": "reunion",
+      "importance": "normal",
+      "special": false,
+      "quoi": "Élaboration hebdomadaire de la revue",
+      "qui": "Membre du groupe \"Gazette Lacrymo\"",
+      "ou": "D1"
+    },
+    {
+      "titre": "Réunion revue",
+      "debut": "2026-12-14T13:00",
+      "fin": "2026-12-14T14:00",
+      "sujets": [
+        "fr/sujets/gazette-lacrymo.json"
+      ],
+      "type": "reunion",
+      "importance": "normal",
+      "special": false,
+      "quoi": "Élaboration hebdomadaire de la revue",
+      "qui": "Membre du groupe \"Gazette lacrymo\" ",
+      "ou": "D1"
+    },
+    {
+      "titre": "MISE EN COMMUN",
+      "debut": "2026-12-07T13:30",
+      "fin": "2026-12-07T14:30",
+      "sujets": [
+        "fr/sujets/rassemblement.json"
+      ],
+      "type": "reunion",
+      "importance": "important",
+      "special": false,
+      "quoi": "Mise en commun du travail et organisation",
+      "qui": "Tout le monde",
+      "ou": "D1",
+      "description": "- Récapitulatif des actions / productions / ateliers de la semaine dernière\n- Organisation de la semaine\n- Point commun et échange"
     }
   ]
 }
