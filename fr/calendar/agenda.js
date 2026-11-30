@@ -32,7 +32,7 @@ const IMPORTANCES = ["normal", "important", "tres-important"];
 const FORMES = {
     // normal : pas de forme spéciale (rectangle aux coins arrondis, comme avant)
     important: { pas: 16, profondeur: 9, debord: 9, irregularite: 0 },             // zigzag régulier, qui dépasse un peu
-    "tres-important": { pas: 22, profondeur: 16, debord: 16, irregularite: 0.9 },  // grandes pointes en désordre
+    "tres-important": { pas: 26, profondeur: 22, debord: 22, irregularite: 0.9 },  // grandes pointes en désordre
 };
 const PART_MAX_DENTS = 0.15; // dents vers l'intérieur : au plus 15 % de la hauteur de la carte (lisible en version compacte)
 const TYPES_CONNUS = [
