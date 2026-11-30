@@ -1,6 +1,6 @@
 {
-  "nom": "Réflexion",
-  "couleur": "#ba89ff",
-  "ordre": 9,
-  "masquer_filtres": false
+  "nom": "Cycle théorique",
+  "couleur": "#E0AD86",
+  "masquer_filtres": false,
+  "ordre": 8
 }
