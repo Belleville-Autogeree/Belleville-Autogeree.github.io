@@ -8,6 +8,7 @@
         "fr/sujets/reflexion.json"
       ],
       "type": "conference",
+      "importance": "normal",
       "quoi": "Conférence de Bernard Friot, Théoricien du salaire à la qualification personelle",
       "qui": "Bernard Friot, les étudiant.es de la section pilote",
       "ou": "Amphi Huet",
@@ -21,6 +22,7 @@
         "fr/sujets/reflexion.json"
       ],
       "type": "atelier",
+      "importance": "normal",
       "qui": "Ouvert a Tous.tes",
       "ou": "Agora",
       "description": "En vue de la discussion prevue le jeudi 12 novembre, nous proposons un arpentage de textes issus des ouvrages de Fanny Taillandier \"par delà les écrans du monde\" et \"Les Etats et empires du lotissement Grand Siècle\". L'atelier est ouvert a tous.tes",
@@ -34,6 +36,7 @@
         "fr/sujets/reflexion.json"
       ],
       "type": "discussion",
+      "importance": "normal",
       "qui": "Fanny Taillandier, les étudiant.es",
       "ou": "Agora",
       "description": "A travers l'arpentage réalisé Mardi, Fanny Taillandier aura une conversation avec les étudiant.es autour de ses ouvrages.\n\nFanny Taillandier est romancière et critique littéraire. Elle utilise les imaginaires postapocalyptiques pour exacerber et monstrifier les rapports de forces humains. Dans ces écrits, la violence est dissolue dans les vêtements, le tissu urbain et les professions objets de longues descriptions.\n\nLes extraits sur lesquels nous construiront la table ronde ont pour objets le pavillonnaire et d'autre part la construction de l'ordre sécuritaire post 11/ o9.",
@@ -47,6 +50,7 @@
         "fr/sujets/occupation-ecole.json"
       ],
       "type": "atelier",
+      "importance": "normal",
       "quoi": "On continue/commence les différents projets ",
       "qui": "tout le monde",
       "ou": "Agora",
@@ -60,6 +64,7 @@
         "fr/sujets/occupation-ecole.json"
       ],
       "type": "atelier",
+      "importance": "normal",
       "quoi": "On continue/commence les différents projets ",
       "qui": "tout le monde",
       "ou": "Agora",
@@ -73,6 +78,7 @@
         "fr/sujets/occupation-ecole.json"
       ],
       "type": "reunion",
+      "importance": "normal",
       "quoi": "Mise en commun et oraganisation",
       "qui": "Tout le monde",
       "ou": "Agora",
@@ -86,6 +92,7 @@
         "fr/sujets/occupation-ecole.json"
       ],
       "type": "reunion",
+      "importance": "normal",
       "quoi": "Assemblée générale",
       "qui": "Ouvert a tous",
       "ou": "Amphi Huet ou Agora",
@@ -99,6 +106,7 @@
         "fr/sujets/reflexion.json"
       ],
       "type": "table-ronde",
+      "importance": "normal",
       "quoi": "Discussion sur les conditions de la production de l'architecture",
       "qui": "Étudiant.es et travailleur·esses de l'architecture ",
       "ou": "Bourse du travail (republique)",
@@ -113,6 +121,7 @@
         "fr/sujets/occupation-ecole.json"
       ],
       "type": "moment-festif",
+      "importance": "normal",
       "quoi": "Moment festif",
       "qui": "Tout le monde",
       "ou": "Cour d'entrée "
@@ -125,6 +134,7 @@
         "fr/sujets/paysage.json"
       ],
       "type": "discussion",
+      "importance": "normal",
       "quoi": "Projection du film des soulèvements de la terre suivi d'une discussion ",
       "qui": "Tout le monde ",
       "ou": "Amphi Nord"
@@ -137,6 +147,7 @@
         "fr/sujets/paysage.json"
       ],
       "type": "conference",
+      "importance": "normal",
       "quoi": "Cycle de conférence des Causeries de Novembre ",
       "qui": "Conférence Dilip da Cunha, Françoise Fromonot, Béatrice Julien",
       "ou": "Amphi Huet",
@@ -151,6 +162,7 @@
         "fr/sujets/investigation.json"
       ],
       "type": "atelier",
+      "importance": "normal",
       "qui": "Toute personne intéressée",
       "ou": "Agora/salle des profs ",
       "description": "1) On organise la journée ou on invitera index sur la lutte contre les violences policières. \n2) On fait un point sur les objectifs de notre enquête sur les repressions du mouvement social. \n3) On continue le travail ! "
@@ -163,6 +175,7 @@
         "fr/sujets/pedagogie.json"
       ],
       "type": "reunion",
+      "importance": "normal",
       "quoi": "Réunion d'explication de la section pilote auprès des enseignant.es.",
       "qui": "Enseignant.es et étudiant.es mobilisé.es",
       "ou": "Salle 12"
@@ -175,6 +188,7 @@
         "fr/sujets/occupation-ecole.json"
       ],
       "type": "reunion",
+      "importance": "normal",
       "qui": "Tout le monde !",
       "ou": "D1",
       "description": "on fait un état des lieux des groupes de travail, lundi 13h en D1.\n\nOn invite les personnes déjà lancées dans un groupe à présenter (rapidement) le travail commencé.\nOn invite les personnes qui souhaitent lancer un groupe à préparer une explication du thème que vous souhaiteriez porter jusqu’à la fin du S1.\n\nL’objectif est qu’on puisse en discuter ensemble, regrouper certains thèmes si besoin et établir une liste claire. À la suite de cet échange on pourra donc tous.tes rejoindre un groupe afin de à produire.\nPour la répartition l’idée est que :\n- Les personnes qui lâchent leur studio rejoignent 1 (ou plus ?) groupe de travail à fond.\n- Pour les personnes qui lâchent l’option, une option expérimentale sera créée donc il faudra la rejoindre.\n- Les personnes qui lâchent que leur CM, qui ont donc moins de temps à donner à la section sont invités à s’impliquer notamment dans l’organisation des tables rondes et invités… Évidemment tout le monde est invité à s’impliquer dans les groupes de travail comme il/elle le souhaite!\nÉvidements on pourra en parler lundi.\n\nDONC RÉUNION OBLIGATOIRE LUNDI 13H EN D1\nInformez les personnes qui sont autour de vous, et qui n'auraient pas l'info svp"
@@ -187,6 +201,7 @@
         "fr/sujets/pedagogie.json"
       ],
       "type": "discussion",
+      "importance": "normal",
       "quoi": "Projection du film Les Lascars du LEP, suivie d’un échanges sur les thèmes abordés dans le film",
       "ou": "Ammphi central",
       "description": "Les lascars du LEP électronique est un film sur le mouvement étudiant et lycéen contre le projet de loi Devaquet de 1986 qui prévoyait la sélection à l’université (cc Parcoursup). C’est lors de cette mobilisation que deux voltigeurs vont tabasser à mort l’étudiant Malik Oussekine la nuit du 5 au 6 décembre 1986. Ce film a été réalisé à la fin de cette année 86 par un groupe de lycéens qui développe alors une critique du mouvement auquel ils ont eux-mêmes participé : critique de l’insuffisance des revendications étudiantes, critique des orgas politiques, avec une critique sociale plus globale. Leurs tracts commençaient par : “Professeurs, vous nous faites vieillir !” ou “Nous n’irons pas à l’usine !” ou encore “Maman, Papa. Ta fille, ton fils sont dans la rue. Ils étaient signés les lascars du LEP électronique.\n\nLeurs mots d’ordres contre le travail, l’école en tant qu’institution qui ne les forme qu’à devenir des travailleurs dociles et contre les etudiants qui ne veulent que se tailler une meilleure part du gateau de lemploi salarié continuent de résonner a chaque mouvement etudiant. Il s’agit d’un discours fort sur des expériences du passé qu’il est intéréssant d’ecouter alors que nous nous organisons à l’université dans la continuité du mouvement initié dans les lycées. Nous proposons donc cette projection et un echange ensuite :)",
@@ -200,6 +215,7 @@
         "fr/sujets/investigation.json"
       ],
       "type": "atelier",
+      "importance": "normal",
       "quoi": "On continue l'enquête sur la répression ",
       "ou": "D1"
     },
@@ -211,6 +227,7 @@
         "fr/sujets/investigation.json"
       ],
       "type": "atelier",
+      "importance": "normal",
       "quoi": "présentation et continuation des travaux en vue de la fin de semaine ",
       "qui": "On continue l'enquête sur la répression ",
       "ou": "D1"
@@ -223,6 +240,7 @@
         "fr/sujets/investigation.json"
       ],
       "type": "intervention",
+      "importance": "normal",
       "quoi": "Journée de tables rondes et d'ateliers avec Index ",
       "ou": "Partout"
     },
@@ -234,6 +252,7 @@
         "fr/sujets/investigation.json"
       ],
       "type": "atelier",
+      "importance": "normal",
       "quoi": "Préparation de la rencontre avec INDEX. ",
       "qui": "Le groupe investigagtion pour la rencontre avec INDEX",
       "ou": "Agora",
@@ -248,6 +267,7 @@
         "fr/sujets/investigation.json"
       ],
       "type": "discussion",
+      "importance": "normal",
       "quoi": "Arpentage et préparations de la venue d'index",
       "qui": "le cycle quitter l'époque contemporaine",
       "ou": "Agora",
@@ -262,6 +282,7 @@
         "fr/sujets/structure.json"
       ],
       "type": "atelier",
+      "importance": "normal",
       "quoi": "Tournage de la performance de la boite ",
       "qui": "la boite ",
       "ou": "cour d'entrée",
@@ -275,6 +296,7 @@
         "fr/sujets/structure.json"
       ],
       "type": "atelier",
+      "importance": "normal",
       "quoi": "fabrication et peinture ",
       "qui": "la boite ",
       "ou": "atelier bois "
@@ -287,6 +309,7 @@
         "fr/sujets/investigation.json"
       ],
       "type": "conference",
+      "importance": "normal",
       "quoi": "Rencontre et suivi du travail d'enquête lancé",
       "qui": "Francesco Sebregondi",
       "ou": "D1",
@@ -301,6 +324,7 @@
         "fr/sujets/occupation-ecole.json"
       ],
       "type": "reunion",
+      "importance": "normal",
       "quoi": "assemblée générale",
       "qui": "tout le monde !",
       "ou": "amphi huet",
@@ -314,6 +338,7 @@
         "fr/sujets/gazette-lacrymo.json"
       ],
       "type": "reunion",
+      "importance": "normal",
       "quoi": "élaboration hebdomadaire de la revue ",
       "ou": "D1"
     },
@@ -325,6 +350,7 @@
         "fr/sujets/investigation.json"
       ],
       "type": "discussion",
+      "importance": "normal",
       "quoi": "Abdel pour mémoire, Mogniss H. Abdallah (1988, FR) et Handsworth songs, John Akomfrah (1986, UK)",
       "qui": "Collectif 1871",
       "ou": "La Parole Errante Demain, Montreuil (M Croix de chavaux)",
@@ -338,6 +364,7 @@
         "fr/sujets/occupation-ecole.json"
       ],
       "type": "atelier",
+      "importance": "normal",
       "quoi": "réaménagement de la cour",
       "qui": "groupe bâche",
       "ou": "cour avant (blvd villette)",
@@ -353,6 +380,7 @@
         "fr/sujets/structure.json"
       ],
       "type": "table-ronde",
+      "importance": "normal",
       "quoi": "atelier pratique et table ronde ",
       "qui": "Malek Nacouzi",
       "ou": "agora",
@@ -367,6 +395,7 @@
         "fr/sujets/reflexion.json"
       ],
       "type": "table-ronde",
+      "importance": "normal",
       "quoi": "Table ronde ",
       "qui": "Estelle Thibault, Noé Moriceau, Armande Bonnefous,  Étienne Meyer, Édouard Vermes",
       "ou": "Agora",
@@ -380,6 +409,7 @@
         "fr/sujets/occupation-ecole.json"
       ],
       "type": "atelier",
+      "importance": "normal",
       "quoi": "Confection d'une fresque collectivement ",
       "qui": "tout le monde",
       "ou": "Agora",
@@ -393,6 +423,7 @@
         "fr/sujets/reflexion.json"
       ],
       "type": "discussion",
+      "importance": "normal",
       "quoi": "Projection du film et rencontre ",
       "qui": "Ugo Simon ",
       "ou": "Amphi ",
@@ -407,6 +438,7 @@
         "fr/sujets/occupation-ecole.json"
       ],
       "type": "reunion",
+      "importance": "tres-important",
       "quoi": "mise en commun des travaux de la section",
       "qui": "tous les inscrit.es de la section",
       "ou": "D1",
