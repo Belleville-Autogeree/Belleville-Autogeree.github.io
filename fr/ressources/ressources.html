@@ -7,6 +7,8 @@
 
     <!-- grain.css fournit la texture de bruit (--grain-image), partagée avec l'accueil et l'agenda -->
     <link rel="stylesheet" href="../grain.css">
+    <!-- couleurs.css : la palette des sujets (couleur des filtres de sujets), partagée avec l'agenda -->
+    <link rel="stylesheet" href="../couleurs.css">
     <link rel="stylesheet" href="ressources.css">
     <!-- disques.css : les disques Calendrier et Accueil, partagés avec les pages de document -->
     <link rel="stylesheet" href="disques.css">
@@ -57,7 +59,8 @@
 
     <!-- En haut, fixe : les deux bandeaux de filtres, chacun sur une ligne.
          Il laisse à droite la place des disques. Les boutons sont ajoutés par
-         ressources.js, d'après la liste des natures et des pôles de index.json. -->
+         ressources.js, d'après la liste des natures et des sujets de index.json :
+         un sujet ajouté dans Pages CMS apparaît tout seul. -->
     <header class="ressources-entete" id="ressources-entete">
         <div class="filtres" id="filtres" hidden>
             <!-- Bandeau 1 : nature du document -->
@@ -65,10 +68,10 @@
                 <span class="bandeau-titre" id="titre-natures"></span>
                 <div class="bandeau-boutons" id="bandeau-natures"></div>
             </div>
-            <!-- Bandeau 2 : pôle d'organisation (+ « Effacer les filtres » au bout de la ligne) -->
-            <div class="bandeau" role="group" aria-labelledby="titre-poles">
-                <span class="bandeau-titre" id="titre-poles"></span>
-                <div class="bandeau-boutons" id="bandeau-poles"></div>
+            <!-- Bandeau 2 : sujet, chaque bouton à la couleur de son sujet (+ « Effacer les filtres » au bout de la ligne) -->
+            <div class="bandeau" role="group" aria-labelledby="titre-sujets">
+                <span class="bandeau-titre" id="titre-sujets"></span>
+                <div class="bandeau-boutons" id="bandeau-sujets"></div>
                 <button type="button" class="effacer-filtres" id="effacer-filtres" hidden></button>
             </div>
         </div>

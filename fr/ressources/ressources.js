@@ -2,8 +2,10 @@
    RESSOURCES – script de la page liste
    Étape 5 : chargement de l'index, previews, tri, épinglés,
              affichage par lots (« Voir plus »).
-   Étape 6 : bandeaux de filtres (nature, pôle), inscrits dans
+   Étape 6 : bandeaux de filtres (nature, sujet), inscrits dans
              l'adresse pour pouvoir partager une sélection.
+   Les sujets (et leur couleur) sont gérés dans Pages CMS : un
+   sujet ajouté apparaît tout seul dans les filtres.
    (Recherche par mots-clés : mise de côté, peut-être pour une
    future mise à jour. Elle se brancherait dans correspond().)
 
@@ -22,14 +24,15 @@ const LANGUE = "fr-FR";          // "en-GB" pour la version anglaise
 const TAILLE_LOT = 24;           // nombre de previews affichées d'un coup (puis « Voir plus »)
 const FICHIER_INDEX = "index.json"; // dans le même dossier que la page (fr/ressources/)
 
-// Noms des filtres dans l'adresse : ressources.html?nature=manifeste,analyse&pole=budget
+// Noms des filtres dans l'adresse : ressources.html?nature=manifeste,analyse&sujet=paysage
 const PARAMETRE_NATURE = "nature";
-const PARAMETRE_POLE = "pole";
+const PARAMETRE_SUJET = "sujet";
+const ANCIENS_PARAMETRES = ["pole"]; // filtres d'avant les sujets : retirés de l'adresse
 
 /* ----------------------------------------------------------
    TEXTES DE L'INTERFACE – tout est regroupé ici.
    Pour l'anglais : ajouter une entrée "en-GB" et changer LANGUE.
-   (Les noms des natures et des pôles viennent de index.json.)
+   (Les noms des natures et des sujets viennent de index.json.)
    ---------------------------------------------------------- */
 const TEXTES = {
     "fr-FR": {
@@ -38,10 +41,10 @@ const TEXTES = {
         calendrier: "Calendrier",
         epingle: "Épinglé",
         nature: "Nature :",                     // lus par les lecteurs d'écran devant les infos de la preview
-        poles: "Pôles :",
+        sujets: "Sujets :",
         // Filtres
         bandeauNatures: "Nature",
-        bandeauPoles: "Pôle",
+        bandeauSujets: "Sujet",
         effacerFiltres: "Effacer les filtres",
         // Liste
         voirPlus: "Voir plus",
@@ -100,6 +103,18 @@ function lireListe(liste) {
     return resultat;
 }
 
+// [{ valeur, couleur }, …] → Map valeur → nom de la couleur dans la palette (fr/couleurs.css).
+// Seuls les noms simples (lettres, chiffres, tirets) sont gardés ; sans couleur = neutre.
+function lireCouleurs(liste) {
+    const resultat = new Map();
+    if (!Array.isArray(liste)) return resultat;
+    for (const element of liste) {
+        const couleur = texte(element?.couleur);
+        if (texte(element?.valeur) && /^[a-z0-9-]+$/.test(couleur)) resultat.set(texte(element.valeur), couleur);
+    }
+    return resultat;
+}
+
 // Vignette { src, srcset, largeur, hauteur } valide → nettoyée ; sinon null (image de remplacement)
 function lireVignette(v) {
     if (!v || !adresseDuSite(v.src)) return null;
@@ -121,7 +136,8 @@ function comparerDocuments(a, b) {
 
 function preparerIndex(donnees) {
     natures = lireListe(donnees?.natures);
-    poles = lireListe(donnees?.poles);
+    sujets = lireListe(donnees?.sujets);
+    couleursSujets = lireCouleurs(donnees?.sujets);
 
     if (!Array.isArray(donnees?.documents)) {
         console.warn("[ressources] Le fichier ne contient pas de liste « documents ».", donnees);
@@ -144,7 +160,7 @@ function preparerIndex(donnees) {
             titre: texte(brut.titre),
             date: lireDate(brut.date),                                   // null = sans date (en fin de liste)
             nature: natures.has(nature) ? nature : null,                  // null = style neutre
-            poles: (Array.isArray(brut.poles) ? brut.poles : []).map(texte).filter((p) => poles.has(p)),
+            sujets: (Array.isArray(brut.sujets) ? brut.sujets : []).map(texte).filter((s) => sujets.has(s)),
             epingle: brut.epingle === true,
             format: texte(brut.format),
             vignette: lireVignette(brut.vignette),                       // null = image de remplacement
@@ -215,7 +231,7 @@ function creerPunaise() {
     return repere;
 }
 
-// Une info du socle (nature, pôles) ; l'étiquette n'est lue que par les lecteurs d'écran
+// Une info du socle (nature, sujets) ; l'étiquette n'est lue que par les lecteurs d'écran
 function creerInfo(classe, etiquette, contenu) {
     const info = creer("span", classe);
     if (etiquette) info.append(creer("span", "visuellement-masque", `${etiquette} `));
@@ -223,7 +239,7 @@ function creerInfo(classe, etiquette, contenu) {
     return info;
 }
 
-// Les infos écrites sur le socle, en 2 lignes : « NATURE · date », puis les pôles
+// Les infos écrites sur le socle, en 2 lignes : « NATURE · date », puis les sujets
 function creerInfos(doc) {
     const infos = creer("span", "preview-infos");
     const bloc = creer("span", "preview-infos-texte");
@@ -237,7 +253,7 @@ function creerInfos(doc) {
         ligne1.append(date);
     }
     if (ligne1.childNodes.length) bloc.append(ligne1);
-    if (doc.poles.length) bloc.append(creerInfo("preview-poles", T.poles, doc.poles.map((p) => poles.get(p)).join(" · ")));
+    if (doc.sujets.length) bloc.append(creerInfo("preview-sujets", T.sujets, doc.sujets.map((s) => sujets.get(s)).join(" · ")));
 
     infos.append(bloc);
     return infos;
@@ -276,7 +292,8 @@ function creerPreview(doc) {
    ---------------------------------------------------------- */
 let documents = [];               // liste préparée par preparerIndex(), déjà triée
 let natures = new Map();          // valeur → nom affiché (« compte-rendu » → « Compte rendu »)
-let poles = new Map();
+let sujets = new Map();           // valeur → nom affiché (« paysage » → « Paysage »)
+let couleursSujets = new Map();   // valeur → nom de la couleur dans la palette (« paysage » → « menthe »)
 let etatChargement = "en-cours";  // "en-cours", "charge" ou "erreur"
 let visibles = [];                // documents qui passent les filtres (recalculé à chaque clic)
 let nbAffiches = 0;               // combien de previews sont dans la page
@@ -284,7 +301,7 @@ let nbAffiches = 0;               // combien de previews sont dans la page
 // Filtres choisis (aussi dans l'adresse). Un ensemble vide = ce bandeau ne filtre rien.
 const filtres = {
     natures: new Set(),
-    poles: new Set(),
+    sujets: new Set(),
 };
 
 /* ----------------------------------------------------------
@@ -297,17 +314,25 @@ const filtres = {
    ---------------------------------------------------------- */
 function correspond(doc) {
     const natureOk = filtres.natures.size === 0 || filtres.natures.has(doc.nature);
-    const poleOk = filtres.poles.size === 0 || doc.poles.some((p) => filtres.poles.has(p));
-    return natureOk && poleOk;
+    const sujetOk = filtres.sujets.size === 0 || doc.sujets.some((s) => filtres.sujets.has(s));
+    return natureOk && sujetOk;
 }
 
-const filtresActifs = () => filtres.natures.size > 0 || filtres.poles.size > 0;
+const filtresActifs = () => filtres.natures.size > 0 || filtres.sujets.size > 0;
 
-// Un bandeau de boutons : un bouton par valeur, qui s'allume et s'éteint au clic
-function remplirBandeau(idConteneur, valeurs, choix) {
+// Un bandeau de boutons : un bouton par valeur, qui s'allume et s'éteint au clic.
+// couleurs (facultatif, bandeau des sujets) : chaque bouton prend la couleur de son sujet
+// (contour, puis fond quand il est choisi : voir .filtre--sujet dans ressources.css).
+// La couleur vient de la palette (fr/couleurs.css) ; inconnue ou absente = couleur neutre.
+function remplirBandeau(idConteneur, valeurs, choix, couleurs = null) {
     const conteneur = document.getElementById(idConteneur);
     conteneur.replaceChildren(...[...valeurs].map(([valeur, nom]) => {
         const bouton = creer("button", "filtre", nom);
+        if (couleurs) {
+            bouton.classList.add("filtre--sujet");
+            const couleur = couleurs.get(valeur);
+            if (couleur) bouton.style.setProperty("--couleur-sujet", `var(--palette-${couleur}, var(--couleur-sujet-neutre))`);
+        }
         bouton.type = "button";
         bouton.dataset.valeur = valeur;
         bouton.addEventListener("click", () => {
@@ -321,7 +346,7 @@ function remplirBandeau(idConteneur, valeurs, choix) {
 
 // Allume les boutons choisis (aria-pressed : « enfoncé » pour les lecteurs d'écran)
 function afficherEtatFiltres() {
-    for (const [idConteneur, choix] of [["bandeau-natures", filtres.natures], ["bandeau-poles", filtres.poles]]) {
+    for (const [idConteneur, choix] of [["bandeau-natures", filtres.natures], ["bandeau-sujets", filtres.sujets]]) {
         for (const bouton of document.getElementById(idConteneur).children) {
             bouton.setAttribute("aria-pressed", String(choix.has(bouton.dataset.valeur)));
         }
@@ -338,20 +363,20 @@ function filtresModifies() {
 
 function effacerFiltres() {
     filtres.natures.clear();
-    filtres.poles.clear();
+    filtres.sujets.clear();
     filtresModifies();
     document.querySelector(".filtre")?.focus(); // le bouton « Effacer » disparaît : le clavier va au premier filtre
 }
 
 function preparerFiltres() {
     remplirBandeau("bandeau-natures", natures, filtres.natures);
-    remplirBandeau("bandeau-poles", poles, filtres.poles);
+    remplirBandeau("bandeau-sujets", sujets, filtres.sujets, couleursSujets);
     afficherEtatFiltres();
     document.getElementById("filtres").hidden = false;
 }
 
 /* ----------------------------------------------------------
-   ADRESSE (?nature=manifeste,analyse&pole=budget)
+   ADRESSE (?nature=manifeste,analyse&sujet=paysage)
    Les filtres choisis sont écrits dans l'adresse, pour qu'on
    puisse partager un lien vers une sélection. On remplace
    l'adresse (replaceState) sans créer d'entrée d'historique :
@@ -369,19 +394,20 @@ function lireAdresse() {
         }
     };
     lire(PARAMETRE_NATURE, natures, filtres.natures);
-    lire(PARAMETRE_POLE, poles, filtres.poles);
+    lire(PARAMETRE_SUJET, sujets, filtres.sujets);
     ecrireAdresse(); // nettoie l'adresse si elle contenait des valeurs inconnues
 }
 
 function ecrireAdresse() {
     const parametres = new URLSearchParams(location.search);
     parametres.delete(PARAMETRE_NATURE);
-    parametres.delete(PARAMETRE_POLE);
+    parametres.delete(PARAMETRE_SUJET);
+    for (const ancien of ANCIENS_PARAMETRES) parametres.delete(ancien); // un vieux lien ?pole=… montre tout
     // Dans l'ordre des bandeaux, séparées par des virgules (plus lisible que %2C)
     const enTexte = (connues, choix) => [...connues.keys()].filter((v) => choix.has(v)).map(encodeURIComponent).join(",");
     const morceaux = [parametres.toString()];
     if (filtres.natures.size) morceaux.push(`${PARAMETRE_NATURE}=${enTexte(natures, filtres.natures)}`);
-    if (filtres.poles.size) morceaux.push(`${PARAMETRE_POLE}=${enTexte(poles, filtres.poles)}`);
+    if (filtres.sujets.size) morceaux.push(`${PARAMETRE_SUJET}=${enTexte(sujets, filtres.sujets)}`);
     const recherche = morceaux.filter(Boolean).join("&");
     history.replaceState(null, "", `${location.pathname}${recherche ? `?${recherche}` : ""}${location.hash}`);
 }
@@ -440,7 +466,7 @@ function remplirTextesFixes() {
     document.getElementById("texte-accueil").textContent = T.accueil;
     document.getElementById("texte-calendrier").textContent = T.calendrier;
     document.getElementById("titre-natures").textContent = T.bandeauNatures;
-    document.getElementById("titre-poles").textContent = T.bandeauPoles;
+    document.getElementById("titre-sujets").textContent = T.bandeauSujets;
     document.getElementById("effacer-filtres").textContent = T.effacerFiltres;
     document.getElementById("bouton-voir-plus").textContent = T.voirPlus;
 }
@@ -463,7 +489,7 @@ async function chargerIndex() {
         afficherMessage(T.erreurChargement);
         return;
     }
-    lireAdresse();       // filtres d'un lien partagé (il faut connaître les natures et pôles d'abord)
+    lireAdresse();       // filtres d'un lien partagé (il faut connaître les natures et sujets d'abord)
     preparerFiltres();
     afficherListe();
 }

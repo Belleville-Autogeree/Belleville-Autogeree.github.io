@@ -2,8 +2,9 @@
 titre: "Exemple – Manifeste de la mobilisation"
 date_publication: 2026-10-20
 nature: manifeste
-poles:
-  - section-pilote
+sujets:
+  - fr/sujets/reflexion.json
+  - fr/sujets/sujet-supprime.json  # volontairement inexistant : teste un sujet supprimé (avertissement)
 image: /fr/ressources/exemples/fichiers/exemple-manifeste.jpg
 epingle: false
 sous_titre: ""

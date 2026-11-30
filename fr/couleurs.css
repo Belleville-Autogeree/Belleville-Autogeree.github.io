@@ -1,0 +1,34 @@
+/* ==========================================================
+   COULEURS PARTAGÉES ENTRE LES PAGES
+   Chargé par les pages qui en ont besoin (Ressources, Agenda…).
+
+   PALETTE DES SUJETS
+   Chaque sujet (Pages CMS → « Sujets ») choisit une de ces
+   couleurs par son nom : « menthe » → --palette-menthe.
+   Changer un code couleur ici change tous les sujets qui
+   l'utilisent, sur tout le site.
+
+   ⚠️ Les noms (--palette-NOM) doivent rester identiques aux
+   valeurs du champ « couleur » des sujets, dans .pages.yml.
+   Pour ajouter une couleur : une ligne ici, et la même valeur
+   dans .pages.yml. Une couleur inconnue donne la couleur neutre.
+
+   Toutes ces couleurs sont assez claires pour qu'un texte
+   sombre reste lisible dessus, et se distinguent du fond jaune
+   de l'agenda.
+   ========================================================== */
+:root {
+    --palette-rouge: #ff4d4d;
+    --palette-corail: #ff9f8a;
+    --palette-peche: #ffd9a1;
+    --palette-rose: #f79cea;
+    --palette-mauve: #cfadff;
+    --palette-lavande: #ba89ff;
+    --palette-menthe: #9fe2bf;
+    --palette-vert-anis: #c8e66b;
+    --palette-bleu-ciel: #9cc9ff;
+    --palette-turquoise: #1fafdb;
+
+    /* Sans sujet, ou couleur inconnue : crème */
+    --couleur-sujet-neutre: #fff4e9;
+}

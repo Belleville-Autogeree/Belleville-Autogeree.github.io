@@ -2,9 +2,8 @@
 titre: CLARIFICATION
 date_publication: 2026-11-18
 nature: manifeste
-poles:
-  - section-pilote
-  - communication
+sujets:
+  - fr/sujets/reflexion.json
 image: /fr/ressources/fichiers/image-clarification-site.png
 epingle: true
 sous_titre: A propos de ces dernières semaines

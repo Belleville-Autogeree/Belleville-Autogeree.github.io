@@ -2,9 +2,9 @@
 titre: "Exemple – Compte rendu de l'assemblée générale"
 date_publication: 2026-11-02
 nature: compte-rendu
-poles:
-  - mouvement-social
-  - communication
+sujets:
+  - fr/sujets/occupation-ecole.json
+  - fr/sujets/mal-logement.json
 image: /fr/ressources/exemples/fichiers/exemple-compte-rendu.jpg
 epingle: true
 sous_titre: "Format « texte publié directement » : document fictif, épinglé"

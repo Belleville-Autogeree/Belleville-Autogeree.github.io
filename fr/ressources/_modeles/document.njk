@@ -89,8 +89,8 @@
                     {%- if r.date %}
                     <time datetime="{{ r.date }}">{{ r.dateAffichee }}</time>
                     {%- endif %}
-                    {%- if r.polesNoms.length %}
-                    <span class="doc-poles"><span class="visuellement-masque">{{ t.poles }} : </span>{{ r.polesNoms | join(" · ") }}</span>
+                    {%- if r.sujetsNoms.length %}
+                    <span class="doc-sujets"><span class="visuellement-masque">{{ t.sujets }} : </span>{{ r.sujetsNoms | join(" · ") }}</span>
                     {%- endif %}
                 </p>
             </header>

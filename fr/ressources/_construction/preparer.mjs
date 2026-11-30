@@ -12,7 +12,8 @@
    - PDF > POIDS_MAX_PDF                → document non publié
    - date manquante ou illisible        → publié, en fin de liste, sans date
    - nature inconnue                    → publié, style neutre, sans nature
-   - pôle inconnu                       → cette valeur est ignorée
+   - pas de sujet                       → publié, sans sujet (c'est permis)
+   - sujet inconnu (supprimé…)          → cette valeur est ignorée
    - image introuvable ou illisible     → publié, image de remplacement
    - PDF introuvable                    → publié, comme texte (ou lien)
    - lien invalide                      → publié, comme texte
@@ -24,8 +25,9 @@ import { existsSync, statSync, mkdirSync, copyFileSync } from "node:fs";
 import Image from "@11ty/eleventy-img";
 import {
     ADRESSE_SITE, DOSSIER_SITE, POIDS_MAX_IMAGE, POIDS_MAX_PDF, IMAGES,
-    NOMS_NATURES, NOMS_POLES, T, formatDate,
+    NOMS_NATURES, T, formatDate,
 } from "./reglages.mjs";
+import { lireSujets, identifiantSujet } from "./sujets.mjs";
 
 /* ----------------------------------------------------------
    PETITS OUTILS
@@ -146,7 +148,7 @@ function lireChamps(data) {
         titre: data.titre,
         date_publication: data.date_publication,
         nature: data.nature,
-        poles: liste(data.poles),
+        sujets: liste(data.sujets),
         image: data.image,
         epingle: data.epingle,
         sous_titre: data.sous_titre,
@@ -157,12 +159,12 @@ function lireChamps(data) {
 
 export function preparerRessource(data, inputPath) {
     const champs = lireChamps(data);
-    // La clé change si un champ ou un fichier joint change (utile avec npm run local)
+    // La clé change si un champ, un fichier joint ou la liste des sujets change (utile avec npm run local)
     const dateFichier = (chemin) => {
         const fichier = texte(chemin) && fichierDuDepot(texte(chemin));
         return fichier ? statSync(fichier).mtimeMs : 0;
     };
-    const cle = JSON.stringify([inputPath, champs, dateFichier(champs.image), dateFichier(champs.pdf)]);
+    const cle = JSON.stringify([inputPath, champs, dateFichier(champs.image), dateFichier(champs.pdf), lireSujets()]);
     if (!dejaPrepares.has(cle)) dejaPrepares.set(cle, preparer(champs, inputPath));
     return dejaPrepares.get(cle);
 }
@@ -205,9 +207,15 @@ async function preparer(data, inputPath) {
     const nature = Object.hasOwn(NOMS_NATURES, natureBrute) ? natureBrute : null;
     if (!nature) avertir(`nature ${natureBrute ? `inconnue (« ${natureBrute} »)` : "manquante"} → style neutre`);
 
-    const polesBruts = data.poles.map(texte).filter(Boolean);    // déjà une liste (lireChamps)
-    const poles = [...new Set(polesBruts.filter((p) => Object.hasOwn(NOMS_POLES, p)))];
-    for (const p of polesBruts) if (!Object.hasOwn(NOMS_POLES, p)) avertir(`pôle inconnu ignoré (« ${p} »)`);
+    // Sujets : Pages CMS écrit le chemin du fichier ("fr/sujets/paysage.json") → "paysage".
+    // Un sujet supprimé depuis (ou mal écrit) est ignoré ; les doublons aussi.
+    const nomsSujets = new Map(lireSujets().map((s) => [s.valeur, s.nom]));
+    const sujets = [];
+    for (const brut of data.sujets.map(texte).filter(Boolean)) {   // déjà une liste (lireChamps)
+        const id = identifiantSujet(brut);
+        if (!nomsSujets.has(id)) avertir(`sujet inconnu ignoré (« ${brut} ») : il a peut-être été supprimé`);
+        else if (!sujets.includes(id)) sujets.push(id);
+    }
 
     const lienBrut = texte(data.lien);
     const lien = lienBrut ? lireLien(lienBrut) : null;
@@ -242,8 +250,8 @@ async function preparer(data, inputPath) {
         dateAffichee,         // « 2 novembre 2026 » ou ""
         nature,               // "compte-rendu" ou null (= style neutre)
         natureNom,
-        poles,                // ["mouvement-social", …], peut être vide
-        polesNoms: poles.map((p) => NOMS_POLES[p]),
+        sujets,               // ["paysage", …], peut être vide
+        sujetsNoms: sujets.map((s) => nomsSujets.get(s)),
         epingle: data.epingle === true || data.epingle === "true",
         format,               // "texte", "pdf" ou "lien"
         pdf: format === "pdf" ? cheminPdf : "",
@@ -264,7 +272,7 @@ export function entreeIndex(r) {
         titre: r.titre,
         date: r.date,
         nature: r.nature,
-        poles: r.poles,
+        sujets: r.sujets,
         epingle: r.epingle,
         format: r.format,
         vignette: r.images ? r.images.vignette : null,

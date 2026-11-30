@@ -168,29 +168,17 @@ content:
             - value: analyse
               label: Analyse
 
-      - name: poles
-        label: Pôles liés
-        description: Au moins un.
-        type: select
-        required: true
+      # Choisis dans la liste « Sujets » (en bas du menu de Pages CMS).
+      # Pages CMS enregistre le chemin du fichier du sujet (ex. fr/sujets/paysage.json).
+      - name: sujets
+        label: Sujets
+        description: Facultatif, plusieurs possibles. La liste se gère dans « Sujets ».
+        type: reference
         options:
+          collection: sujets
           multiple: true
-          min: 1
-          values:
-            - value: section-pilote
-              label: Section pilote
-            - value: releve
-              label: Relevé
-            - value: mouvement-social
-              label: Mouvement social
-            - value: graphisme
-              label: Graphisme
-            - value: budget
-              label: Budget
-            - value: occupation-ecole
-              label: Occupation de l'école
-            - value: communication
-              label: Communication
+          search: nom
+          label: "{fields.nom}"
 
       - name: image
         label: Image de preview
@@ -249,3 +237,76 @@ content:
           media: ressources
           format: markdown
           rename: safe
+
+  # ==========================================================
+  # SUJETS
+  # La liste unique des sujets, partagée par l'agenda et les
+  # ressources. Un sujet = un petit fichier .json dans fr/sujets/.
+  # Un sujet ajouté ici apparaît tout seul dans les filtres de la
+  # page Ressources et dans les choix des formulaires.
+  #
+  # ⚠️ Pour renommer un sujet, change seulement son « Nom » :
+  # le nom du fichier sert d'identifiant (les documents et
+  # événements qui citent ce sujet le retrouvent grâce à lui).
+  # Un sujet supprimé est simplement ignoré là où il était cité.
+  # ==========================================================
+  - name: sujets
+    label: Sujets
+    type: collection                  # plusieurs fichiers : un par sujet
+    path: fr/sujets
+    format: json
+    filename: "{primary}.json"        # ex. « Mal-logement » → mal-logement.json
+    view:
+      fields: [nom, couleur, ordre]
+      primary: nom
+      sort: [ordre, nom]
+      default:
+        sort: ordre
+        order: asc
+    fields:
+      - name: nom
+        label: Nom du sujet
+        description: Tel qu'il s'affiche sur le site (filtres, fiches).
+        type: string
+        required: true
+        options:
+          maxlength: 40
+
+      # Les valeurs doivent rester identiques aux noms --palette-… de fr/couleurs.css
+      # (c'est là que chaque couleur est réglée).
+      - name: couleur
+        label: Couleur
+        description: >-
+          Couleur des cartes de l'agenda et du bouton de ce sujet dans les filtres
+          de la page Ressources. Choisis une couleur qu'aucun autre sujet n'utilise.
+        type: select
+        required: true
+        options:
+          values:
+            - value: rouge
+              label: Rouge
+            - value: corail
+              label: Corail
+            - value: peche
+              label: Pêche
+            - value: rose
+              label: Rose
+            - value: mauve
+              label: Mauve
+            - value: lavande
+              label: Lavande
+            - value: menthe
+              label: Menthe
+            - value: vert-anis
+              label: Vert anis
+            - value: bleu-ciel
+              label: Bleu ciel
+            - value: turquoise
+              label: Turquoise
+
+      - name: ordre
+        label: Ordre d'affichage
+        description: >-
+          Facultatif. Les sujets sont rangés du plus petit nombre au plus grand
+          (dans les filtres et les listes), puis par ordre alphabétique.
+        type: number

@@ -8,13 +8,16 @@
    Forme du fichier :
    {
      "natures":   [{ "valeur": "compte-rendu", "nom": "Compte rendu" }, …],
-     "poles":     [{ "valeur": "budget", "nom": "Budget" }, …],
-     "documents": [{ "url", "titre", "date", "nature", "poles",
+     "sujets":    [{ "valeur": "paysage", "nom": "Paysage", "couleur": "menthe" }, …],
+     "documents": [{ "url", "titre", "date", "nature", "sujets",
                      "epingle", "format", "vignette" }, …]   (déjà triés)
    }
+   Les sujets viennent de fr/sujets/ (gérés dans Pages CMS) ;
+   « couleur » est un nom de la palette (fr/couleurs.css), ou null.
    ========================================================== */
 import { preparerRessource, entreeIndex, comparerDocuments } from "./_construction/preparer.mjs";
-import { NOMS_NATURES, NOMS_POLES } from "./_construction/reglages.mjs";
+import { NOMS_NATURES } from "./_construction/reglages.mjs";
+import { lireSujets, sujetPublic } from "./_construction/sujets.mjs";
 
 export const data = {
     permalink: "/fr/ressources/index.json",
@@ -31,7 +34,7 @@ export async function render(data) {
 
     return JSON.stringify({
         natures: enListe(NOMS_NATURES),
-        poles: enListe(NOMS_POLES),
+        sujets: lireSujets().map(sujetPublic),
         documents,
     });
 }

@@ -3,8 +3,10 @@
    (lus par Eleventy sur GitHub, jamais envoyés aux visiteurs :
    les fichiers .mjs ne sont pas publiés).
 
-   ⚠️ Les valeurs des natures et des pôles doivent rester
-   identiques à celles de .pages.yml (champs nature et poles).
+   ⚠️ Les valeurs des natures doivent rester identiques à
+   celles de .pages.yml (champ nature).
+   Les sujets ne sont pas ici : ils se gèrent dans Pages CMS
+   (dossier fr/sujets/, lu par sujets.mjs).
    ========================================================== */
 
 /* ----------------------------------------------------------
@@ -34,7 +36,7 @@ export const IMAGES = {
 };
 
 /* ----------------------------------------------------------
-   NATURES ET PÔLES (valeur → nom affiché)
+   NATURES (valeur → nom affiché)
    L'ordre ici est l'ordre des boutons de filtre.
    ---------------------------------------------------------- */
 export const NATURES = {
@@ -48,18 +50,6 @@ export const NATURES = {
     },
 };
 
-export const POLES = {
-    "fr-FR": {
-        "section-pilote": "Section pilote",
-        releve: "Relevé",
-        "mouvement-social": "Mouvement social",
-        graphisme: "Graphisme",
-        budget: "Budget",
-        "occupation-ecole": "Occupation de l'école",
-        communication: "Communication",
-    },
-};
-
 /* ----------------------------------------------------------
    TEXTES DES PAGES DE DOCUMENT – tout est regroupé ici.
    Pour l'anglais : ajouter une entrée "en-GB" et changer LANGUE.
@@ -70,7 +60,7 @@ export const TEXTES = {
         retour: "Toutes les ressources",                      // lu par les lecteurs d'écran (la flèche)
         accueil: "Accueil",                                    // disques en haut à droite
         calendrier: "Calendrier",
-        poles: "Pôles",
+        sujets: "Sujets",
         ouvrirPdf: "Ouvrir le PDF",
         lecteurPdf: (titre) => `${titre} (PDF)`,              // nom du lecteur, pour les lecteurs d'écran
         ouvrirLien: "Ouvrir le lien",
@@ -82,7 +72,6 @@ export const TEXTES = {
 // Raccourcis pour la langue choisie
 export const T = TEXTES[LANGUE];
 export const NOMS_NATURES = NATURES[LANGUE];
-export const NOMS_POLES = POLES[LANGUE];
 
 // « 2 novembre 2026 ». Les dates sont lues à minuit UTC : on les affiche en UTC
 // pour ne jamais tomber la veille.

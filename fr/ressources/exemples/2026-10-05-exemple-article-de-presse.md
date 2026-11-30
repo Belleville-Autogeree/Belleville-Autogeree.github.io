@@ -2,9 +2,7 @@
 titre: "Exemple – Article de presse sur la mobilisation"
 date_publication: 2026-10-05
 nature: presse
-poles:
-  - communication
-  - occupation-ecole
+sujets: []  # volontairement sans sujet : teste un document sans sujet
 image: ""
 epingle: false
 sous_titre: ""

@@ -27,7 +27,7 @@
     --interligne: 1.6;
     --taille-titre: clamp(1.7rem, 4vw, 2.4rem);
     --taille-sous-titre: 1.2rem;
-    --taille-petit: 0.9rem;           /* nature, date, pôles */
+    --taille-petit: 0.9rem;           /* nature, date, sujets */
 
     /* ---------- Mise en page ---------- */
     --largeur-feuille: 760px;

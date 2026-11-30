@@ -27,7 +27,9 @@
     --epaississement-filtre: 1.5px;   /* contour ajouté au survol */
     --couleur-filtre-actif: #913a4e;  /* fond d'un bouton sélectionné : le rouge du site */
     --couleur-texte-filtre-actif: #f5f9a3;
-    --couleur-titre-bandeau: #f5f9a3; /* « Nature », « Pôle », sur le bleu */
+    --couleur-titre-bandeau: #f5f9a3; /* « Nature », « Sujet », sur le bleu */
+    --couleur-texte-sujet-actif: #2b1a1f; /* texte d'un sujet sélectionné : sombre, lisible
+                                             sur toutes les couleurs de fr/couleurs.css */
     --couleur-ligne: #913a4e;         /* lignes entre les bandeaux et sous les bandeaux */
 
     /* Previews */
@@ -84,7 +86,7 @@
     /* ---------- En-tête fixe ---------- */
     --epaisseur-ligne-bandeaux: 1px;  /* ligne entre les deux bandeaux */
     --epaisseur-ligne-entete: 2px;    /* ligne sous les bandeaux (comme sous les jours de l'agenda) */
-    --largeur-titre-bandeau: 3.6rem;  /* place de « NATURE », « PÔLE » */
+    --largeur-titre-bandeau: 3.6rem;  /* place de « NATURE », « SUJET » */
 
     /* ---------- Espacements ---------- */
     --marge-page: 16px;
@@ -228,7 +230,7 @@ html {
     display: none;
 }
 
-/* Un bandeau, sur UNE seule ligne : son titre (« Nature », « Pôle »), puis ses boutons.
+/* Un bandeau, sur UNE seule ligne : son titre (« Nature », « Sujet »), puis ses boutons.
    S'il n'y a pas assez de place (fenêtre étroite, téléphone), les boutons défilent
    de côté (au doigt, ou avec la molette + Maj) au lieu de passer à la ligne. */
 .bandeau {
@@ -308,7 +310,18 @@ html {
     outline-offset: 2px;
 }
 
-/* « Effacer les filtres » : au bout de la ligne des pôles, seulement quand un filtre est actif */
+/* Filtres des sujets : la couleur du sujet remplace le bordeaux.
+   Non sélectionné : contour de la couleur du sujet (texte clair, sans fond).
+   Sélectionné : fond de la couleur du sujet, texte sombre.
+   Survol : le contour s'épaissit, dans la même couleur.
+   --couleur-sujet est écrite par ressources.js (la couleur choisie dans Pages CMS). */
+.filtre--sujet {
+    --couleur-filtre: var(--couleur-sujet, var(--couleur-sujet-neutre));
+    --couleur-filtre-actif: var(--couleur-sujet, var(--couleur-sujet-neutre));
+    --couleur-texte-filtre-actif: var(--couleur-texte-sujet-actif);
+}
+
+/* « Effacer les filtres » : au bout de la ligne des sujets, seulement quand un filtre est actif */
 .effacer-filtres {
     flex: none;
     margin-left: auto;
@@ -625,7 +638,7 @@ html {
     /* Le texte, dans la tranche droite du socle, à la verticale.
        writing-mode: vertical-rl met le texte à la verticale ; la rotation
        de 180° le fait lire de bas en haut, comme le dos d'un livre.
-       Deux lignes : « NATURE · date » (côté image), puis les pôles. */
+       Deux lignes : « NATURE · date » (côté image), puis les sujets. */
     .preview-infos-texte {
         position: absolute;
         top: var(--decalage-volet);
