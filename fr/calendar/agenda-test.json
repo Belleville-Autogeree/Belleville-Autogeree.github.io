@@ -21,6 +21,7 @@
         "fr/sujets/occupation-ecole.json"
       ],
       "type": "reunion",
+      "importance": "tres-important",
       "quoi": "AG hebdomadaire",
       "qui": "Tout le monde",
       "ou": "Amphi 1",
@@ -48,6 +49,7 @@
         "fr/sujets/pedagogie.json"
       ],
       "type": "formation",
+      "importance": "important",
       "quoi": "Formation",
       "qui": "Commission communication",
       "ou": "Salle 204",
@@ -58,6 +60,7 @@
       "debut": "2026-11-06T17:30",
       "fin": "2026-11-06T18:00",
       "type": "reunion",
+      "importance": "tres-important",
       "quoi": "Réunion courte",
       "qui": "Commission logistique",
       "ou": "Cafétéria",
@@ -71,6 +74,7 @@
         "paysage"
       ],
       "type": "reunion",
+      "importance": "important",
       "quoi": "Annonce",
       "qui": "Tout le monde",
       "ou": "Hall",
@@ -84,6 +88,7 @@
         "fr/sujets/sujet-supprime.json"
       ],
       "type": "projection",
+      "importance": "urgent",
       "quoi": "Film puis discussion",
       "qui": "Ciné-club",
       "ou": "Amphi 2",
@@ -110,6 +115,7 @@
         "fr/sujets/reflexion.json"
       ],
       "type": "reunion",
+      "importance": "Très important",
       "quoi": "Organisation de la semaine",
       "qui": "Tout le monde",
       "ou": "Amphi 1",
@@ -121,6 +127,7 @@
       "fin": "2026-11-12T17:00",
       "sujets": "fr/sujets/mal-logement.json",
       "type": "atelier",
+      "importance": "important",
       "quoi": "Rédaction et impression",
       "qui": "Commission communication",
       "ou": "Salle 108",

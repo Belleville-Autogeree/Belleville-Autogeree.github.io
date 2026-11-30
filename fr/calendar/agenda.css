@@ -500,6 +500,8 @@ body[data-mode="semaine"] .case-jour:last-child {
     flex: 1;
     min-height: 0;                    /* sans ça, un enfant flex refuse de rétrécir et ne défile pas */
     overflow-y: auto;
+    overflow-x: hidden;               /* la forme d'un événement très important peut dépasser au bord
+                                         droit : elle est coupée, sans barre de défilement horizontale */
     scrollbar-gutter: stable;         /* même réserve que la barre des jours (alignement) */
     padding: var(--espace) var(--marge-page) var(--marge-page);
 }
@@ -580,27 +582,53 @@ body[data-mode="semaine"] .agenda {
    3 événements en même temps → --nb-colonnes: 3, et chacun
    a --colonne 0, 1 ou 2.
    ========================================================== */
+/* Une carte = deux couches :
+   - ::before : la FORME colorée (rectangle arrondi, ou zigzag selon l'importance) ;
+   - .carte-contenu : le TEXTE, qui ne déborde jamais de la carte.
+   Ainsi, la forme d'un événement « très important » peut déborder sur les
+   cases voisines sans que son texte déborde avec elle. */
 .agenda-carte {
     grid-column: 1;
     position: relative;
     z-index: 1;                       /* au-dessus des traits des heures */
+    isolation: isolate;               /* la forme (z-index -1) reste sous le texte de SA carte */
     width: calc(100% / var(--nb-colonnes) - var(--ecart-cartes));
     margin: calc(var(--ecart-cartes) / 2) 0;
     margin-left: calc(100% * var(--colonne) / var(--nb-colonnes) + var(--ecart-cartes) / 2);
     min-height: 0;
-    overflow: hidden;                 /* un texte trop long ne déborde pas de la carte */
 
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    padding: var(--marge-interne-carte);
+    display: flex;                    /* le contenu remplit toute la carte */
+    padding: 0;
     border: var(--bordure-carte);
-    border-radius: var(--rayon-carte);
-    background: var(--couleur-carte, var(--couleur-sujet-neutre));
+    background: none;                 /* la couleur est peinte sur la forme (::before) */
     color: var(--couleur-texte-carte);
     font: inherit;
     text-align: left;
     cursor: pointer;
+}
+
+/* La forme colorée, sous le texte.
+   --forme (un polygone) et --debord sont écrits par agenda.js pour les
+   événements importants ; sinon : rectangle aux coins arrondis, comme avant. */
+.agenda-carte::before {
+    content: "";
+    position: absolute;
+    inset: calc(var(--debord, 0px) * -1);   /* « très important » : plus grande que la carte */
+    z-index: -1;
+    border-radius: var(--rayon-carte);
+    background: var(--couleur-carte, var(--couleur-sujet-neutre));
+    clip-path: var(--forme, none);
+}
+
+/* Le texte de la carte */
+.carte-contenu {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: var(--marge-interne-carte);
+    overflow: hidden;                 /* un texte trop long ne déborde pas de la carte */
 }
 
 .agenda-carte:hover {
@@ -610,20 +638,40 @@ body[data-mode="semaine"] .agenda {
 .agenda-carte:focus-visible {
     outline: 3px solid var(--couleur-bordeaux);
     outline-offset: 2px;
-    z-index: 2;
+    z-index: 3;                       /* au-dessus même d'un événement très important */
 }
 
 /* Coupée par le haut ou le bas de la grille : coins carrés de ce côté */
 .agenda-carte.est-coupee-haut {
-    border-top-left-radius: 0;
-    border-top-right-radius: 0;
     margin-top: 0;
 }
 
+.agenda-carte.est-coupee-haut::before {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+}
+
 .agenda-carte.est-coupee-bas {
+    margin-bottom: 0;
+}
+
+.agenda-carte.est-coupee-bas::before {
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
-    margin-bottom: 0;
+}
+
+/* ---------- Importance ----------
+   La forme en zigzag est calculée par agenda.js (réglages FORMES) :
+   - important : zigzag régulier, dents dans la marge de la carte ;
+   - très important : grandes dents irrégulières qui débordent sur les
+     cases voisines, et la carte passe au-dessus des autres. */
+.agenda-carte.importance-important::before,
+.agenda-carte.importance-tres-important::before {
+    border-radius: 0;                 /* c'est le zigzag qui fait la forme */
+}
+
+.agenda-carte.importance-tres-important {
+    z-index: 2;
 }
 
 /* Étiquette du type (« RÉUNION ») : petit rectangle au fond légèrement teinté, sans contour,
@@ -682,7 +730,7 @@ body[data-mode="semaine"] .agenda {
 }
 
 /* Version compacte (événement court) : titre et horaire sur une ligne */
-.agenda-carte.est-compacte {
+.est-compacte .carte-contenu {
     flex-direction: row;
     align-items: center;
     justify-content: center;
@@ -727,7 +775,7 @@ body[data-mode="semaine"] .agenda {
     height: var(--epaisseur-maintenant);
     transform: translateY(-50%);
     background: var(--couleur-maintenant);
-    z-index: 3;                       /* au-dessus des cartes */
+    z-index: 4;                       /* au-dessus des cartes, même très importantes */
     pointer-events: none;             /* ne gêne pas les clics */
 }
 
@@ -827,6 +875,20 @@ body[data-mode="semaine"] .agenda {
     padding-right: 40px;              /* ne passe pas sous le × */
     font-size: 0.8rem;
     font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* L'importance en toutes lettres (« TRÈS IMPORTANT ») : texte de la couleur de la popup
+   sur un rectangle sombre, pour qu'on la remarque tout de suite */
+.popup-importance {
+    align-self: flex-start;
+    margin: 0;
+    padding: 2px 8px;
+    background: var(--couleur-texte-carte);
+    color: var(--couleur-carte, var(--couleur-sujet-neutre));
+    font-size: 0.8rem;
+    font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
 }

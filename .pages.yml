@@ -94,6 +94,24 @@ content:
                 - value: moment-festif
                   label: Moment festif
 
+          # Absent (anciens événements) = normal. Les formes se règlent dans agenda.js (FORMES).
+          - name: importance
+            label: Importance
+            description: >-
+              Change la forme de la carte. Normal : la carte habituelle. Important : bord en
+              zigzag. Très important : grand zigzag façon bulle de BD, qui déborde sur les
+              cases voisines — à garder pour les rares événements à ne pas manquer.
+            type: select
+            default: normal
+            options:
+              values:
+                - value: normal
+                  label: Normal
+                - value: important
+                  label: Important
+                - value: tres-important
+                  label: Très important
+
           - name: quoi
             label: Quoi ?
             type: string

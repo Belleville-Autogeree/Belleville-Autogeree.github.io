@@ -19,6 +19,21 @@ const HEURE_DEBUT = 9;           // première heure de la grille
 const HEURE_FIN = 21;            // dernière heure (bas de la grille)
 const MINUTES_PAR_TRANCHE = 15;  // finesse de la grille (doit diviser 60)
 const DUREE_COMPACTE = 45;       // en minutes : en dessous, carte compacte (titre + horaire)
+
+// Importance d'un événement (champ « importance » de Pages CMS ; absent = normal).
+// Elle se voit à la FORME de la carte, calculée d'après sa taille réelle :
+// les dents gardent la même taille sur une carte haute ou compacte.
+//   pas          : largeur d'une dent (en pixels)
+//   profondeur   : hauteur d'une dent (en pixels)
+//   debord       : de combien la forme dépasse de la carte, de chaque côté (0 = dents vers l'intérieur)
+//   irregularite : 0 = dents toutes pareilles ; 1 = très inégales (façon bulle de BD)
+const IMPORTANCES = ["normal", "important", "tres-important"];
+const FORMES = {
+    // normal : pas de forme spéciale (rectangle aux coins arrondis, comme avant)
+    important: { pas: 10, profondeur: 4, debord: 0, irregularite: 0 },          // zigzag régulier, dans la marge de la carte
+    "tres-important": { pas: 16, profondeur: 9, debord: 9, irregularite: 0.6 }, // grandes dents irrégulières, qui débordent
+};
+const PART_MAX_DENTS = 0.15; // dents vers l'intérieur : au plus 15 % de la hauteur de la carte (lisible en version compacte)
 const TYPES_CONNUS = [
     "reunion", "atelier", "manif", "formation",
     "conference", "table-ronde", "discussion", "intervention",
@@ -78,6 +93,12 @@ const TEXTES = {
             discussion: "Discussion",
             intervention: "Intervention",
             "moment-festif": "Moment festif",
+        },
+        // Importance, écrite en toutes lettres dans la popup (et lue sur la carte par les
+        // lecteurs d'écran) : elle ne dépend pas seulement de la forme. Normal : rien n'est écrit.
+        importances: {
+            important: "Important",
+            "tres-important": "Très important",
         },
 
         // Page et barres du haut
@@ -265,6 +286,17 @@ function couleurDe(ev) {
 // Nom affiché du type : « Réunion », ou le texte brut d'un type inconnu, ou ""
 const nomType = (ev) => (ev.type ? T.types[ev.type] : ev.typeBrut);
 
+// Importance : "normal", "important" ou "tres-important". Absente ou inconnue = "normal".
+// « Très important », « très-important »… sont acceptés (accents, majuscules et espaces ignorés).
+function lireImportance(valeur, avertir) {
+    const brut = texte(valeur);
+    const nettoye = brut.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, "-");
+    if (!nettoye) return "normal";
+    if (IMPORTANCES.includes(nettoye)) return nettoye;
+    avertir(`importance inconnue (« ${brut} ») → normal`);
+    return "normal";
+}
+
 function preparerEvenements(donnees) {
     if (!donnees || !Array.isArray(donnees.evenements)) {
         console.warn("[agenda] Le fichier ne contient pas de liste « evenements ».", donnees);
@@ -305,6 +337,7 @@ function preparerEvenements(donnees) {
             sujets: lireSujetsEvenement(brut.sujets, avertir), // ["occupation-ecole", …] ; le 1er donne la couleur
             type: TYPES_CONNUS.includes(type) ? type : null,
             typeBrut: texte(brut.type), // pour afficher quand même un type inconnu
+            importance: lireImportance(brut.importance, avertir),
             quoi: texte(brut.quoi),
             qui: texte(brut.qui),
             ou: texte(brut.ou),
@@ -372,6 +405,109 @@ function calculerPlacements(evenementsDuJour) {
 }
 
 /* ----------------------------------------------------------
+   IMPORTANCE : FORME EN ZIGZAG DES CARTES
+   La couleur d'une carte est peinte sur une couche à part (son
+   ::before, voir agenda.css). Pour un événement important, cette
+   couche est découpée en zigzag (clip-path: polygon), d'après la
+   taille réelle de la carte : le polygone est écrit dans la
+   variable CSS --forme, et recalculé si la carte change de taille.
+   ---------------------------------------------------------- */
+
+// Un nombre (la « graine ») tiré d'un texte : toujours le même pour le même texte
+function graineDe(texteSource) {
+    let h = 2166136261;
+    for (let i = 0; i < texteSource.length; i++) {
+        h = Math.imul(h ^ texteSource.charCodeAt(i), 16777619);
+    }
+    return h >>> 0;
+}
+
+// Tirages « au hasard » entre 0 et 1, mais toujours les mêmes pour une même graine :
+// une carte garde exactement la même forme à chaque affichage (méthode « mulberry32 »).
+function hasardFixe(graine) {
+    let a = graine;
+    return () => {
+        a = (a + 0x6D2B79F5) >>> 0;
+        let t = Math.imul(a ^ (a >>> 15), a | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+}
+
+// Contour en zigzag d'une forme de largeur × hauteur (en pixels).
+// - Les CREUX des dents sont sur un rectangle placé à « profondeur » du bord.
+// - Les POINTES vont vers l'extérieur, jusqu'au bord (moins haut si irrégulier).
+// - Chaque coin est une pointe en diagonale.
+// Sur chaque côté, le nombre de dents s'adapte pour qu'elles fassent environ « pas ».
+// Renvoie la liste des points « x y » du polygone, dans le sens des aiguilles d'une montre.
+function polygoneZigzag(largeur, hauteur, { pas, profondeur, irregularite }, hasard) {
+    const p = profondeur;
+    const points = [];
+    const ajouter = (x, y) => points.push(`${x.toFixed(1)}px ${y.toFixed(1)}px`);
+    const hauteurPointe = () => p * (1 - irregularite * hasard());
+
+    // Les 4 côtés du rectangle des creux. (x, y) : coin de départ ; (dx, dy) : direction
+    // le long du côté ; (nx, ny) : vers l'extérieur de la forme.
+    const cotes = [
+        { x: p, y: p, dx: 1, dy: 0, nx: 0, ny: -1, longueur: largeur - 2 * p },                  // haut
+        { x: largeur - p, y: p, dx: 0, dy: 1, nx: 1, ny: 0, longueur: hauteur - 2 * p },         // droite
+        { x: largeur - p, y: hauteur - p, dx: -1, dy: 0, nx: 0, ny: 1, longueur: largeur - 2 * p }, // bas
+        { x: p, y: hauteur - p, dx: 0, dy: -1, nx: -1, ny: 0, longueur: hauteur - 2 * p },       // gauche
+    ];
+
+    for (const c of cotes) {
+        // La pointe du coin, en diagonale vers l'extérieur
+        const hCoin = hauteurPointe();
+        ajouter(c.x + (c.nx - c.dx) * hCoin, c.y + (c.ny - c.dy) * hCoin);
+
+        // Puis, le long du côté : creux, pointe, creux, pointe… (le dernier creux est
+        // suivi de la pointe du coin suivant)
+        const nbDents = Math.max(1, Math.round(c.longueur / pas));
+        const largeurDent = c.longueur / nbDents;
+        for (let i = 0; i < nbDents; i++) {
+            const creux = (i + 0.5) * largeurDent;
+            ajouter(c.x + c.dx * creux, c.y + c.dy * creux);
+            if (i < nbDents - 1) {
+                // pointe entre deux creux, un peu décalée si la forme est irrégulière
+                const decalage = (hasard() - 0.5) * irregularite * 0.5 * largeurDent;
+                const position = (i + 1) * largeurDent + decalage;
+                const h = hauteurPointe();
+                ajouter(c.x + c.dx * position + c.nx * h, c.y + c.dy * position + c.ny * h);
+            }
+        }
+    }
+    return points;
+}
+
+// Calcule et applique la forme d'une carte importante, d'après sa taille actuelle
+function dessinerForme(carte) {
+    const reglage = FORMES[carte.dataset.importance];
+    const largeur = carte.offsetWidth;
+    const hauteur = carte.offsetHeight;
+    if (!reglage || !largeur || !hauteur) return; // carte normale, ou pas affichée
+
+    // Dents vers l'intérieur : jamais plus de PART_MAX_DENTS de la carte (cartes compactes)
+    const profondeur = reglage.debord
+        ? reglage.profondeur
+        : Math.min(reglage.profondeur, hauteur * PART_MAX_DENTS, largeur * PART_MAX_DENTS);
+
+    // La couche colorée dépasse de « debord » de chaque côté : le polygone se calcule sur sa taille
+    const points = polygoneZigzag(
+        largeur + 2 * reglage.debord,
+        hauteur + 2 * reglage.debord,
+        { ...reglage, profondeur },
+        hasardFixe(Number(carte.dataset.graine)),
+    );
+    carte.style.setProperty("--forme", `polygon(${points.join(", ")})`);
+}
+
+// Surveille la taille des cartes importantes : la forme est recalculée si elle change
+// (fenêtre redimensionnée…). Le calcul a lieu avant l'affichage : pas de clignotement.
+const observateurFormes = new ResizeObserver((entrees) => {
+    for (const entree of entrees) dessinerForme(entree.target);
+});
+
+/* ----------------------------------------------------------
    CONSTRUCTION DES ÉLÉMENTS
    ---------------------------------------------------------- */
 
@@ -415,8 +551,10 @@ function creerLigneCarte(etiquette, valeur, modificateur) {
 
 // La carte d'un événement : un bouton qui ouvre la popup.
 // Dans un <button> on n'a droit qu'à des <span> : on les passe en display: block en CSS.
+// Deux couches : la forme colorée (::before, en CSS) et le texte (.carte-contenu),
+// pour que la forme d'un événement très important puisse déborder sans le texte.
 function creerCarte({ ev, ligneDebut, ligneFin, colonne, nbColonnes }) {
-    const carte = creer("button", "agenda-carte");
+    const carte = creer("button", `agenda-carte importance-${ev.importance}`);
     carte.type = "button";
     carte.dataset.id = ev.id; // pour rendre le focus à la bonne carte quand la popup se ferme
     carte.addEventListener("click", () => ouvrirPopup(ev));
@@ -424,6 +562,18 @@ function creerCarte({ ev, ligneDebut, ligneFin, colonne, nbColonnes }) {
     // Couleur du premier sujet (sans sujet : le CSS met la couleur neutre)
     const couleur = couleurDe(ev);
     if (couleur) carte.style.setProperty("--couleur-carte", couleur);
+
+    // Forme en zigzag (important, très important) : calculée dès que la carte a sa taille
+    const forme = FORMES[ev.importance];
+    if (forme) {
+        carte.dataset.importance = ev.importance;
+        carte.dataset.graine = graineDe(`${ev.titre}|${ev.jour}|${ev.debut}`); // même forme à chaque affichage
+        if (forme.debord) carte.style.setProperty("--debord", `${forme.debord}px`);
+        observateurFormes.observe(carte);
+    }
+
+    const contenu = creer("span", "carte-contenu"); // le texte, qui ne déborde jamais de la carte
+    carte.append(contenu);
 
     // Position : lignes de la grille (vertical) et sous-colonne (horizontal)
     carte.style.gridRow = `${ligneDebut} / ${ligneFin}`;
@@ -439,22 +589,27 @@ function creerCarte({ ev, ligneDebut, ligneFin, colonne, nbColonnes }) {
 
     // Étiquette du type, au-dessus du titre (pas de place dans la version compacte :
     // le type reste lisible dans la popup)
-    if (!compacte && nomType(ev)) carte.append(creer("span", "carte-type", nomType(ev)));
-    carte.append(creer("span", "carte-titre", ev.titre));
+    if (!compacte && nomType(ev)) contenu.append(creer("span", "carte-type", nomType(ev)));
+    contenu.append(creer("span", "carte-titre", ev.titre));
+
+    // L'importance, lue par les lecteurs d'écran (à l'écran, c'est la forme qui la montre)
+    if (T.importances[ev.importance]) {
+        contenu.append(creer("span", "visuellement-masque", T.importances[ev.importance]));
+    }
 
     if (compacte) {
         // Version compacte : titre + horaire
         carte.classList.add("est-compacte");
-        carte.append(creer("span", "carte-horaire", horaire));
+        contenu.append(creer("span", "carte-horaire", horaire));
     } else {
         // Version complète : type + titre + Quoi / Où (Qui et le reste sont dans la popup).
         // L'horaire est lu par les lecteurs d'écran mais pas affiché (la grille le montre).
-        carte.append(creer("span", "visuellement-masque", horaire));
+        contenu.append(creer("span", "visuellement-masque", horaire));
         const lignes = [
             creerLigneCarte(T.quoi, ev.quoi, "quoi"),
             creerLigneCarte(T.ou, ev.ou, "ou"),
         ];
-        carte.append(...lignes.filter(Boolean));
+        contenu.append(...lignes.filter(Boolean));
     }
     return carte;
 }
@@ -666,6 +821,9 @@ function afficherGrille() {
     grille.style.setProperty("--nb-tranches", NB_TRANCHES);
     grille.style.setProperty("--tranches-par-heure", TRANCHES_PAR_HEURE);
 
+    // Les anciennes cartes vont disparaître : on arrête de surveiller leur taille
+    observateurFormes.disconnect();
+
     // Les noms des jours sont dans la barre des jours : la grille n'a que les colonnes
     grille.replaceChildren(creerColonneHeures(), ...jours.map((cle, i) => creerColonneJour(cle, i)));
     const trait = placerTraitMaintenant();
@@ -715,6 +873,7 @@ function ouvrirPopup(ev) {
     else popup.style.removeProperty("--couleur-carte");
 
     remplirOuCacher("popup-type", nomType(ev));
+    remplirOuCacher("popup-importance", T.importances[ev.importance] ?? ""); // normal : rien
     remplirOuCacher("popup-titre", ev.titre);
     remplirOuCacher("popup-date", T.dateEtHoraire(
         formatJourPopup.format(dateDepuisCle(ev.jour)),
