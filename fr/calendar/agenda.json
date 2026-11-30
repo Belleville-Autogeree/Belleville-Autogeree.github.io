@@ -438,7 +438,7 @@
         "fr/sujets/occupation-ecole.json"
       ],
       "type": "reunion",
-      "importance": "tres-important",
+      "importance": "important",
       "quoi": "mise en commun des travaux de la section",
       "qui": "tous les inscrit.es de la section",
       "ou": "D1",
