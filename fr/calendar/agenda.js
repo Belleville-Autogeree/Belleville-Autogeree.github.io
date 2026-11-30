@@ -25,13 +25,14 @@ const DUREE_COMPACTE = 45;       // en minutes : en dessous, carte compacte (tit
 // les dents gardent la même taille sur une carte haute ou compacte.
 //   pas          : largeur d'une dent (en pixels)
 //   profondeur   : hauteur d'une dent (en pixels)
-//   debord       : de combien la forme dépasse de la carte, de chaque côté (0 = dents vers l'intérieur)
-//   irregularite : 0 = dents toutes pareilles ; 1 = très inégales (façon bulle de BD)
+//   debord       : de combien la forme dépasse de la carte, de chaque côté
+//                  (= profondeur : dents vers l'extérieur ; 0 : dents vers l'intérieur, dans la marge)
+//   irregularite : 0 = dents toutes pareilles ; 1 = très inégales et en désordre (façon bulle de BD)
 const IMPORTANCES = ["normal", "important", "tres-important"];
 const FORMES = {
     // normal : pas de forme spéciale (rectangle aux coins arrondis, comme avant)
-    important: { pas: 10, profondeur: 4, debord: 0, irregularite: 0 },          // zigzag régulier, dans la marge de la carte
-    "tres-important": { pas: 16, profondeur: 9, debord: 9, irregularite: 0.6 }, // grandes dents irrégulières, qui débordent
+    important: { pas: 16, profondeur: 9, debord: 9, irregularite: 0 },             // zigzag régulier, qui dépasse un peu
+    "tres-important": { pas: 22, profondeur: 16, debord: 16, irregularite: 0.9 },  // grandes pointes en désordre
 };
 const PART_MAX_DENTS = 0.15; // dents vers l'intérieur : au plus 15 % de la hauteur de la carte (lisible en version compacte)
 const TYPES_CONNUS = [
@@ -435,8 +436,10 @@ function hasardFixe(graine) {
 }
 
 // Contour en zigzag d'une forme de largeur × hauteur (en pixels).
-// - Les CREUX des dents sont sur un rectangle placé à « profondeur » du bord.
-// - Les POINTES vont vers l'extérieur, jusqu'au bord (moins haut si irrégulier).
+// - Les CREUX des dents sont sur un rectangle placé à « profondeur » du bord
+//   (si la forme est irrégulière, certains sont un peu repoussés vers l'extérieur,
+//   jamais vers l'intérieur : le texte n'est jamais mordu).
+// - Les POINTES vont vers l'extérieur, jusqu'au bord (plus ou moins haut si irrégulier).
 // - Chaque coin est une pointe en diagonale.
 // Sur chaque côté, le nombre de dents s'adapte pour qu'elles fassent environ « pas ».
 // Renvoie la liste des points « x y » du polygone, dans le sens des aiguilles d'une montre.
@@ -466,7 +469,8 @@ function polygoneZigzag(largeur, hauteur, { pas, profondeur, irregularite }, has
         const largeurDent = c.longueur / nbDents;
         for (let i = 0; i < nbDents; i++) {
             const creux = (i + 0.5) * largeurDent;
-            ajouter(c.x + c.dx * creux, c.y + c.dy * creux);
+            const sortie = irregularite * 0.3 * p * hasard(); // creux repoussé vers l'extérieur (0 si régulier)
+            ajouter(c.x + c.dx * creux + c.nx * sortie, c.y + c.dy * creux + c.ny * sortie);
             if (i < nbDents - 1) {
                 // pointe entre deux creux, un peu décalée si la forme est irrégulière
                 const decalage = (hasard() - 0.5) * irregularite * 0.5 * largeurDent;

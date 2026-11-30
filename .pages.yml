@@ -99,8 +99,9 @@ content:
             label: Importance
             description: >-
               Change la forme de la carte. Normal : la carte habituelle. Important : bord en
-              zigzag. Très important : grand zigzag façon bulle de BD, qui déborde sur les
-              cases voisines — à garder pour les rares événements à ne pas manquer.
+              zigzag régulier, qui dépasse un peu sur les cases voisines. Très important :
+              grandes pointes en désordre, façon bulle de BD — à garder pour les rares
+              événements à ne pas manquer.
             type: select
             default: normal
             options:

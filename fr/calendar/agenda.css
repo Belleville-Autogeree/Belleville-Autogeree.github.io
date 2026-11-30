@@ -500,7 +500,7 @@ body[data-mode="semaine"] .case-jour:last-child {
     flex: 1;
     min-height: 0;                    /* sans ça, un enfant flex refuse de rétrécir et ne défile pas */
     overflow-y: auto;
-    overflow-x: hidden;               /* la forme d'un événement très important peut dépasser au bord
+    overflow-x: hidden;               /* la forme d'un événement important peut dépasser au bord
                                          droit : elle est coupée, sans barre de défilement horizontale */
     scrollbar-gutter: stable;         /* même réserve que la barre des jours (alignement) */
     padding: var(--espace) var(--marge-page) var(--marge-page);
@@ -638,7 +638,7 @@ body[data-mode="semaine"] .agenda {
 .agenda-carte:focus-visible {
     outline: 3px solid var(--couleur-bordeaux);
     outline-offset: 2px;
-    z-index: 3;                       /* au-dessus même d'un événement très important */
+    z-index: 4;                       /* au-dessus même d'un événement très important */
 }
 
 /* Coupée par le haut ou le bas de la grille : coins carrés de ce côté */
@@ -661,17 +661,21 @@ body[data-mode="semaine"] .agenda {
 }
 
 /* ---------- Importance ----------
-   La forme en zigzag est calculée par agenda.js (réglages FORMES) :
-   - important : zigzag régulier, dents dans la marge de la carte ;
-   - très important : grandes dents irrégulières qui débordent sur les
-     cases voisines, et la carte passe au-dessus des autres. */
+   La forme en zigzag est calculée par agenda.js (réglages FORMES).
+   Les dents pointent vers l'extérieur et débordent sur les cases voisines :
+   - important : zigzag régulier, au-dessus des cartes normales ;
+   - très important : grandes pointes en désordre, au-dessus de tout. */
 .agenda-carte.importance-important::before,
 .agenda-carte.importance-tres-important::before {
     border-radius: 0;                 /* c'est le zigzag qui fait la forme */
 }
 
-.agenda-carte.importance-tres-important {
+.agenda-carte.importance-important {
     z-index: 2;
+}
+
+.agenda-carte.importance-tres-important {
+    z-index: 3;
 }
 
 /* Étiquette du type (« RÉUNION ») : petit rectangle au fond légèrement teinté, sans contour,
@@ -775,7 +779,7 @@ body[data-mode="semaine"] .agenda {
     height: var(--epaisseur-maintenant);
     transform: translateY(-50%);
     background: var(--couleur-maintenant);
-    z-index: 4;                       /* au-dessus des cartes, même très importantes */
+    z-index: 5;                       /* au-dessus des cartes, même très importantes */
     pointer-events: none;             /* ne gêne pas les clics */
 }
 
