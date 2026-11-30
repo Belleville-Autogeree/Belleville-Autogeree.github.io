@@ -9,6 +9,7 @@
       ],
       "type": "conference",
       "importance": "normal",
+      "special": false,
       "quoi": "Conférence de Bernard Friot, Théoricien du salaire à la qualification personelle",
       "qui": "Bernard Friot, les étudiant.es de la section pilote",
       "ou": "Amphi Huet",
@@ -23,6 +24,7 @@
       ],
       "type": "atelier",
       "importance": "normal",
+      "special": false,
       "qui": "Ouvert a Tous.tes",
       "ou": "Agora",
       "description": "En vue de la discussion prevue le jeudi 12 novembre, nous proposons un arpentage de textes issus des ouvrages de Fanny Taillandier \"par delà les écrans du monde\" et \"Les Etats et empires du lotissement Grand Siècle\". L'atelier est ouvert a tous.tes",
@@ -37,6 +39,7 @@
       ],
       "type": "discussion",
       "importance": "normal",
+      "special": false,
       "qui": "Fanny Taillandier, les étudiant.es",
       "ou": "Agora",
       "description": "A travers l'arpentage réalisé Mardi, Fanny Taillandier aura une conversation avec les étudiant.es autour de ses ouvrages.\n\nFanny Taillandier est romancière et critique littéraire. Elle utilise les imaginaires postapocalyptiques pour exacerber et monstrifier les rapports de forces humains. Dans ces écrits, la violence est dissolue dans les vêtements, le tissu urbain et les professions objets de longues descriptions.\n\nLes extraits sur lesquels nous construiront la table ronde ont pour objets le pavillonnaire et d'autre part la construction de l'ordre sécuritaire post 11/ o9.",
@@ -47,10 +50,11 @@
       "debut": "2026-11-09T09:30",
       "fin": "2026-11-09T12:00",
       "sujets": [
-        "fr/sujets/occupation-ecole.json"
+        "fr/sujets/rassemblement.json"
       ],
       "type": "atelier",
       "importance": "normal",
+      "special": false,
       "quoi": "On continue/commence les différents projets ",
       "qui": "tout le monde",
       "ou": "Agora",
@@ -61,10 +65,11 @@
       "debut": "2026-11-09T15:00",
       "fin": "2026-11-09T17:30",
       "sujets": [
-        "fr/sujets/occupation-ecole.json"
+        "fr/sujets/rassemblement.json"
       ],
       "type": "atelier",
       "importance": "normal",
+      "special": false,
       "quoi": "On continue/commence les différents projets ",
       "qui": "tout le monde",
       "ou": "Agora",
@@ -75,10 +80,11 @@
       "debut": "2026-11-09T13:00",
       "fin": "2026-11-09T15:00",
       "sujets": [
-        "fr/sujets/occupation-ecole.json"
+        "fr/sujets/rassemblement.json"
       ],
       "type": "reunion",
       "importance": "normal",
+      "special": false,
       "quoi": "Mise en commun et oraganisation",
       "qui": "Tout le monde",
       "ou": "Agora",
@@ -89,10 +95,11 @@
       "debut": "2026-11-10T12:15",
       "fin": "2026-11-10T13:30",
       "sujets": [
-        "fr/sujets/occupation-ecole.json"
+        "fr/sujets/rassemblement.json"
       ],
       "type": "reunion",
-      "importance": "normal",
+      "importance": "tres-important",
+      "special": false,
       "quoi": "Assemblée générale",
       "qui": "Ouvert a tous",
       "ou": "Amphi Huet ou Agora",
@@ -103,10 +110,11 @@
       "debut": "2026-11-09T18:00",
       "fin": "2026-11-09T21:00",
       "sujets": [
-        "fr/sujets/reflexion.json"
+        "fr/sujets/rassemblement.json"
       ],
       "type": "table-ronde",
       "importance": "normal",
+      "special": false,
       "quoi": "Discussion sur les conditions de la production de l'architecture",
       "qui": "Étudiant.es et travailleur·esses de l'architecture ",
       "ou": "Bourse du travail (republique)",
@@ -122,6 +130,7 @@
       ],
       "type": "moment-festif",
       "importance": "normal",
+      "special": false,
       "quoi": "Moment festif",
       "qui": "Tout le monde",
       "ou": "Cour d'entrée "
@@ -131,10 +140,11 @@
       "debut": "2026-11-16T18:00",
       "fin": "2026-11-16T21:00",
       "sujets": [
-        "fr/sujets/paysage.json"
+        "fr/sujets/reflexion.json"
       ],
-      "type": "discussion",
+      "type": "atelier",
       "importance": "normal",
+      "special": false,
       "quoi": "Projection du film des soulèvements de la terre suivi d'une discussion ",
       "qui": "Tout le monde ",
       "ou": "Amphi Nord"
@@ -148,6 +158,7 @@
       ],
       "type": "conference",
       "importance": "normal",
+      "special": false,
       "quoi": "Cycle de conférence des Causeries de Novembre ",
       "qui": "Conférence Dilip da Cunha, Françoise Fromonot, Béatrice Julien",
       "ou": "Amphi Huet",
@@ -163,6 +174,7 @@
       ],
       "type": "atelier",
       "importance": "normal",
+      "special": false,
       "qui": "Toute personne intéressée",
       "ou": "Agora/salle des profs ",
       "description": "1) On organise la journée ou on invitera index sur la lutte contre les violences policières. \n2) On fait un point sur les objectifs de notre enquête sur les repressions du mouvement social. \n3) On continue le travail ! "
@@ -176,6 +188,7 @@
       ],
       "type": "reunion",
       "importance": "normal",
+      "special": false,
       "quoi": "Réunion d'explication de la section pilote auprès des enseignant.es.",
       "qui": "Enseignant.es et étudiant.es mobilisé.es",
       "ou": "Salle 12"
@@ -189,6 +202,7 @@
       ],
       "type": "reunion",
       "importance": "normal",
+      "special": false,
       "qui": "Tout le monde !",
       "ou": "D1",
       "description": "on fait un état des lieux des groupes de travail, lundi 13h en D1.\n\nOn invite les personnes déjà lancées dans un groupe à présenter (rapidement) le travail commencé.\nOn invite les personnes qui souhaitent lancer un groupe à préparer une explication du thème que vous souhaiteriez porter jusqu’à la fin du S1.\n\nL’objectif est qu’on puisse en discuter ensemble, regrouper certains thèmes si besoin et établir une liste claire. À la suite de cet échange on pourra donc tous.tes rejoindre un groupe afin de à produire.\nPour la répartition l’idée est que :\n- Les personnes qui lâchent leur studio rejoignent 1 (ou plus ?) groupe de travail à fond.\n- Pour les personnes qui lâchent l’option, une option expérimentale sera créée donc il faudra la rejoindre.\n- Les personnes qui lâchent que leur CM, qui ont donc moins de temps à donner à la section sont invités à s’impliquer notamment dans l’organisation des tables rondes et invités… Évidemment tout le monde est invité à s’impliquer dans les groupes de travail comme il/elle le souhaite!\nÉvidements on pourra en parler lundi.\n\nDONC RÉUNION OBLIGATOIRE LUNDI 13H EN D1\nInformez les personnes qui sont autour de vous, et qui n'auraient pas l'info svp"
@@ -202,6 +216,7 @@
       ],
       "type": "discussion",
       "importance": "normal",
+      "special": false,
       "quoi": "Projection du film Les Lascars du LEP, suivie d’un échanges sur les thèmes abordés dans le film",
       "ou": "Ammphi central",
       "description": "Les lascars du LEP électronique est un film sur le mouvement étudiant et lycéen contre le projet de loi Devaquet de 1986 qui prévoyait la sélection à l’université (cc Parcoursup). C’est lors de cette mobilisation que deux voltigeurs vont tabasser à mort l’étudiant Malik Oussekine la nuit du 5 au 6 décembre 1986. Ce film a été réalisé à la fin de cette année 86 par un groupe de lycéens qui développe alors une critique du mouvement auquel ils ont eux-mêmes participé : critique de l’insuffisance des revendications étudiantes, critique des orgas politiques, avec une critique sociale plus globale. Leurs tracts commençaient par : “Professeurs, vous nous faites vieillir !” ou “Nous n’irons pas à l’usine !” ou encore “Maman, Papa. Ta fille, ton fils sont dans la rue. Ils étaient signés les lascars du LEP électronique.\n\nLeurs mots d’ordres contre le travail, l’école en tant qu’institution qui ne les forme qu’à devenir des travailleurs dociles et contre les etudiants qui ne veulent que se tailler une meilleure part du gateau de lemploi salarié continuent de résonner a chaque mouvement etudiant. Il s’agit d’un discours fort sur des expériences du passé qu’il est intéréssant d’ecouter alors que nous nous organisons à l’université dans la continuité du mouvement initié dans les lycées. Nous proposons donc cette projection et un echange ensuite :)",
@@ -216,6 +231,7 @@
       ],
       "type": "atelier",
       "importance": "normal",
+      "special": false,
       "quoi": "On continue l'enquête sur la répression ",
       "ou": "D1"
     },
@@ -228,6 +244,7 @@
       ],
       "type": "atelier",
       "importance": "normal",
+      "special": false,
       "quoi": "présentation et continuation des travaux en vue de la fin de semaine ",
       "qui": "On continue l'enquête sur la répression ",
       "ou": "D1"
@@ -241,6 +258,7 @@
       ],
       "type": "intervention",
       "importance": "normal",
+      "special": false,
       "quoi": "Journée de tables rondes et d'ateliers avec Index ",
       "ou": "Partout"
     },
@@ -253,6 +271,7 @@
       ],
       "type": "atelier",
       "importance": "normal",
+      "special": false,
       "quoi": "Préparation de la rencontre avec INDEX. ",
       "qui": "Le groupe investigagtion pour la rencontre avec INDEX",
       "ou": "Agora",
@@ -268,6 +287,7 @@
       ],
       "type": "discussion",
       "importance": "normal",
+      "special": false,
       "quoi": "Arpentage et préparations de la venue d'index",
       "qui": "le cycle quitter l'époque contemporaine",
       "ou": "Agora",
@@ -283,6 +303,7 @@
       ],
       "type": "atelier",
       "importance": "normal",
+      "special": false,
       "quoi": "Tournage de la performance de la boite ",
       "qui": "la boite ",
       "ou": "cour d'entrée",
@@ -297,6 +318,7 @@
       ],
       "type": "atelier",
       "importance": "normal",
+      "special": false,
       "quoi": "fabrication et peinture ",
       "qui": "la boite ",
       "ou": "atelier bois "
@@ -310,6 +332,7 @@
       ],
       "type": "conference",
       "importance": "normal",
+      "special": false,
       "quoi": "Rencontre et suivi du travail d'enquête lancé",
       "qui": "Francesco Sebregondi",
       "ou": "D1",
@@ -325,6 +348,7 @@
       ],
       "type": "reunion",
       "importance": "normal",
+      "special": false,
       "quoi": "assemblée générale",
       "qui": "tout le monde !",
       "ou": "amphi huet",
@@ -339,6 +363,7 @@
       ],
       "type": "reunion",
       "importance": "normal",
+      "special": false,
       "quoi": "élaboration hebdomadaire de la revue ",
       "ou": "D1"
     },
@@ -351,6 +376,7 @@
       ],
       "type": "discussion",
       "importance": "normal",
+      "special": false,
       "quoi": "Abdel pour mémoire, Mogniss H. Abdallah (1988, FR) et Handsworth songs, John Akomfrah (1986, UK)",
       "qui": "Collectif 1871",
       "ou": "La Parole Errante Demain, Montreuil (M Croix de chavaux)",
@@ -365,6 +391,7 @@
       ],
       "type": "atelier",
       "importance": "normal",
+      "special": false,
       "quoi": "réaménagement de la cour",
       "qui": "groupe bâche",
       "ou": "cour avant (blvd villette)",
@@ -381,6 +408,7 @@
       ],
       "type": "table-ronde",
       "importance": "normal",
+      "special": false,
       "quoi": "atelier pratique et table ronde ",
       "qui": "Malek Nacouzi",
       "ou": "agora",
@@ -396,6 +424,7 @@
       ],
       "type": "table-ronde",
       "importance": "normal",
+      "special": false,
       "quoi": "Table ronde ",
       "qui": "Estelle Thibault, Noé Moriceau, Armande Bonnefous,  Étienne Meyer, Édouard Vermes",
       "ou": "Agora",
@@ -410,6 +439,7 @@
       ],
       "type": "atelier",
       "importance": "normal",
+      "special": false,
       "quoi": "Confection d'une fresque collectivement ",
       "qui": "tout le monde",
       "ou": "Agora",
@@ -424,6 +454,7 @@
       ],
       "type": "discussion",
       "importance": "normal",
+      "special": false,
       "quoi": "Projection du film et rencontre ",
       "qui": "Ugo Simon ",
       "ou": "Amphi ",
@@ -439,6 +470,7 @@
       ],
       "type": "reunion",
       "importance": "tres-important",
+      "special": false,
       "quoi": "mise en commun des travaux de la section",
       "qui": "tous les inscrit.es de la section",
       "ou": "D1",
