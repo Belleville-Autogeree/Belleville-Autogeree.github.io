@@ -1,6 +1,6 @@
 {
   "nom": "Lieux d'enseignement",
-  "couleur": "#ffd9a1",
-  "ordre": 1,
-  "masquer_filtres": false
+  "couleur": "#E19CD4",
+  "masquer_filtres": false,
+  "ordre": 1
 }
