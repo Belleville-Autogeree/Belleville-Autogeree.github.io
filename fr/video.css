@@ -1,0 +1,87 @@
+/* ==========================================================
+   VIDÉOS YOUTUBE – styles partagés (pages des ressources, agenda)
+   Une miniature 16:9 avec un bouton lecture rond (un disque
+   bordeaux et un triangle jaune, comme les disques du site),
+   remplacée au clic par le lecteur (voir fr/video.js).
+   ========================================================== */
+:root {
+    --video-rayon: 12px;              /* coins arrondis (comme les cartes et les feuilles) */
+    --video-fond: #2b1a1f;            /* derrière la miniature, ou s'il n'y en a pas */
+    --video-bouton: #913a4e;          /* le disque du bouton lecture : bordeaux */
+    --video-triangle: #f5f9a3;        /* le triangle : jaune */
+    --video-taille-bouton: clamp(52px, 14%, 76px);
+}
+
+.video {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;             /* largeur fluide, hauteur proportionnelle */
+    margin: 1.6em 0;
+    overflow: hidden;
+    border-radius: var(--video-rayon);
+    background: var(--video-fond);
+}
+
+.video-lien,
+.video-lecteur {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* La miniature remplit le cadre (les bandes noires de YouTube sont coupées) */
+.video .video-miniature {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    border-radius: 0;
+    object-fit: cover;
+}
+
+/* Le bouton lecture : un disque bordeaux et un triangle jaune, au centre */
+.video-bouton {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--video-taille-bouton);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--video-bouton);
+    transform: translate(-50%, -50%);
+    transition: transform .2s ease;
+}
+
+.video-bouton::after {                /* le triangle, un peu décalé vers la droite (équilibre visuel) */
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 54%;
+    width: 38%;
+    aspect-ratio: 1;
+    background: var(--video-triangle);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+    transform: translate(-50%, -50%);
+}
+
+/* Survol ou clavier : le bouton grossit */
+.video-lien:hover .video-bouton,
+.video-lien:focus-visible .video-bouton {
+    transform: translate(-50%, -50%) scale(1.12);
+}
+
+.video-lien:focus-visible {
+    outline: 3px solid var(--video-triangle);
+    outline-offset: -3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .video-bouton {
+        transition: none;
+    }
+}

@@ -68,6 +68,18 @@ Un paragraphe sous le sous-titre.
 ![Image introuvable](/fr/ressources/exemples/fichiers/introuvable.jpg)
 *Cette légende doit disparaître avec son image introuvable.*
 
+Une vidéo YouTube : le lien collé seul sur sa ligne devient un lecteur.
+
+https://www.youtube.com/watch?v=aqz-KE-bpKQ
+
+Le même lien transformé en lien par l'éditeur, seul sur sa ligne, devient aussi un lecteur :
+
+[https://youtu.be/aqz-KE-bpKQ](https://youtu.be/aqz-KE-bpKQ)
+
+Mais un [lien YouTube au milieu d'une phrase](https://youtu.be/aqz-KE-bpKQ) reste un lien, et le lien d'une chaîne, seul sur sa ligne, aussi :
+
+https://www.youtube.com/@BlenderStudio
+
 | Colonne A | Colonne B |
 | --- | --- |
 | Une case | Une autre case |

@@ -11,10 +11,13 @@
     <link rel="stylesheet" href="../couleurs.css">
     <!-- special.css : le demi-cercle de l'événement spécial (style partagé avec l'accueil) -->
     <link rel="stylesheet" href="../special.css">
+    <!-- video.css / video.js : les vidéos YouTube des événements (partagés avec les ressources) -->
+    <link rel="stylesheet" href="../video.css">
     <link rel="stylesheet" href="agenda.css">
     <script src="../grain.js" defer></script>
     <!-- special.js (choix de l'événement spécial, partagé avec l'accueil) doit être chargé avant agenda.js -->
     <script src="../special.js" defer></script>
+    <script src="../video.js" defer></script>
     <!-- defer : le script s'exécute une fois le HTML lu, il trouve donc tous les éléments -->
     <script src="agenda.js" defer></script>
 </head>
@@ -118,6 +121,8 @@
             <h2 class="popup-titre" id="popup-titre"></h2>
             <p class="popup-date" id="popup-date"></p>
             <img class="popup-image" id="popup-image" alt="" hidden>
+            <!-- Vidéo YouTube : miniature + bouton lecture (le lecteur ne se charge qu'au clic, video.js) -->
+            <div class="popup-video" id="popup-video" hidden></div>
             <dl class="popup-infos" id="popup-infos"></dl>
             <p class="popup-description" id="popup-description"></p>
         </div>

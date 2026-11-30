@@ -119,7 +119,8 @@
       "quoi": "Organisation de la semaine",
       "qui": "Tout le monde",
       "ou": "Amphi 1",
-      "description": "Semaine suivante : visible à partir de l'étape 3."
+      "description": "Semaine suivante : visible à partir de l'étape 3.",
+      "video": "https://vimeo.com/1084537"
     },
     {
       "titre": "Atelier tracts",
@@ -131,7 +132,8 @@
       "quoi": "Rédaction et impression",
       "qui": "Commission communication",
       "ou": "Salle 108",
-      "description": "Semaine suivante : visible à partir de l'étape 3."
+      "description": "Semaine suivante : visible à partir de l'étape 3.",
+      "video": "https://youtu.be/aqz-KE-bpKQ?t=1m30s"
     },
     {
       "debut": "2026-11-06T12:00",

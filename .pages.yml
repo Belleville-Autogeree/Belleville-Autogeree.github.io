@@ -156,6 +156,18 @@ content:
               media: agenda             # le dossier des images de l'agenda (voir media: en haut)
               rename: safe              # nom de fichier sans espaces ni accents (les anciens restent valables)
 
+          # Lien YouTube reconnu → lecteur (voir fr/calendar/images.11ty.mjs et fr/video.js)
+          - name: video
+            label: Vidéo (lien YouTube)
+            description: >-
+              Facultatif. Colle le lien de la vidéo tel quel (youtube.com/watch…, youtu.be/…,
+              shorts…) : la fenêtre de l'événement affiche sa miniature, et la vidéo se lance
+              au clic. Un lien vers un autre site s'affiche comme un simple lien.
+            type: string
+            pattern:
+              regex: "^(https?://\\S+)?$"   # vide, ou une adresse web sans espace
+              message: "L'adresse doit commencer par https:// et ne pas contenir d'espace."
+
   # ==========================================================
   # RESSOURCES
   # Un document = un fichier .md dans fr/ressources/documents/.
@@ -274,7 +286,9 @@ content:
 
       - name: lien
         label: Lien externe (pour un article, une vidéo…)
-        description: Adresse complète, qui commence par https://. Ignoré si un PDF est joint.
+        description: >-
+          Adresse complète, qui commence par https://. Ignoré si un PDF est joint.
+          Un lien vers une vidéo YouTube affiche directement la vidéo sur la page.
         type: string
         pattern:
           regex: "^(https?://\\S+)?$"   # vide, ou une adresse web sans espace

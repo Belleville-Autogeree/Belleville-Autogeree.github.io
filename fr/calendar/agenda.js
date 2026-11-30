@@ -57,8 +57,9 @@ const MODE_TEST = new URLSearchParams(location.search).has("test");
 // S'il manque, l'agenda s'affiche quand même, avec des cartes de couleur neutre.
 const FICHIER_SUJETS = "../sujets.json";
 
-// Versions réduites des images des événements, fabriquées par Eleventy à chaque publication
-// (voir images.11ty.mjs). S'il manque, les images s'affichent telles qu'elles ont été envoyées.
+// Versions réduites des images des événements, et vidéos YouTube reconnues (avec leur miniature),
+// fabriquées par Eleventy à chaque publication (voir images.11ty.mjs). S'il manque, les images
+// s'affichent telles qu'elles ont été envoyées, et les vidéos comme de simples liens.
 const FICHIER_IMAGES = "images.json";
 // Largeur de l'image dans la fenêtre : 340 px sur ordinateur, presque tout l'écran sur téléphone
 const TAILLES_IMAGE_POPUP = "(min-width: 420px) 340px, calc(92vw - 40px)";
@@ -85,6 +86,8 @@ const TEXTES = {
         qui: "Qui ?",
         ou: "Où ?",
         sujets: "Sujets",                      // ligne de la popup : « Occupation école · Réflexion »
+        voirVideo: "Voir la vidéo",            // lien vers une vidéo qui n'est pas sur YouTube
+        nouvelOnglet: "(s'ouvre dans un nouvel onglet)",
         rienDePrevu: "Rien de prévu ce jour-là",
         erreurChargement: "Impossible de charger l'agenda pour le moment. Réessaie dans quelques minutes.",
         modeTest: "Données de test",
@@ -344,6 +347,7 @@ function creerEvenement(brut, i, debut, fin, avertir) {
         ou: texte(brut.ou),
         description: texte(brut.description),
         image: texte(brut.image),   // chemin écrit par Pages CMS, ex. "/generalitems/images/agenda/affiche.jpg"
+        video: texte(brut.video),   // lien YouTube (ou autre lien vers une vidéo), facultatif
         jour: debut.cle,
         jourFin: fin.cle,       // différent de jour seulement pour un événement spécial sur plusieurs jours
         debut: debut.minutes,   // vraies heures (pour les textes)
@@ -694,6 +698,7 @@ function placerTraitMaintenant() {
 let evenements = [];                // liste préparée par preparerEvenements()
 let sujets = new Map();             // identifiant → { nom, couleur }, lu dans sujets.json
 let imagesReduites = {};            // image envoyée → { src, srcset, largeur, hauteur }, lu dans images.json
+let videosReconnues = {};           // lien vidéo → { id, debut, adresse, miniature }, lu dans images.json
 let etatChargement = "en-cours";    // "en-cours", "charge" ou "erreur"
 let jourSelectionne = jourOuvre(maintenantParis().cle); // jour choisi (aussi dans l'adresse : #2026-11-09)
 let nbJours = 1;                    // 5, 3 ou 1 selon la largeur de l'écran
@@ -940,6 +945,28 @@ function afficherImagePopup(ev) {
     image.hidden = false;
 }
 
+// La vidéo de la popup (champ « Vidéo ») :
+// - lien YouTube reconnu → miniature + bouton lecture ; le lecteur ne se charge qu'au clic (video.js) ;
+// - autre lien web → un simple lien « Voir la vidéo » ;
+// - rien, ou texte qui n'est pas une adresse → rien.
+function afficherVideoPopup(ev) {
+    const conteneur = document.getElementById("popup-video");
+    conteneur.replaceChildren(); // (arrête aussi une vidéo en cours)
+    const reconnue = ev.video ? videosReconnues[ev.video] : null;
+
+    if (reconnue) {
+        conteneur.append(Video.creer({ ...reconnue, titre: ev.titre }));
+    } else if (/^https?:\/\/\S+$/i.test(ev.video)) {
+        const lien = creer("a", "popup-lien-video");
+        lien.href = ev.video;
+        lien.target = "_blank";
+        lien.rel = "noopener noreferrer";
+        lien.append(`${T.voirVideo} ↗`, creer("span", "visuellement-masque", ` ${T.nouvelOnglet}`));
+        conteneur.append(lien);
+    }
+    conteneur.hidden = !conteneur.children.length;
+}
+
 // La date de la popup : « lundi 9 novembre, 10h – 11h30 »,
 // ou, sur plusieurs jours, « du samedi 5 décembre, 18h, au dimanche 6 décembre, 2h »
 function textePopupDate(ev) {
@@ -964,6 +991,7 @@ function ouvrirPopup(ev, declencheur = null) {
     remplirOuCacher("popup-date", textePopupDate(ev));
 
     afficherImagePopup(ev);
+    afficherVideoPopup(ev);
 
     const infos = document.getElementById("popup-infos");
     infos.replaceChildren();
@@ -1011,6 +1039,8 @@ function preparerPopup() {
     // À la fermeture (bouton, Échap ou clic dehors) : le focus revient sur ce qui a ouvert
     // la popup ; si la grille a été redessinée entre-temps, sur la carte du même événement
     popup.addEventListener("close", () => {
+        // Une vidéo en cours de lecture s'arrête avec la fenêtre (son lecteur est retiré)
+        document.getElementById("popup-video").replaceChildren();
         if (declencheurPopup?.isConnected) declencheurPopup.focus();
         else document.querySelector(`.agenda-carte[data-id="${idPopupOuverte}"]`)?.focus();
     });
@@ -1097,23 +1127,33 @@ async function chargerSujets() {
     }
 }
 
-// Les versions réduites des images. Chaque entrée est vérifiée (une adresse du site, des
-// dimensions) ; en cas d'échec, liste vide : les images s'affichent telles qu'envoyées.
+// Une image réduite { src, srcset, largeur, hauteur } valide (une adresse du site, des dimensions) → nettoyée ; sinon null
+function lireReduite(r) {
+    const adresseDuSite = typeof r?.src === "string" && /^\/(?!\/)/.test(r.src);
+    if (!adresseDuSite || typeof r.srcset !== "string" || !(r.largeur > 0) || !(r.hauteur > 0)) return null;
+    return { src: r.src, srcset: r.srcset, largeur: Number(r.largeur), hauteur: Number(r.hauteur) };
+}
+
+// Les images réduites et les vidéos reconnues. Chaque entrée est vérifiée ; en cas d'échec,
+// listes vides : les images s'affichent telles qu'envoyées, les vidéos comme de simples liens.
 async function chargerImages() {
+    const resultat = { images: {}, videos: {} };
     try {
         const donnees = await chargerJson(FICHIER_IMAGES);
-        const valides = {};
-        for (const [original, r] of Object.entries(donnees ?? {})) {
-            const adresseDuSite = typeof r?.src === "string" && /^\/(?!\/)/.test(r.src);
-            if (adresseDuSite && typeof r.srcset === "string" && r.largeur > 0 && r.hauteur > 0) {
-                valides[original] = { src: r.src, srcset: r.srcset, largeur: Number(r.largeur), hauteur: Number(r.hauteur) };
+        for (const [original, r] of Object.entries(donnees?.images ?? {})) {
+            const reduite = lireReduite(r);
+            if (reduite) resultat.images[original] = reduite;
+        }
+        for (const [lien, v] of Object.entries(donnees?.videos ?? {})) {
+            const valide = /^[A-Za-z0-9_-]{11}$/.test(v?.id ?? "") && /^https:\/\/www\.youtube\.com\//.test(v?.adresse ?? "");
+            if (valide) {
+                resultat.videos[lien] = { id: v.id, debut: Number(v.debut) || 0, adresse: v.adresse, miniature: lireReduite(v.miniature) };
             }
         }
-        return valides;
     } catch (erreur) {
-        console.warn("[agenda] Images réduites indisponibles : les images s'affichent telles qu'envoyées.", erreur);
-        return {};
+        console.warn("[agenda] Images réduites et vidéos indisponibles : images telles qu'envoyées, vidéos en simples liens.", erreur);
     }
+    return resultat;
 }
 
 async function chargerEvenements() {
@@ -1123,7 +1163,7 @@ async function chargerEvenements() {
     try {
         const donnees = await chargerJson(fichier);
         sujets = await sujetsEnCours;    // il faut les sujets avant de préparer les événements
-        imagesReduites = await imagesEnCours;
+        ({ images: imagesReduites, videos: videosReconnues } = await imagesEnCours);
         evenements = preparerEvenements(donnees);
         donneesAgenda = donnees;         // gardé pour choisir l'événement spécial (et le revérifier)
         etatChargement = "charge";

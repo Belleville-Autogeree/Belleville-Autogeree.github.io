@@ -3,3 +3,6 @@ node_modules/
 
 # Site construit par Eleventy : fabriqué à chaque publication, jamais dans le dépôt
 _site/
+
+# Miniatures de vidéos et images téléchargées à la construction (cache d'eleventy-img) : jamais dans le dépôt
+.cache/

@@ -1003,6 +1003,17 @@ body.a-special .agenda {
     height: auto;
 }
 
+/* Vidéo YouTube (le lecteur est stylé par /fr/video.css, partagé avec les ressources) */
+.popup-video .video {
+    margin: 0;
+}
+
+.popup-lien-video {                   /* vidéo qui n'est pas sur YouTube : un simple lien */
+    color: inherit;
+    font-weight: 700;
+    text-underline-offset: 3px;
+}
+
 .popup-infos {
     margin: 0;
 }

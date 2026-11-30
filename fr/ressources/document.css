@@ -534,6 +534,26 @@ body {
     font-size: var(--taille-petit);
 }
 
+/* ---------- Vidéo YouTube (format « video ») ----------
+   Le lecteur lui-même est stylé par /fr/video.css (partagé avec l'agenda). */
+.doc-video {
+    margin-top: calc(var(--espace) * 3);
+}
+
+.doc-video .video {
+    margin: 0;
+}
+
+.doc-video .doc-domaine {
+    margin: var(--espace) 0 0;
+    text-align: right;
+}
+
+.doc-domaine a {
+    color: var(--couleur-bordeaux);
+    font-weight: 700;
+}
+
 /* Lecteur PDF intégré (affiché par document.js, seulement sur ordinateur) */
 .doc-pdf-lecteur {
     display: block;

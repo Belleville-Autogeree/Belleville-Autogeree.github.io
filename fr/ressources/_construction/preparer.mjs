@@ -16,6 +16,7 @@
    - sujet inconnu (supprimé…)          → cette valeur est ignorée
    - image introuvable ou illisible     → publié, image de remplacement
    - PDF introuvable                    → publié, comme texte (ou lien)
+   - lien vers une vidéo YouTube        → publié avec le lecteur vidéo (format « video »)
    - lien invalide                      → publié, comme texte
    Chaque problème est écrit dans le journal de construction
    (onglet Actions de GitHub), avec le nom du fichier.
@@ -28,6 +29,7 @@ import {
     NOMS_NATURES, T, formatDate,
 } from "./reglages.mjs";
 import { lireSujets, identifiantSujet } from "./sujets.mjs";
+import { lireVideoYoutube, htmlVideo } from "./youtube.mjs";
 
 /* ----------------------------------------------------------
    PETITS OUTILS
@@ -221,8 +223,10 @@ async function preparer(data, inputPath) {
     const lien = lienBrut ? lireLien(lienBrut) : null;
     if (lienBrut && !lien) avertir(`lien invalide ignoré (« ${lienBrut} »)`);
 
-    // Format déduit : PDF joint → pdf ; sinon lien → lien ; sinon texte
-    const format = fichierPdf ? "pdf" : lien ? "lien" : "texte";
+    // Format déduit : PDF joint → pdf ; sinon lien vers une vidéo YouTube → video ;
+    // sinon autre lien → lien ; sinon texte
+    const video = lien ? lireVideoYoutube(lien.href) : null;
+    const format = fichierPdf ? "pdf" : video ? "video" : lien ? "lien" : "texte";
 
     // 3. Fichiers : image réduite, PDF copié dans le site
     let images = null;
@@ -253,10 +257,12 @@ async function preparer(data, inputPath) {
         sujets,               // ["paysage", …], peut être vide
         sujetsNoms: sujets.map((s) => nomsSujets.get(s)),
         epingle: data.epingle === true || data.epingle === "true",
-        format,               // "texte", "pdf" ou "lien"
+        format,               // "texte", "pdf", "video" ou "lien"
         pdf: format === "pdf" ? cheminPdf : "",
         lien: lien ? lien.href : "",
         lienDomaine: lien ? lien.hostname.replace(/^www\./, "") : "",
+        // Vidéo YouTube : le lecteur (miniature + bouton, chargé au clic), fabriqué par youtube.mjs
+        videoHtml: format === "video" ? htmlVideo(video, titre) : "",
         images,               // null = image de remplacement
         // Texte de l'aperçu de partage : le sous-titre, sinon « Compte rendu · 2 novembre 2026 »
         description: sousTitre || [natureNom, dateAffichee].filter(Boolean).join(" · ") || T.nomSite,

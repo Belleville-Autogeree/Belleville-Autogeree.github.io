@@ -26,10 +26,15 @@
       texte ; les vrais liens ne sont pas touchés.
    6. IMAGES FACULTATIVES : une image introuvable est retirée
       (avec sa légende) sans arrêter la construction.
+   7. VIDÉOS YOUTUBE : un lien YouTube SEUL sur sa ligne (collé
+      tel quel, ou transformé en lien par l'éditeur) devient un
+      lecteur vidéo (voir youtube.mjs). Un lien YouTube au milieu
+      d'une phrase reste un lien.
    ========================================================== */
 import path from "node:path";
 import { existsSync, statSync } from "node:fs";
 import { ENCADRES, FINS_ECRITURE_INCLUSIVE } from "./reglages.mjs";
+import { lireVideoYoutube, htmlVideo } from "./youtube.mjs";
 
 /* ----------------------------------------------------------
    PETITS OUTILS
@@ -261,6 +266,35 @@ function retirerFauxLiens(md) {
 }
 
 /* ----------------------------------------------------------
+   7. VIDÉOS : un paragraphe qui ne contient qu'un lien YouTube
+   (texte brut, ou un seul lien) → le lecteur (miniature + bouton)
+   ---------------------------------------------------------- */
+function creerVideos(state) {
+    const jetons = state.tokens;
+    for (let i = 0; i < jetons.length; i++) {
+        const [ouverture, contenu] = [jetons[i], jetons[i + 1]];
+        if (ouverture.type !== "paragraph_open" || ouverture.hidden || contenu?.type !== "inline") continue;
+
+        const utiles = contenu.children.filter((j) => !estVide(j));
+        let adresse = null;
+        if (utiles.length === 1 && utiles[0].type === "text") {
+            adresse = utiles[0].content.trim();                       // lien collé tel quel
+        } else if (utiles.length >= 3 && utiles[0].type === "link_open" && utiles.at(-1).type === "link_close"
+            && utiles.slice(1, -1).every((j) => j.type === "text")) {
+            adresse = utiles[0].attrGet("href");                       // un seul lien, rien autour
+        }
+        const video = adresse ? lireVideoYoutube(adresse) : null;
+        if (!video) continue; // pas une vidéo YouTube : on n'y touche pas
+
+        // Le paragraphe (ouverture, contenu, fermeture) est remplacé par le lecteur
+        const lecteur = new state.Token("html_block", "", 0);
+        lecteur.content = htmlVideo(video, state.env?.titre);
+        lecteur.block = true;
+        jetons.splice(i, 3, lecteur);
+    }
+}
+
+/* ----------------------------------------------------------
    BRANCHEMENT SUR LE MARKDOWN D'ELEVENTY
    (appelé dans eleventy.config.js : amendLibrary("md", …))
    ---------------------------------------------------------- */
@@ -271,6 +305,7 @@ export function ameliorerMarkdown(md) {
     // À la fin (texte déjà découpé en gras, italique, liens…)
     md.core.ruler.push("faux-liens", retirerFauxLiens(md));
     md.core.ruler.push("surlignage", surligner);
+    md.core.ruler.push("videos", creerVideos);
     md.core.ruler.push("figures", creerFigures);
 
     // 6. Chaque image du texte est marquée « facultative » (eleventy:optional) : si elle

@@ -36,7 +36,10 @@
     <link rel="stylesheet" href="/fr/grain.css">
     <link rel="stylesheet" href="/fr/ressources/document.css">
     <link rel="stylesheet" href="/fr/ressources/disques.css">
+    <!-- video.css / video.js : les vidéos YouTube (lecteur chargé seulement au clic), partagés avec l'agenda -->
+    <link rel="stylesheet" href="/fr/video.css">
     <script src="/fr/grain.js" defer></script>
+    <script src="/fr/video.js" defer></script>
     {%- if r.format == "pdf" %}
     <script src="/fr/ressources/document.js" defer></script>
     {%- endif %}
@@ -95,9 +98,9 @@
                 </p>
             </header>
 
-            {#- Image : pour un texte ou un lien (pour un PDF, c'est le PDF qu'on montre).
+            {#- Image : pour un texte ou un lien (pour un PDF ou une vidéo, c'est eux qu'on montre).
                 eleventy:ignore = déjà réduite par preparer.mjs, à ne pas retraiter. #}
-            {%- if r.images and r.format != "pdf" %}
+            {%- if r.images and r.format != "pdf" and r.format != "video" %}
             <img class="doc-image" src="{{ r.images.page.src }}" srcset="{{ r.images.page.srcset }}"
                  sizes="(min-width: 640px) 420px, 100vw"
                  width="{{ r.images.page.largeur }}" height="{{ r.images.page.hauteur }}" alt="" eleventy:ignore>
@@ -117,6 +120,17 @@
                     <a class="doc-bouton" href="{{ r.pdf }}" target="_blank" rel="noopener">{{ t.ouvrirPdf }}<span class="visuellement-masque"> {{ t.nouvelOnglet }}</span></a>
                 </p>
                 <iframe class="doc-pdf-lecteur" data-src="{{ r.pdf }}#view=FitH" title="{{ t.lecteurPdf(r.titre) }}" hidden></iframe>
+            </section>
+            {%- endif %}
+
+            {%- if r.format == "video" %}
+            <!-- Vidéo YouTube : miniature (téléchargée à la construction) et bouton lecture.
+                 Le lecteur youtube-nocookie.com ne se charge qu'au clic (video.js). -->
+            <section class="doc-video">
+                {{ r.videoHtml | safe }}
+                <p class="doc-domaine">
+                    <a href="{{ r.lien }}" target="_blank" rel="noopener noreferrer">{{ t.voirSurYoutube }} <span aria-hidden="true">↗</span><span class="visuellement-masque"> {{ t.nouvelOnglet }}</span></a>
+                </p>
             </section>
             {%- endif %}
 

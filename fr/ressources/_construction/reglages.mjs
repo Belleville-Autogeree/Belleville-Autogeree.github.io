@@ -72,6 +72,10 @@ export const TEXTES = {
         ouvrirLien: "Ouvrir le lien",
         lienExterne: (domaine) => `Sur ${domaine}`,
         nouvelOnglet: "(s'ouvre dans un nouvel onglet)",
+        // Vidéos YouTube (lecteur chargé au clic, voir youtube.mjs et fr/video.js)
+        video: "Vidéo YouTube",                                     // nom d'une vidéo sans titre
+        lireVideo: (titre) => `Lire la vidéo : ${titre} (YouTube)`, // lu par les lecteurs d'écran
+        voirSurYoutube: "Voir sur YouTube",
     },
 };
 
