@@ -17,6 +17,27 @@
     --couleur-ligne: #913a4e;         /* ligne sous l'en-tête du document (comme les lignes des filtres) */
     --couleur-filet: rgb(43 26 31 / 25%); /* bordures des tableaux dans le texte */
 
+    /* Corps du texte (mise en page « à la Obsidian », voir plus bas) */
+    --couleur-surlignage: #ffdd3e;        /* ==surlignage== : le jaune soutenu des picots (visible sur la feuille jaune) */
+    --couleur-fond-code: rgb(43 26 31 / 8%);
+    --couleur-legende: rgb(43 26 31 / 75%); /* légende sous une image */
+    --taille-titre-texte: 1.5rem;         /* # Titre (devient un titre de niveau 2) */
+    --taille-sous-titre-texte: 1.2rem;    /* ## Sous-titre */
+    --hauteur-max-image-texte: 80vh;      /* une image en hauteur tient dans l'écran */
+
+    /* Encadrés (> [!NOTE]…) : un fond pastel, sans contour, et un titre de la même couleur, plus foncé.
+       Fonds opaques : une couleur transparente se mélangerait au jaune de la feuille (et virerait au beige). */
+    --fond-encadre-note: #cddcf2;        /* bleu clair (le bleu du site) */
+    --titre-encadre-note: #2f5a96;
+    --fond-encadre-tip: #c4ecd6;         /* menthe */
+    --titre-encadre-tip: #1f6b45;
+    --fond-encadre-important: #e3d3fb;   /* lavande */
+    --titre-encadre-important: #5b2a9e;
+    --fond-encadre-warning: #ffd6c9;     /* corail */
+    --titre-encadre-warning: #9c3417;
+    --fond-encadre-caution: #f2cbd4;     /* rose bordeaux */
+    --titre-encadre-caution: #913a4e;
+
     /* Grain du fond (léger, mêmes réglages que le fond de l'agenda et de la liste) */
     --grain-fond-melange: hard-light;
     --grain-fond-intensite: 0.2;
@@ -231,7 +252,13 @@ body {
     border-radius: var(--rayon-feuille);
 }
 
-/* ---------- Corps du texte (écrit dans Pages CMS) ---------- */
+/* ==========================================================
+   CORPS DU TEXTE (écrit dans Pages CMS) – mise en page « à la Obsidian »
+   Le Markdown est transformé par _construction/markdown.mjs :
+   les titres du texte commencent au niveau 2 (# → h2), les
+   encadrés sont des <div class="encadre">, les images des
+   <figure> avec leur légende (<figcaption>).
+   ========================================================== */
 .doc-texte {
     margin-top: calc(var(--espace) * 3);
     overflow-wrap: break-word;
@@ -241,30 +268,210 @@ body {
     margin-top: 0;
 }
 
-.doc-texte h2,
-.doc-texte h3 {
-    margin: 1.6em 0 0.4em;
-    line-height: 1.25;
+.doc-texte > :last-child {
+    margin-bottom: 0;
 }
 
-.doc-texte a {
-    color: var(--couleur-bordeaux);
+.doc-texte p {
+    margin: 0 0 1em;
+}
+
+/* ---------- Titres ---------- */
+.doc-texte h2,
+.doc-texte h3,
+.doc-texte h4,
+.doc-texte h5,
+.doc-texte h6 {
+    margin: 1.8em 0 0.5em;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.doc-texte h2 {                       /* # Titre */
+    font-size: var(--taille-titre-texte);
+    font-weight: 800;
+}
+
+.doc-texte h3 {                       /* ## Sous-titre */
+    font-size: var(--taille-sous-titre-texte);
     font-weight: 700;
 }
 
+.doc-texte h4,                        /* ### et plus petits : petites capitales bordeaux */
+.doc-texte h5,
+.doc-texte h6 {
+    color: var(--couleur-bordeaux);
+    font-size: var(--taille-texte);
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* Un titre juste sous un autre titre : moins d'espace entre les deux */
+.doc-texte :is(h2, h3, h4, h5, h6) + :is(h3, h4, h5, h6) {
+    margin-top: 0.6em;
+}
+
+/* ---------- Gras, italique, surlignage, code ---------- */
+.doc-texte strong {
+    font-weight: 700;
+}
+
+.doc-texte mark {                     /* ==surlignage== */
+    padding: 0 0.15em;
+    border-radius: 3px;
+    background: var(--couleur-surlignage);
+    color: inherit;
+}
+
+.doc-texte code {
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    background: var(--couleur-fond-code);
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    font-size: 0.9em;
+}
+
+.doc-texte pre {                      /* bloc de code : défile de côté s'il est trop large */
+    overflow-x: auto;
+    margin: 0 0 1em;
+    padding: 12px 16px;
+    border-radius: var(--rayon-bouton);
+    background: var(--couleur-fond-code);
+    line-height: 1.45;
+}
+
+.doc-texte pre code {
+    padding: 0;
+    background: none;
+}
+
+/* ---------- Liens ---------- */
+.doc-texte a {
+    color: var(--couleur-bordeaux);
+    font-weight: 700;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.doc-texte a:hover {                  /* survol : le soulignement s'épaissit */
+    text-decoration-thickness: 3px;
+}
+
+.doc-texte a:focus-visible {
+    outline: 2px solid var(--couleur-bordeaux);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+/* ---------- Listes : petits carrés et numéros bordeaux ---------- */
+.doc-texte ul,
+.doc-texte ol {
+    margin: 0 0 1em;
+    padding-left: 1.6em;
+}
+
+.doc-texte li {
+    margin: 0.3em 0;
+    padding-left: 0.2em;
+}
+
+.doc-texte li > ul,
+.doc-texte li > ol {
+    margin: 0.3em 0 0;
+}
+
+.doc-texte ul > li::marker {
+    content: "■  ";
+    color: var(--couleur-bordeaux);
+    font-size: 0.75em;
+}
+
+.doc-texte ul ul > li::marker {       /* liste dans une liste : un tiret */
+    content: "–  ";
+    font-size: 1em;
+}
+
+.doc-texte ol > li::marker {
+    color: var(--couleur-bordeaux);
+    font-weight: 800;
+}
+
+/* ---------- Citation : un trait bordeaux à gauche, en italique ---------- */
 .doc-texte blockquote {
-    margin: 1.2em 0;
-    padding-left: calc(var(--espace) * 2);
+    margin: 1.4em 0;
+    padding: 0.1em 0 0.1em calc(var(--espace) * 2);
     border-left: 4px solid var(--couleur-bordeaux);
+    font-size: 1.08em;
     font-style: italic;
+}
+
+.doc-texte blockquote > :last-child {
+    margin-bottom: 0;
+}
+
+/* ---------- Séparateur (---) : un court trait bordeaux, centré ---------- */
+.doc-texte hr {
+    width: 30%;
+    height: 3px;
+    margin: 2.2em auto;
+    border: none;
+    border-radius: 2px;
+    background: var(--couleur-ligne);
+}
+
+/* ---------- Encadrés (> [!NOTE] Titre…) ---------- */
+.doc-texte .encadre {
+    margin: 1.4em 0;
+    padding: 12px 16px;
+    border-radius: var(--rayon-bouton);
+    background: var(--fond-encadre);
+}
+
+.doc-texte .encadre > :last-child {
+    margin-bottom: 0;
+}
+
+.doc-texte .encadre-titre {
+    margin: 0 0 0.35em;
+    color: var(--titre-encadre);
+    font-size: var(--taille-petit);
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.encadre--note      { --fond-encadre: var(--fond-encadre-note);      --titre-encadre: var(--titre-encadre-note); }
+.encadre--tip       { --fond-encadre: var(--fond-encadre-tip);       --titre-encadre: var(--titre-encadre-tip); }
+.encadre--important { --fond-encadre: var(--fond-encadre-important); --titre-encadre: var(--titre-encadre-important); }
+.encadre--warning   { --fond-encadre: var(--fond-encadre-warning);   --titre-encadre: var(--titre-encadre-warning); }
+.encadre--caution   { --fond-encadre: var(--fond-encadre-caution);   --titre-encadre: var(--titre-encadre-caution); }
+
+/* ---------- Images (avec ou sans légende) ---------- */
+.doc-texte .doc-figure {
+    margin: 1.8em 0;
 }
 
 .doc-texte img {
     display: block;
+    width: auto;                      /* la largeur suit la hauteur maximum (proportions gardées) */
     max-width: 100%;
     height: auto;
+    max-height: var(--hauteur-max-image-texte);
     margin: 1.2em auto;
     border-radius: var(--rayon-feuille);
+}
+
+.doc-texte .doc-figure img {
+    margin: 0 auto;
+}
+
+.doc-texte figcaption {               /* la ligne en italique écrite sous l'image */
+    margin-top: 0.6em;
+    color: var(--couleur-legende);
+    font-size: var(--taille-petit);
+    font-style: italic;
+    text-align: center;
 }
 
 /* Image introuvable : la construction lui a retiré son adresse ; on ne l'affiche pas */
@@ -272,17 +479,25 @@ body {
     display: none;
 }
 
+/* ---------- Tableaux ---------- */
 .doc-texte table {
     display: block;                   /* un grand tableau défile, sans élargir la page */
     max-width: 100%;
+    margin: 0 0 1em;
     overflow-x: auto;
     border-collapse: collapse;
 }
 
 .doc-texte th,
 .doc-texte td {
-    padding: 4px 8px;
+    padding: 6px 10px;
     border: 1px solid var(--couleur-filet);
+    text-align: left;
+}
+
+.doc-texte th {
+    background: var(--couleur-fond-code);
+    font-weight: 700;
 }
 
 /* ---------- Boutons (PDF, lien) ---------- */

@@ -23,6 +23,7 @@ import { readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
 import { DOSSIER_SITE, IMAGES, POIDS_MAX_SITE } from "./fr/ressources/_construction/reglages.mjs";
+import { ameliorerMarkdown } from "./fr/ressources/_construction/markdown.mjs";
 
 // « npm run local » = mode "serve" : c'est le seul mode où les exemples sont construits
 const MODE_LOCAL = process.env.ELEVENTY_RUN_MODE === "serve";
@@ -91,15 +92,10 @@ export default function (eleventyConfig) {
         },
     });
 
-    // Markdown → HTML : chaque image du texte est marquée « facultative »
-    // (eleventy:optional) pour être retirée proprement si elle est introuvable.
-    eleventyConfig.amendLibrary("md", (markdown) => {
-        const imageParDefaut = markdown.renderer.rules.image;
-        markdown.renderer.rules.image = (jetons, i, options, env, moteur) => {
-            jetons[i].attrSet("eleventy:optional", "");
-            return imageParDefaut(jetons, i, options, env, moteur);
-        };
-    });
+    // Markdown → HTML : la mise en page des textes (titres, encadrés, ==surlignage==,
+    // images avec légende, faux liens « étudiant.es » retirés, images introuvables
+    // retirées proprement). Tout est expliqué dans fr/ressources/_construction/markdown.mjs.
+    eleventyConfig.amendLibrary("md", ameliorerMarkdown);
 
     /* ----------------------------------------------------------
        4. SÉCURITÉ : POIDS TOTAL DU SITE

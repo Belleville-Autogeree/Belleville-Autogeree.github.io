@@ -280,16 +280,45 @@ content:
           regex: "^(https?://\\S+)?$"   # vide, ou une adresse web sans espace
           message: "L'adresse doit commencer par https:// et ne pas contenir d'espace."
 
+      # Mise en page (voir fr/ressources/_construction/markdown.mjs) : titres, gras, italique,
+      # listes, citations, liens, séparateurs, images avec légende, encadrés, ==surlignage==.
+      # Éditeur visuel, ou mode « Source » pour écrire en Markdown (comme dans Obsidian).
       - name: body
         label: Corps du texte
         description: >-
           Le texte complet, pour un texte publié directement. Pour un PDF ou un
           lien, facultatif : quelques lignes de présentation, affichées au-dessus.
+          Mise en page : titres, gras, italique, listes, citations, liens, images.
+          Légende d'une image : une ligne en italique juste en dessous. Encadré :
+          tape « / » puis « Encadré ». Surlignage (mode Source) : ==texte==.
         type: rich-text
         options:
           media: ressources
           format: markdown
           rename: safe
+          # Raccourcis : taper « / » dans le texte, puis chercher leur nom.
+          # Un encadré commence par > [!TYPE] (titre facultatif après) ; chaque ligne commence par >.
+          snippets:
+            - label: "Encadré : note"
+              source: |
+                > [!NOTE]
+                > Ton texte.
+            - label: "Encadré : astuce"
+              source: |
+                > [!TIP]
+                > Ton texte.
+            - label: "Encadré : important"
+              source: |
+                > [!IMPORTANT]
+                > Ton texte.
+            - label: "Encadré : attention"
+              source: |
+                > [!WARNING]
+                > Ton texte.
+            - label: "Encadré : danger"
+              source: |
+                > [!CAUTION]
+                > Ton texte.
 
   # ==========================================================
   # SUJETS

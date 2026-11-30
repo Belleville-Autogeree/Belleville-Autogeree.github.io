@@ -75,6 +75,40 @@ export const TEXTES = {
     },
 };
 
+/* ----------------------------------------------------------
+   MISE EN PAGE DES TEXTES (voir markdown.mjs)
+   ---------------------------------------------------------- */
+
+// ENCADRÉS : > [!NOTE] Titre. Cinq familles (une couleur chacune, dans document.css),
+// avec leur titre par défaut. Les noms d'Obsidian et quelques noms français sont acceptés.
+export const ENCADRES = {
+    titres: {
+        note: "Note",
+        tip: "Astuce",
+        important: "Important",
+        warning: "Attention",
+        caution: "Danger",
+    },
+    alias: {
+        note: "note", info: "note", remarque: "note", abstract: "note", summary: "note", resume: "note",
+        tldr: "note", todo: "note", quote: "note", cite: "note", citation: "note", example: "note",
+        exemple: "note", question: "note", help: "note", faq: "note",
+        tip: "tip", astuce: "tip", hint: "tip", success: "tip", check: "tip", done: "tip",
+        important: "important",
+        warning: "warning", attention: "warning",
+        caution: "caution", danger: "caution", error: "caution", erreur: "caution",
+        failure: "caution", fail: "caution", missing: "caution", bug: "caution",
+    },
+};
+
+// FAUX LIENS : fins de mots d'écriture inclusive que l'éditeur de Pages CMS peut prendre
+// pour des adresses de sites (« étudiant.es » → http://étudiant.es, « citoyen.ne »…).
+// Un lien dont le texte est exactement son adresse, terminée par une de ces fins, redevient du texte.
+export const FINS_ECRITURE_INCLUSIVE = [
+    "e", "es", "ne", "nes", "le", "les", "s", "x", "ve", "ves", "fe", "fes",
+    "euse", "euses", "rice", "rices", "trice", "trices", "ère", "ères", "ière", "ières",
+];
+
 // Raccourcis pour la langue choisie
 export const T = TEXTES[LANGUE];
 export const NOMS_NATURES = NATURES[LANGUE];
