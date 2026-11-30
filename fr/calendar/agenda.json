@@ -368,7 +368,7 @@
       "ou": "D1"
     },
     {
-      "titre": "CINE CLUB - COLLECTIF 1871",
+      "titre": "Projection : COLLECTIF 1871",
       "debut": "2026-11-25T19:00",
       "fin": "2026-11-25T20:30",
       "sujets": [
@@ -387,24 +387,23 @@
       "debut": "2026-12-01T13:30",
       "fin": "2026-12-01T16:00",
       "sujets": [
-        "fr/sujets/occupation-ecole.json",
-        "fr/sujets/mal-logement.json"
+        "fr/sujets/occupation-ecole.json"
       ],
-      "type": "table-ronde",
+      "type": "atelier",
       "importance": "normal",
       "special": false,
-      "quoi": "atelier pratique et table ronde ",
+      "quoi": "Table ronde et atelier pratique",
       "qui": "Malek Nacouzi",
-      "ou": "agora",
-      "description": "Atelier pratique et table ronde sur l'architecture des camps d'urgence à partir des kit de l'ONU.",
+      "ou": "Agora",
+      "description": "Table ronde et atelier pratique sur l'architecture des camps d'urgence à partir des kit de l'ONU.",
       "image": "/generalitems/images/agenda/mardiiii.jpeg"
     },
     {
       "titre": "Quels rapports entre architectes et artisans ? ",
-      "debut": "2026-11-01T17:15",
-      "fin": "2026-11-01T18:45",
+      "debut": "2026-12-01T17:00",
+      "fin": "2026-12-01T18:30",
       "sujets": [
-        "fr/sujets/reflexion.json"
+        "fr/sujets/occupation-ecole.json"
       ],
       "type": "table-ronde",
       "importance": "normal",
@@ -430,7 +429,7 @@
       "image": "/generalitems/images/agenda/mardi parasite-1.jpeg"
     },
     {
-      "titre": "FRERES: projection et discussion avec le Réalisateur ",
+      "titre": "Projection : FRERES + discussion avec le réalisateur ",
       "debut": "2026-12-03T18:00",
       "fin": "2026-12-03T20:00",
       "sujets": [
@@ -447,8 +446,8 @@
     },
     {
       "titre": "Mise en commun",
-      "debut": "2026-11-30T13:30",
-      "fin": "2026-11-30T16:00",
+      "debut": "2026-11-30T13:00",
+      "fin": "2026-11-30T14:00",
       "sujets": [
         "fr/sujets/rassemblement.json"
       ],
