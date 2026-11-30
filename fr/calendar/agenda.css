@@ -37,17 +37,13 @@
     --couleur-trait: var(--couleur-bordeaux);        /* traits des heures pleines */
     --couleur-separateur: rgb(145 58 78 / 20%);      /* séparation entre colonnes de jours */
 
-    /* Cartes, par type – à caler sur la maquette */
-    --couleur-reunion: #ff4d4d;       /* rose clair */
-    --couleur-atelier: #ffd9a1;       /* jaune */
-    --couleur-manif: #f79cea;         /* rouge rosé */
-    --couleur-formation: #fff9c0;     /* bleu-gris */
-    --couleur-conference: #525dff;    /* lavande */
-    --couleur-table-ronde: #1fafdb;   /* vert sauge */
-    --couleur-discussion: #ba89ff;    /* pêche */
-    --couleur-intervention: #cfadff;  /* turquoise */
-    --couleur-neutre: #fff4e9;        /* type inconnu */
+    /* Cartes : la couleur de fond est celle du PREMIER sujet de l'événement.
+       La palette est dans fr/couleurs.css (partagée avec Ressources) ;
+       sans sujet : --couleur-sujet-neutre (crème). agenda.js écrit la couleur
+       de chaque carte dans la variable --couleur-carte. */
     --couleur-texte-carte: #2b1a1f;
+    --fond-type-carte: rgb(43 26 31 / 12%);  /* fond de l'étiquette du type : le texte, très transparent */
+    --taille-type-carte: 0.6rem;             /* « RÉUNION », en haut de la carte */
     --bordure-carte: none;            /* pas de contour autour des cartes */
     --couleur-filet: rgb(43 26 31 / 35%);    /* trait entre les lignes Quoi / Qui / Où */
 
@@ -600,7 +596,7 @@ body[data-mode="semaine"] .agenda {
     padding: var(--marge-interne-carte);
     border: var(--bordure-carte);
     border-radius: var(--rayon-carte);
-    background: var(--couleur-neutre);
+    background: var(--couleur-carte, var(--couleur-sujet-neutre));
     color: var(--couleur-texte-carte);
     font: inherit;
     text-align: left;
@@ -617,16 +613,6 @@ body[data-mode="semaine"] .agenda {
     z-index: 2;
 }
 
-/* Un fond par type ; type inconnu = --couleur-neutre ci-dessus */
-.type-reunion   { background: var(--couleur-reunion); }
-.type-atelier   { background: var(--couleur-atelier); }
-.type-manif     { background: var(--couleur-manif); }
-.type-formation { background: var(--couleur-formation); }
-.type-conference   { background: var(--couleur-conference); }
-.type-table-ronde  { background: var(--couleur-table-ronde); }
-.type-discussion   { background: var(--couleur-discussion); }
-.type-intervention { background: var(--couleur-intervention); }
-
 /* Coupée par le haut ou le bas de la grille : coins carrés de ce côté */
 .agenda-carte.est-coupee-haut {
     border-top-left-radius: 0;
@@ -638,6 +624,26 @@ body[data-mode="semaine"] .agenda {
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
     margin-bottom: 0;
+}
+
+/* Étiquette du type (« RÉUNION ») : petit rectangle au fond légèrement teinté, sans contour,
+   au-dessus du titre. Absente des cartes compactes (le type est dans la popup). */
+.carte-type {
+    display: block;
+    align-self: center;
+    max-width: 100%;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: var(--fond-type-carte);
+    font-size: var(--taille-type-carte);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;          /* colonne étroite : « MOMENT FES… » */
+    flex-shrink: 0;
 }
 
 .carte-titre {
@@ -768,7 +774,8 @@ body[data-mode="semaine"] .agenda {
 /* ==========================================================
    Popup d'un événement
    Rectangle allongé, sans coins arrondis ni animation.
-   Le fond prend la couleur du type grâce aux classes .type-…
+   Le fond prend la couleur de la carte (--couleur-carte, écrite
+   par agenda.js ; sans sujet : couleur neutre).
    ========================================================== */
 .popup {
     width: min(92vw, var(--largeur-popup));
@@ -776,13 +783,10 @@ body[data-mode="semaine"] .agenda {
     padding: 0;                       /* tout est dans .popup-contenu (clic dehors = clic sur le dialog) */
     border: var(--bordure-popup);
     border-radius: 0;
+    background: var(--couleur-carte, var(--couleur-sujet-neutre));
     color: var(--couleur-texte-carte);
     font-family: var(--police);
     overflow-y: auto;
-}
-
-.popup.type-neutre {
-    background: var(--couleur-neutre);
 }
 
 .popup::backdrop {

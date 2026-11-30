@@ -54,9 +54,23 @@ content:
               time: true
               format: "yyyy-MM-dd'T'HH:mm"
 
+          # Même liste que pour les ressources (entrée « Sujets », en bas du menu).
+          # Pages CMS enregistre le chemin du fichier du sujet (ex. fr/sujets/paysage.json).
+          - name: sujets
+            label: Sujets
+            description: >-
+              Facultatif, plusieurs possibles. Le PREMIER sujet choisi donne la couleur
+              de la carte (sans sujet, la carte est crème). La liste se gère dans « Sujets ».
+            type: reference
+            options:
+              collection: sujets
+              multiple: true
+              search: nom
+              label: "{fields.nom}"
+
           - name: type
             label: Type
-            description: Donne la couleur de la carte.
+            description: Écrit en petite étiquette sur la carte, et dans la fenêtre de l'événement.
             type: select
             required: true
             options:
@@ -77,6 +91,8 @@ content:
                   label: Discussion
                 - value: intervention
                   label: Intervention
+                - value: moment-festif
+                  label: Moment festif
 
           - name: quoi
             label: Quoi ?

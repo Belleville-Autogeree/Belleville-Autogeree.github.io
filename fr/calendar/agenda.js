@@ -4,6 +4,9 @@
    Étape 2 : chargement des données et placement des cartes
    Étapes 3 et 4 : navigation (semaines, jours, adresse) et 5 / 3 / 1 jours selon la largeur.
    Le samedi et le dimanche ne sont jamais affichés.
+   Sujets : la couleur d'une carte est celle de son PREMIER sujet
+   (liste gérée dans Pages CMS, lue dans /fr/sujets.json) ; sans
+   sujet, couleur neutre. Le type est écrit en petite étiquette.
    ========================================================== */
 "use strict";
 
@@ -19,7 +22,8 @@ const DUREE_COMPACTE = 45;       // en minutes : en dessous, carte compacte (tit
 const TYPES_CONNUS = [
     "reunion", "atelier", "manif", "formation",
     "conference", "table-ronde", "discussion", "intervention",
-]; // une classe CSS par type
+    "moment-festif",
+]; // = valeurs du champ type dans .pages.yml (leur nom affiché est dans TEXTES)
 
 // Nombre de jours affichés : le plus grand de cette liste pour lequel chaque
 // colonne garde au moins LARGEUR_MIN_COLONNE pixels (sinon les cartes deviennent illisibles).
@@ -32,6 +36,10 @@ const NB_JOURS_POSSIBLES = [5, 3, 1];
 const FICHIER_DONNEES = "agenda.json";
 const FICHIER_TEST = "agenda-test.json";
 const MODE_TEST = new URLSearchParams(location.search).has("test");
+
+// Liste des sujets (nom et couleur), fabriquée par Eleventy à chaque publication.
+// S'il manque, l'agenda s'affiche quand même, avec des cartes de couleur neutre.
+const FICHIER_SUJETS = "../sujets.json";
 
 /* ----------------------------------------------------------
    TEXTES DE L'INTERFACE – tout est regroupé ici.
@@ -50,6 +58,7 @@ const TEXTES = {
         quoi: "Quoi ?",
         qui: "Qui ?",
         ou: "Où ?",
+        sujets: "Sujets",                      // ligne de la popup : « Occupation école · Réflexion »
         rienDePrevu: "Rien de prévu ce jour-là",
         erreurChargement: "Impossible de charger l'agenda pour le moment. Réessaie dans quelques minutes.",
         modeTest: "Données de test",
@@ -58,7 +67,7 @@ const TEXTES = {
         fermer: "Fermer",
         // « lundi 9 novembre, 10h – 11h30 »
         dateEtHoraire: (jour, plage) => `${jour}, ${plage}`,
-        // Nom affiché de chaque type (dans la popup)
+        // Nom affiché de chaque type (étiquette de la carte et popup)
         types: {
             reunion: "Réunion",
             atelier: "Atelier",
@@ -68,6 +77,7 @@ const TEXTES = {
             "table-ronde": "Table ronde",
             discussion: "Discussion",
             intervention: "Intervention",
+            "moment-festif": "Moment festif",
         },
 
         // Page et barres du haut
@@ -208,6 +218,53 @@ function lireDate(texte) {
 // Renvoie un texte nettoyé, ou "" si la valeur n'est pas un texte
 const texte = (valeur) => (typeof valeur === "string" ? valeur.trim() : "");
 
+// Pages CMS écrit le chemin du fichier du sujet : "fr/sujets/paysage.json" → "paysage".
+// (Un identifiant seul, « paysage », est aussi accepté.)
+const identifiantSujet = (valeur) => texte(valeur).split("/").pop().replace(/\.json$/i, "").trim();
+
+// Contenu de sujets.json → Map identifiant → { nom, couleur }.
+// couleur = nom dans la palette (fr/couleurs.css), ou null (couleur neutre).
+function lireSujets(donnees) {
+    const resultat = new Map();
+    if (!Array.isArray(donnees?.sujets)) {
+        console.warn("[agenda] Le fichier des sujets ne contient pas de liste « sujets ».", donnees);
+        return resultat;
+    }
+    for (const sujet of donnees.sujets) {
+        const valeur = texte(sujet?.valeur);
+        const nom = texte(sujet?.nom);
+        const couleur = texte(sujet?.couleur);
+        if (valeur && nom) resultat.set(valeur, { nom, couleur: /^[a-z0-9-]+$/.test(couleur) ? couleur : null });
+    }
+    return resultat;
+}
+
+// Les sujets d'un événement (liste ou texte seul) → identifiants connus, sans doublon.
+// Un sujet inconnu (supprimé depuis…) est ignoré.
+function lireSujetsEvenement(valeur, avertir) {
+    const resultat = [];
+    for (const brut of (Array.isArray(valeur) ? valeur : [valeur]).map(texte).filter(Boolean)) {
+        const id = identifiantSujet(brut);
+        if (!sujets.has(id)) {
+            // (pas d'avertissement si la liste des sujets n'a pas pu être chargée : tout serait « inconnu »)
+            if (sujets.size) avertir(`sujet inconnu ignoré (« ${brut} »)`);
+        } else if (!resultat.includes(id)) {
+            resultat.push(id);
+        }
+    }
+    return resultat;
+}
+
+// Couleur d'une carte ou d'une popup, pour la variable CSS --couleur-carte :
+// celle du premier sujet, ou null (le CSS met alors la couleur neutre).
+function couleurDe(ev) {
+    const couleur = ev.sujets.length ? sujets.get(ev.sujets[0]).couleur : null;
+    return couleur ? `var(--palette-${couleur}, var(--couleur-sujet-neutre))` : null;
+}
+
+// Nom affiché du type : « Réunion », ou le texte brut d'un type inconnu, ou ""
+const nomType = (ev) => (ev.type ? T.types[ev.type] : ev.typeBrut);
+
 function preparerEvenements(donnees) {
     if (!donnees || !Array.isArray(donnees.evenements)) {
         console.warn("[agenda] Le fichier ne contient pas de liste « evenements ».", donnees);
@@ -221,6 +278,7 @@ function preparerEvenements(donnees) {
     donnees.evenements.forEach((brut, i) => {
         const nom = `Événement n°${i + 1}` + (texte(brut?.titre) ? ` (« ${texte(brut.titre)} »)` : "");
         const ignorer = (raison) => console.warn(`[agenda] ${nom} ignoré : ${raison}.`, brut);
+        const avertir = (message) => console.warn(`[agenda] ${nom} : ${message}.`);
 
         if (!brut || typeof brut !== "object") return ignorer("ce n'est pas un objet");
         if (!texte(brut.titre)) return ignorer("titre manquant");
@@ -244,8 +302,9 @@ function preparerEvenements(donnees) {
         valides.push({
             id: i,                  // numéro unique (sa place dans le fichier)
             titre: texte(brut.titre),
-            type: TYPES_CONNUS.includes(type) ? type : null, // null = style neutre
-            typeBrut: texte(brut.type), // pour afficher quand même un type inconnu dans la popup
+            sujets: lireSujetsEvenement(brut.sujets, avertir), // ["occupation-ecole", …] ; le 1er donne la couleur
+            type: TYPES_CONNUS.includes(type) ? type : null,
+            typeBrut: texte(brut.type), // pour afficher quand même un type inconnu
             quoi: texte(brut.quoi),
             qui: texte(brut.qui),
             ou: texte(brut.ou),
@@ -357,10 +416,14 @@ function creerLigneCarte(etiquette, valeur, modificateur) {
 // La carte d'un événement : un bouton qui ouvre la popup.
 // Dans un <button> on n'a droit qu'à des <span> : on les passe en display: block en CSS.
 function creerCarte({ ev, ligneDebut, ligneFin, colonne, nbColonnes }) {
-    const carte = creer("button", `agenda-carte type-${ev.type ?? "neutre"}`);
+    const carte = creer("button", "agenda-carte");
     carte.type = "button";
     carte.dataset.id = ev.id; // pour rendre le focus à la bonne carte quand la popup se ferme
     carte.addEventListener("click", () => ouvrirPopup(ev));
+
+    // Couleur du premier sujet (sans sujet : le CSS met la couleur neutre)
+    const couleur = couleurDe(ev);
+    if (couleur) carte.style.setProperty("--couleur-carte", couleur);
 
     // Position : lignes de la grille (vertical) et sous-colonne (horizontal)
     carte.style.gridRow = `${ligneDebut} / ${ligneFin}`;
@@ -372,14 +435,19 @@ function creerCarte({ ev, ligneDebut, ligneFin, colonne, nbColonnes }) {
     if (ev.fin > ev.finAffiche) carte.classList.add("est-coupee-bas");
 
     const horaire = T.plage(T.horaire(ev.debut), T.horaire(ev.fin));
+    const compacte = ev.finAffiche - ev.debutAffiche < DUREE_COMPACTE;
+
+    // Étiquette du type, au-dessus du titre (pas de place dans la version compacte :
+    // le type reste lisible dans la popup)
+    if (!compacte && nomType(ev)) carte.append(creer("span", "carte-type", nomType(ev)));
     carte.append(creer("span", "carte-titre", ev.titre));
 
-    if (ev.finAffiche - ev.debutAffiche < DUREE_COMPACTE) {
+    if (compacte) {
         // Version compacte : titre + horaire
         carte.classList.add("est-compacte");
         carte.append(creer("span", "carte-horaire", horaire));
     } else {
-        // Version complète : titre + Quoi / Où (Qui et le reste sont dans la popup).
+        // Version complète : type + titre + Quoi / Où (Qui et le reste sont dans la popup).
         // L'horaire est lu par les lecteurs d'écran mais pas affiché (la grille le montre).
         carte.append(creer("span", "visuellement-masque", horaire));
         const lignes = [
@@ -427,6 +495,7 @@ function placerTraitMaintenant() {
    ÉTAT DE LA PAGE
    ---------------------------------------------------------- */
 let evenements = [];                // liste préparée par preparerEvenements()
+let sujets = new Map();             // identifiant → { nom, couleur }, lu dans sujets.json
 let etatChargement = "en-cours";    // "en-cours", "charge" ou "erreur"
 let jourSelectionne = jourOuvre(maintenantParis().cle); // jour choisi (aussi dans l'adresse : #2026-11-09)
 let nbJours = 1;                    // 5, 3 ou 1 selon la largeur de l'écran
@@ -640,9 +709,12 @@ function remplirOuCacher(id, contenu) {
 
 function ouvrirPopup(ev) {
     const popup = document.getElementById("popup");
-    popup.className = `popup type-${ev.type ?? "neutre"}`; // même couleur que la carte
+    // Même couleur que la carte (sans sujet : le CSS met la couleur neutre)
+    const couleur = couleurDe(ev);
+    if (couleur) popup.style.setProperty("--couleur-carte", couleur);
+    else popup.style.removeProperty("--couleur-carte");
 
-    remplirOuCacher("popup-type", ev.type ? T.types[ev.type] : ev.typeBrut);
+    remplirOuCacher("popup-type", nomType(ev));
     remplirOuCacher("popup-titre", ev.titre);
     remplirOuCacher("popup-date", T.dateEtHoraire(
         formatJourPopup.format(dateDepuisCle(ev.jour)),
@@ -661,6 +733,7 @@ function ouvrirPopup(ev) {
 
     const infos = document.getElementById("popup-infos");
     infos.replaceChildren();
+    ajouterLignePopup(infos, T.sujets, ev.sujets.map((s) => sujets.get(s).nom).join(" · "), "sujets");
     ajouterLignePopup(infos, T.quoi, ev.quoi, "quoi");
     ajouterLignePopup(infos, T.qui, ev.qui, "qui");
     ajouterLignePopup(infos, T.ou, ev.ou, "ou");
@@ -705,14 +778,33 @@ function afficherMessage(contenu) {
 /* ----------------------------------------------------------
    CHARGEMENT DES DONNÉES
    ---------------------------------------------------------- */
+// Lit un fichier JSON du site, toujours dans sa dernière version :
+// ?v=… change à chaque fois, le serveur de GitHub Pages ne peut pas
+// renvoyer une vieille copie. cache: "no-store" fait pareil côté navigateur.
+async function chargerJson(fichier) {
+    const reponse = await fetch(`${fichier}?v=${Date.now()}`, { cache: "no-store" });
+    if (!reponse.ok) throw new Error(`réponse HTTP ${reponse.status} pour ${fichier}`);
+    return reponse.json();
+}
+
+// La liste des sujets. En cas d'échec, l'agenda s'affiche quand même :
+// liste vide, donc cartes de couleur neutre (pas de message à l'écran).
+async function chargerSujets() {
+    try {
+        return lireSujets(await chargerJson(FICHIER_SUJETS));
+    } catch (erreur) {
+        console.warn("[agenda] Liste des sujets indisponible : les cartes gardent la couleur neutre.", erreur);
+        return new Map();
+    }
+}
+
 async function chargerEvenements() {
     const fichier = MODE_TEST ? FICHIER_TEST : FICHIER_DONNEES;
+    const sujetsEnCours = chargerSujets(); // les deux fichiers sont demandés en même temps
     try {
-        // ?v=… change à chaque fois : le serveur de GitHub Pages ne peut pas
-        // renvoyer une vieille copie. cache: "no-store" fait pareil côté navigateur.
-        const reponse = await fetch(`${fichier}?v=${Date.now()}`, { cache: "no-store" });
-        if (!reponse.ok) throw new Error(`réponse HTTP ${reponse.status} pour ${fichier}`);
-        evenements = preparerEvenements(await reponse.json());
+        const donnees = await chargerJson(fichier);
+        sujets = await sujetsEnCours;    // il faut les sujets avant de préparer les événements
+        evenements = preparerEvenements(donnees);
         etatChargement = "charge";
     } catch (erreur) {
         console.error("[agenda] Chargement impossible :", erreur);

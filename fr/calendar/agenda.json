@@ -4,6 +4,9 @@
       "titre": "Conference de Bernard Friot",
       "debut": "2026-11-13T18:30",
       "fin": "2026-11-13T20:00",
+      "sujets": [
+        "fr/sujets/reflexion.json"
+      ],
       "type": "conference",
       "quoi": "Conférence de Bernard Friot, Théoricien du salaire à la qualification personelle",
       "qui": "Bernard Friot, les étudiant.es de la section pilote",
@@ -14,6 +17,9 @@
       "titre": "Arpentage de textes de Fanny Taillandier",
       "debut": "2026-11-10T14:00",
       "fin": "2026-11-10T17:00",
+      "sujets": [
+        "fr/sujets/reflexion.json"
+      ],
       "type": "atelier",
       "qui": "Ouvert a Tous.tes",
       "ou": "Agora",
@@ -24,6 +30,9 @@
       "titre": "Discussion avec Fanny Taillandier",
       "debut": "2026-11-12T10:30",
       "fin": "2026-11-12T12:30",
+      "sujets": [
+        "fr/sujets/reflexion.json"
+      ],
       "type": "discussion",
       "qui": "Fanny Taillandier, les étudiant.es",
       "ou": "Agora",
@@ -34,6 +43,9 @@
       "titre": "Avancé des projets session du matin",
       "debut": "2026-11-09T09:30",
       "fin": "2026-11-09T12:00",
+      "sujets": [
+        "fr/sujets/occupation-ecole.json"
+      ],
       "type": "atelier",
       "quoi": "On continue/commence les différents projets ",
       "qui": "tout le monde",
@@ -44,6 +56,9 @@
       "titre": "Avancé des projets session de l'après-midi",
       "debut": "2026-11-09T15:00",
       "fin": "2026-11-09T17:30",
+      "sujets": [
+        "fr/sujets/occupation-ecole.json"
+      ],
       "type": "atelier",
       "quoi": "On continue/commence les différents projets ",
       "qui": "tout le monde",
@@ -54,6 +69,9 @@
       "titre": "Mise en commun et organisation",
       "debut": "2026-11-09T13:00",
       "fin": "2026-11-09T15:00",
+      "sujets": [
+        "fr/sujets/occupation-ecole.json"
+      ],
       "type": "reunion",
       "quoi": "Mise en commun et oraganisation",
       "qui": "Tout le monde",
@@ -64,6 +82,9 @@
       "titre": "ASSEMBLEE GENERALE",
       "debut": "2026-11-10T12:15",
       "fin": "2026-11-10T13:30",
+      "sujets": [
+        "fr/sujets/occupation-ecole.json"
+      ],
       "type": "reunion",
       "quoi": "Assemblée générale",
       "qui": "Ouvert a tous",
@@ -74,6 +95,9 @@
       "titre": "Discussion CGT architecture ",
       "debut": "2026-11-09T18:00",
       "fin": "2026-11-09T21:00",
+      "sujets": [
+        "fr/sujets/reflexion.json"
+      ],
       "type": "table-ronde",
       "quoi": "Discussion sur les conditions de la production de l'architecture",
       "qui": "Étudiant.es et travailleur·esses de l'architecture ",
@@ -85,7 +109,10 @@
       "titre": "Moment festif ",
       "debut": "2026-11-13T20:00",
       "fin": "2026-11-13T21:30",
-      "type": "atelier",
+      "sujets": [
+        "fr/sujets/occupation-ecole.json"
+      ],
+      "type": "moment-festif",
       "quoi": "Moment festif",
       "qui": "Tout le monde",
       "ou": "Cour d'entrée "
@@ -94,6 +121,9 @@
       "titre": "Projection de \"Soulèvements\"",
       "debut": "2026-11-16T18:00",
       "fin": "2026-11-16T21:00",
+      "sujets": [
+        "fr/sujets/paysage.json"
+      ],
       "type": "discussion",
       "quoi": "Projection du film des soulèvements de la terre suivi d'une discussion ",
       "qui": "Tout le monde ",
@@ -103,6 +133,9 @@
       "titre": "Conférence Dilip da Cunha",
       "debut": "2026-11-12T19:00",
       "fin": "2026-11-12T20:30",
+      "sujets": [
+        "fr/sujets/paysage.json"
+      ],
       "type": "conference",
       "quoi": "Cycle de conférence des Causeries de Novembre ",
       "qui": "Conférence Dilip da Cunha, Françoise Fromonot, Béatrice Julien",
@@ -114,6 +147,9 @@
       "titre": "Enquête sur les répressions du mouvement social",
       "debut": "2026-11-12T16:30",
       "fin": "2026-11-12T18:00",
+      "sujets": [
+        "fr/sujets/investigation.json"
+      ],
       "type": "atelier",
       "qui": "Toute personne intéressée",
       "ou": "Agora/salle des profs ",
@@ -123,6 +159,9 @@
       "titre": "AG enseignante ",
       "debut": "2026-11-13T13:00",
       "fin": "2026-11-13T14:30",
+      "sujets": [
+        "fr/sujets/pedagogie.json"
+      ],
       "type": "reunion",
       "quoi": "Réunion d'explication de la section pilote auprès des enseignant.es.",
       "qui": "Enseignant.es et étudiant.es mobilisé.es",
@@ -132,6 +171,9 @@
       "titre": "Réunion groupes de travail, obligatoire",
       "debut": "2026-11-16T13:00",
       "fin": "2026-11-16T15:00",
+      "sujets": [
+        "fr/sujets/occupation-ecole.json"
+      ],
       "type": "reunion",
       "qui": "Tout le monde !",
       "ou": "D1",
@@ -141,6 +183,9 @@
       "titre": "projection : Les Lascars du LEP, 1986",
       "debut": "2026-11-20T16:30",
       "fin": "2026-11-20T18:30",
+      "sujets": [
+        "fr/sujets/pedagogie.json"
+      ],
       "type": "discussion",
       "quoi": "Projection du film Les Lascars du LEP, suivie d’un échanges sur les thèmes abordés dans le film",
       "ou": "Ammphi central",
@@ -151,6 +196,9 @@
       "titre": "Atelier ENQUÊTE répression ",
       "debut": "2026-11-18T10:30",
       "fin": "2026-11-18T16:00",
+      "sujets": [
+        "fr/sujets/investigation.json"
+      ],
       "type": "atelier",
       "quoi": "On continue l'enquête sur la répression ",
       "ou": "D1"
@@ -159,6 +207,9 @@
       "titre": "Atelier ENQUÊTE répression ",
       "debut": "2026-11-23T14:00",
       "fin": "2026-11-23T18:00",
+      "sujets": [
+        "fr/sujets/investigation.json"
+      ],
       "type": "atelier",
       "quoi": "présentation et continuation des travaux en vue de la fin de semaine ",
       "qui": "On continue l'enquête sur la répression ",
@@ -168,6 +219,9 @@
       "titre": "JOURNÉE INDEX",
       "debut": "2026-11-27T13:00",
       "fin": "2026-11-27T18:00",
+      "sujets": [
+        "fr/sujets/investigation.json"
+      ],
       "type": "intervention",
       "quoi": "Journée de tables rondes et d'ateliers avec Index ",
       "ou": "Partout"
@@ -176,6 +230,9 @@
       "titre": "Vincennes terrain militaire (CIV, CRA) : Travail d'investigation avec INDEX",
       "debut": "2026-11-25T13:00",
       "fin": "2026-11-25T14:30",
+      "sujets": [
+        "fr/sujets/investigation.json"
+      ],
       "type": "atelier",
       "quoi": "Préparation de la rencontre avec INDEX. ",
       "qui": "Le groupe investigagtion pour la rencontre avec INDEX",
@@ -187,6 +244,9 @@
       "titre": "Arpentage des textes de Eyal Weizman et Ariella Aisha Azoulay",
       "debut": "2026-11-26T13:00",
       "fin": "2026-11-26T16:00",
+      "sujets": [
+        "fr/sujets/investigation.json"
+      ],
       "type": "discussion",
       "quoi": "Arpentage et préparations de la venue d'index",
       "qui": "le cycle quitter l'époque contemporaine",
@@ -198,6 +258,9 @@
       "titre": "Tournage de la Boîte",
       "debut": "2026-11-25T12:00",
       "fin": "2026-11-25T13:00",
+      "sujets": [
+        "fr/sujets/structure.json"
+      ],
       "type": "atelier",
       "quoi": "Tournage de la performance de la boite ",
       "qui": "la boite ",
@@ -208,6 +271,9 @@
       "titre": "Finition et peinture sur la boite ",
       "debut": "2026-11-23T13:00",
       "fin": "2026-11-23T15:00",
+      "sujets": [
+        "fr/sujets/structure.json"
+      ],
       "type": "atelier",
       "quoi": "fabrication et peinture ",
       "qui": "la boite ",
@@ -217,6 +283,9 @@
       "titre": "Rencontre avec Francesco Sebregondi",
       "debut": "2026-11-27T10:00",
       "fin": "2026-11-27T13:00",
+      "sujets": [
+        "fr/sujets/investigation.json"
+      ],
       "type": "conference",
       "quoi": "Rencontre et suivi du travail d'enquête lancé",
       "qui": "Francesco Sebregondi",
@@ -228,6 +297,9 @@
       "titre": "ASSEMBLEE GERNERALE",
       "debut": "2026-11-24T10:00",
       "fin": "2026-11-24T12:00",
+      "sujets": [
+        "fr/sujets/occupation-ecole.json"
+      ],
       "type": "reunion",
       "quoi": "assemblée générale",
       "qui": "tout le monde !",
@@ -238,6 +310,9 @@
       "titre": "Réunion revue ",
       "debut": "2026-11-30T13:00",
       "fin": "2026-11-30T13:00",
+      "sujets": [
+        "fr/sujets/gazette-lacrymo.json"
+      ],
       "type": "reunion",
       "quoi": "élaboration hebdomadaire de la revue ",
       "ou": "D1"
@@ -246,6 +321,9 @@
       "titre": "CINE CLUB - COLLECTIF 1871",
       "debut": "2026-11-25T19:00",
       "fin": "2026-11-25T20:30",
+      "sujets": [
+        "fr/sujets/investigation.json"
+      ],
       "type": "discussion",
       "quoi": "Abdel pour mémoire, Mogniss H. Abdallah (1988, FR) et Handsworth songs, John Akomfrah (1986, UK)",
       "qui": "Collectif 1871",
@@ -256,6 +334,9 @@
       "titre": "Parasitage",
       "debut": "2026-11-30T13:30",
       "fin": "2026-11-30T16:00",
+      "sujets": [
+        "fr/sujets/occupation-ecole.json"
+      ],
       "type": "atelier",
       "quoi": "réaménagement de la cour",
       "qui": "groupe bâche",
@@ -267,6 +348,10 @@
       "titre": "Architecture des camps d'urgence",
       "debut": "2026-12-01T13:30",
       "fin": "2026-12-01T16:00",
+      "sujets": [
+        "fr/sujets/mal-logement.json",
+        "fr/sujets/structure.json"
+      ],
       "type": "table-ronde",
       "quoi": "atelier pratique et table ronde ",
       "qui": "Malek Nacouzi",
@@ -278,6 +363,9 @@
       "titre": "Quels rapports entre architectes et artisans ? ",
       "debut": "2026-11-01T17:15",
       "fin": "2026-11-01T18:45",
+      "sujets": [
+        "fr/sujets/reflexion.json"
+      ],
       "type": "table-ronde",
       "quoi": "Table ronde ",
       "qui": "Estelle Thibault, Noé Moriceau, Armande Bonnefous,  Étienne Meyer, Édouard Vermes",
@@ -288,6 +376,9 @@
       "titre": "Fresque collective",
       "debut": "2026-12-02T10:30",
       "fin": "2026-12-02T16:00",
+      "sujets": [
+        "fr/sujets/occupation-ecole.json"
+      ],
       "type": "atelier",
       "quoi": "Confection d'une fresque collectivement ",
       "qui": "tout le monde",
@@ -298,6 +389,9 @@
       "titre": "FRERES: projection et discussion avec le Réalisateur ",
       "debut": "2026-12-03T18:00",
       "fin": "2026-12-03T20:00",
+      "sujets": [
+        "fr/sujets/reflexion.json"
+      ],
       "type": "discussion",
       "quoi": "Projection du film et rencontre ",
       "qui": "Ugo Simon ",
@@ -309,6 +403,9 @@
       "titre": "Mise en commun",
       "debut": "2026-11-30T13:30",
       "fin": "2026-11-30T16:00",
+      "sujets": [
+        "fr/sujets/occupation-ecole.json"
+      ],
       "type": "reunion",
       "quoi": "mise en commun des travaux de la section",
       "qui": "tous les inscrit.es de la section",
