@@ -142,7 +142,7 @@
       "sujets": [
         "fr/sujets/reflexion.json"
       ],
-      "type": "atelier",
+      "type": "discussion",
       "importance": "normal",
       "special": false,
       "quoi": "Projection du film des soulèvements de la terre suivi d'une discussion ",
@@ -154,7 +154,7 @@
       "debut": "2026-11-12T19:00",
       "fin": "2026-11-12T20:30",
       "sujets": [
-        "fr/sujets/paysage.json"
+        "fr/sujets/reflexion.json"
       ],
       "type": "conference",
       "importance": "normal",
@@ -184,7 +184,7 @@
       "debut": "2026-11-13T13:00",
       "fin": "2026-11-13T14:30",
       "sujets": [
-        "fr/sujets/pedagogie.json"
+        "fr/sujets/rassemblement.json"
       ],
       "type": "reunion",
       "importance": "normal",
@@ -198,7 +198,7 @@
       "debut": "2026-11-16T13:00",
       "fin": "2026-11-16T15:00",
       "sujets": [
-        "fr/sujets/occupation-ecole.json"
+        "fr/sujets/rassemblement.json"
       ],
       "type": "reunion",
       "importance": "normal",
@@ -212,7 +212,7 @@
       "debut": "2026-11-20T16:30",
       "fin": "2026-11-20T18:30",
       "sujets": [
-        "fr/sujets/pedagogie.json"
+        "fr/sujets/reflexion.json"
       ],
       "type": "discussion",
       "importance": "normal",
@@ -260,7 +260,7 @@
       "importance": "normal",
       "special": false,
       "quoi": "Journée de tables rondes et d'ateliers avec Index ",
-      "ou": "Partout"
+      "ou": "Salle des enseignants"
     },
     {
       "titre": "Vincennes terrain militaire (CIV, CRA) : Travail d'investigation avec INDEX",
@@ -344,10 +344,10 @@
       "debut": "2026-11-24T10:00",
       "fin": "2026-11-24T12:00",
       "sujets": [
-        "fr/sujets/occupation-ecole.json"
+        "fr/sujets/rassemblement.json"
       ],
       "type": "reunion",
-      "importance": "normal",
+      "importance": "tres-important",
       "special": false,
       "quoi": "assemblée générale",
       "qui": "tout le monde !",
@@ -355,9 +355,9 @@
       "description": "De quelle maniere on continue de se mobiliser ? Quelle fin de semestre à l'école? "
     },
     {
-      "titre": "Réunion revue ",
+      "titre": "Réunion revue",
       "debut": "2026-11-30T13:00",
-      "fin": "2026-11-30T13:00",
+      "fin": "2026-11-30T14:00",
       "sujets": [
         "fr/sujets/gazette-lacrymo.json"
       ],
@@ -372,7 +372,7 @@
       "debut": "2026-11-25T19:00",
       "fin": "2026-11-25T20:30",
       "sujets": [
-        "fr/sujets/investigation.json"
+        "fr/sujets/reflexion.json"
       ],
       "type": "discussion",
       "importance": "normal",
@@ -383,28 +383,12 @@
       "description": "Projection de deux documentaires tournés à La Courneuve et Birmingham. Suivie d'une discussion sur les mobilisations contre les violences policières et la loi \"Permis de tuer\" avec Moustafa, le frère d'Abdel Benyahia, Almamy Kanouté de l'Assemblée des quartiers et des lycéens mobilisés."
     },
     {
-      "titre": "Parasitage",
-      "debut": "2026-11-30T13:30",
-      "fin": "2026-11-30T16:00",
-      "sujets": [
-        "fr/sujets/occupation-ecole.json"
-      ],
-      "type": "atelier",
-      "importance": "normal",
-      "special": false,
-      "quoi": "réaménagement de la cour",
-      "qui": "groupe bâche",
-      "ou": "cour avant (blvd villette)",
-      "description": "réaménagement de la cour pour la nouvelle installation",
-      "image": "/generalitems/images/agenda/parasitage.jpeg"
-    },
-    {
       "titre": "Architecture des camps d'urgence",
       "debut": "2026-12-01T13:30",
       "fin": "2026-12-01T16:00",
       "sujets": [
-        "fr/sujets/mal-logement.json",
-        "fr/sujets/structure.json"
+        "fr/sujets/occupation-ecole.json",
+        "fr/sujets/mal-logement.json"
       ],
       "type": "table-ronde",
       "importance": "normal",
