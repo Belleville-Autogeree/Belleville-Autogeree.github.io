@@ -601,8 +601,8 @@
     },
     {
       "titre": "APRES LA REVOLUTION, lancement du nouveau numéro",
-      "debut": "2026-12-04T18:00",
-      "fin": "2026-12-04T20:00",
+      "debut": "2026-12-03T18:00",
+      "fin": "2026-12-03T20:00",
       "sujets": [
         "fr/sujets/reflexion.json",
         "fr/sujets/rassemblement.json"
