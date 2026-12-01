@@ -20,6 +20,30 @@ media:
     extensions: [jpg, jpeg, png, webp, pdf]
 
 content:
+  # ==========================================================
+  # PHRASE DE L'ACCUEIL
+  # Le texte en italique sous le titre de la page d'accueil.
+  # Lu par fr/home.js : c'est la DERNIÈRE phrase de la liste
+  # qui s'affiche, avec des guillemets ajoutés par le site.
+  # ==========================================================
+  - name: phrase-accueil
+    label: Phrase de l'accueil
+    type: file                        # un seul fichier, qui contient toute la liste
+    path: fr/phrases-accueil.json
+    format: json
+    fields:
+      - name: phrases
+        label: Phrases
+        description: >-
+          C'est la DERNIÈRE phrase de la liste (tout en bas) qui s'affiche sous le titre
+          de l'accueil : pour changer de phrase, ajoute la nouvelle en bas. Les anciennes
+          peuvent rester (elles ne s'affichent plus) ou être supprimées. Pas besoin de
+          guillemets : le site les ajoute.
+        type: string
+        list: true                    # une liste : on peut ajouter, supprimer, réordonner
+        options:
+          maxlength: 150
+
   - name: agenda
     label: Agenda
     type: file                        # un seul fichier, qui contient toute la liste

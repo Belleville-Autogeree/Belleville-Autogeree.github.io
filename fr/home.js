@@ -1,10 +1,13 @@
 /* ==========================================================
    ACCUEIL – script
-   Affiche le cercle de l'événement spécial : le prochain
-   événement spécial (en cours ou à venir) de l'agenda.
-   Le choix et la date sont faits par special.js (partagé avec
-   l'agenda). Sans événement spécial, ou si l'agenda ne se
-   charge pas, il n'y a simplement pas de cercle.
+   1. Écrit la phrase sous le titre : la dernière de la liste
+      phrases-accueil.json (gérée dans Pages CMS).
+   2. Affiche le cercle de l'événement spécial : le prochain
+      événement spécial (en cours ou à venir) de l'agenda.
+      Le choix et la date sont faits par special.js (partagé
+      avec l'agenda).
+   Si un fichier ne se charge pas, il manque seulement ce
+   qu'il apporte (pas de phrase, ou pas de cercle).
    ========================================================== */
 "use strict";
 
@@ -18,6 +21,49 @@ const FICHIER_SUJETS = "sujets.json"; // couleur des sujets (fabriqué par Eleve
 const MODE_TEST = new URLSearchParams(location.search).has("test");
 const PAGE_AGENDA = "calendar/agenda.html";
 const INTERVALLE_VERIFICATION = 60 * 1000; // en ms : le cercle disparaît tout seul à la fin de l'événement
+
+// La phrase sous le titre (liste gérée dans Pages CMS : entrée « Phrase de l'accueil »)
+const FICHIER_PHRASES = "phrases-accueil.json";
+// Les guillemets ajoutés autour de la phrase : [avant, après].
+// Exemple pour des guillemets français : ["« ", " »"]
+const GUILLEMETS = ['"', '"'];
+
+/* ----------------------------------------------------------
+   PHRASE SOUS LE TITRE
+   C'est la DERNIÈRE phrase de la liste (la plus basse, donc la
+   dernière ajoutée) qui s'affiche ; les phrases vides sont
+   sautées. Les anciennes phrases restent dans le fichier comme
+   historique, sans être affichées.
+   ---------------------------------------------------------- */
+// Une phrase déjà tapée avec ses guillemets ("…", « … », “…”) : on les retire,
+// sinon ils seraient en double avec ceux ajoutés par le site.
+const ENTRE_GUILLEMETS = /^["«“„]\s*(.+?)\s*["»”]$/;
+
+function choisirPhrase(donneesPhrases) {
+    const liste = Array.isArray(donneesPhrases?.phrases) ? donneesPhrases.phrases : [];
+    // On remonte la liste depuis la fin, jusqu'à la première phrase non vide
+    for (let i = liste.length - 1; i >= 0; i--) {
+        if (typeof liste[i] !== "string") continue;
+        const texte = liste[i].trim();
+        if (!texte) continue;
+        const dejaEntreGuillemets = texte.match(ENTRE_GUILLEMETS);
+        return dejaEntreGuillemets ? dejaEntreGuillemets[1] : texte;
+    }
+    return null; // aucune phrase
+}
+
+async function afficherPhrase() {
+    const bloc = document.getElementById("phrase-accueil");
+    try {
+        const phrase = choisirPhrase(await chargerJson(FICHIER_PHRASES));
+        if (!phrase) return; // liste vide : le bloc reste caché
+        // textContent (et non innerHTML) : la phrase est écrite telle quelle, jamais lue comme du HTML
+        bloc.querySelector("p").textContent = GUILLEMETS[0] + phrase + GUILLEMETS[1];
+        bloc.hidden = false;
+    } catch (erreur) {
+        console.warn("[accueil] Phrases indisponibles : pas de texte sous le titre.", erreur);
+    }
+}
 
 /* ----------------------------------------------------------
    CERCLE DE L'ÉVÉNEMENT SPÉCIAL
@@ -68,6 +114,7 @@ async function chargerAgenda() {
 /* ----------------------------------------------------------
    DÉMARRAGE
    ---------------------------------------------------------- */
+afficherPhrase();
 // Le contour des picots (calculé une fois : il tourne et grandit grâce aux variables CSS)
 document.querySelector("#special .special-picots").style.setProperty("--forme-picots", EvenementSpecial.formePicots());
 chargerAgenda();

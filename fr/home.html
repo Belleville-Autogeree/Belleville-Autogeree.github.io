@@ -85,8 +85,11 @@
 
         <!-- ton contenu ici : il passe au-dessus des cercles -->
         <h1 class="titresite">Belleville Autogeree</h1>
-        <div class="textedynamique">
-            <p>"Echange avec Eyal Weizman Samedi 28 novembre à 10H"</p>
+        <!-- La phrase sous le titre : la DERNIÈRE de phrases-accueil.json (entrée « Phrase de
+             l'accueil » de Pages CMS), écrite ici par home.js avec ses guillemets.
+             Caché tant qu'il n'y a pas de phrase (ou si le fichier ne se charge pas). -->
+        <div class="textedynamique" id="phrase-accueil" hidden>
+            <p></p>
         </div>
     </section>
 
