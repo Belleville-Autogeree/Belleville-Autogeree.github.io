@@ -556,6 +556,19 @@
       "quoi": "Discussion sur les méga-projets et leurs impacts environnementaux et paysagers ",
       "qui": "Timothée Lyant, ...",
       "ou": "Agora"
+    },
+    {
+      "titre": "Table ronde : l'école nouvelle",
+      "debut": "2026-12-10T14:00",
+      "fin": "2026-12-10T15:30",
+      "sujets": [
+        "fr/sujets/lieux-d-enseignement.json"
+      ],
+      "type": "table-ronde",
+      "importance": "normal",
+      "special": false,
+      "quoi": "Discussion sur les formes de pédagogie et l'impact spatial ",
+      "ou": "Agora"
     }
   ]
 }
