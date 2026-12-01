@@ -514,6 +514,48 @@
       "special": false,
       "quoi": "Événement inter-ensa : accueil des architinérants et manif écoles de la culture",
       "qui": "tout le monde"
+    },
+    {
+      "titre": "Manif : mobilisation nationale ",
+      "debut": "2026-12-15T14:00",
+      "fin": "2026-12-15T17:00",
+      "sujets": [
+        "fr/sujets/rassemblement.json"
+      ],
+      "type": "manif",
+      "importance": "normal",
+      "special": false,
+      "quoi": "Manif : mobilisation nationale ",
+      "qui": "Tout le monde"
+    },
+    {
+      "titre": "Visite : quartier des Malassis, Bagnolet",
+      "debut": "2026-12-11T09:00",
+      "fin": "2026-12-11T16:00",
+      "sujets": [
+        "fr/sujets/paysage.json"
+      ],
+      "type": "discussion",
+      "importance": "normal",
+      "special": false,
+      "quoi": "Visite de site + table ronde",
+      "qui": "Etienne Delprat",
+      "ou": "Bagnolet",
+      "description": "Dans le cadre de la semaine des luttes paysagères, nous organisons une visite du quartier des Malassis à Bagnolet. Au programme :\n- Visite de la bergerie des Malassis\n- Visite du quartier et de l'association Hyperlieu\n- Discussion avec Etienne Delprat, co-fondateur de l'agence Ya+K"
+    },
+    {
+      "titre": "Discussion : luttes contre les méga-projets",
+      "debut": "2026-12-07T10:00",
+      "fin": "2026-12-07T12:00",
+      "sujets": [
+        "fr/sujets/paysage.json"
+      ],
+      "type": "table-ronde",
+      "importance": "normal",
+      "special": false,
+      "quoi": "Discussion sur les méga-projets et leurs impacts environnementaux et paysagers ",
+      "qui": "Timothée Lyant, ...",
+      "ou": "Agora"
     }
   ]
 }
