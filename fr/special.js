@@ -25,8 +25,10 @@
    - jourAOuvrir(choisi) → le jour à afficher dans l'agenda ("AAAA-MM-JJ") ;
    - formePicots()       → le contour des picots (pour la variable CSS --forme-picots) ;
    - couleurDe(brut, sujets) et appliquerCouleur(element, …) → le disque prend la
-     couleur du premier sujet de l'événement (bleu intense s'il n'en a pas) ;
-   - remplir(cercle, choisi) et ajusterTitre(cercle) → le titre écrit le long du disque.
+     couleur du premier sujet de l'événement (bleu intense s'il n'en a pas), et le
+     titre la couleur qui s'y lit le mieux (jaune, ou bordeaux sur une couleur claire) ;
+   - remplir(cercle, choisi), ajusterTitre(cercle) et suivreLaFenetre(cercle) → le titre
+     écrit le long du disque, à la taille du texte des autres disques de la page.
    ========================================================== */
 "use strict";
 
@@ -195,7 +197,7 @@ const EvenementSpecial = (() => {
        ---------------------------------------------------------- */
 
     // brut : l'événement (agenda.json) ; donneesSujets : le contenu de /fr/sujets.json.
-    // → { couleur: "#rrggbb" ou null, fonce: vrai si un texte clair est plus lisible dessus }
+    // → { couleur: "#rrggbb" ou null }
     function couleurDe(brut, donneesSujets) {
         const connus = new Map((Array.isArray(donneesSujets?.sujets) ? donneesSujets.sujets : [])
             .map((s) => [texte(s?.valeur), s]));
@@ -204,18 +206,49 @@ const EvenementSpecial = (() => {
             // Pages CMS écrit "fr/sujets/paysage.json" → "paysage" ; un sujet inconnu est sauté
             const sujet = connus.get(texte(valeur).split("/").pop().replace(/\.json$/i, "").trim());
             if (!sujet) continue;
-            const couleur = /^#[0-9a-f]{6}$/i.test(texte(sujet.couleur)) ? texte(sujet.couleur) : null;
-            return { couleur, fonce: Boolean(couleur) && sujet.fonce === true };
+            return { couleur: HEXA.test(texte(sujet.couleur)) ? texte(sujet.couleur) : null };
         }
-        return { couleur: null, fonce: false };
+        return { couleur: null };
     }
 
-    // Applique cette couleur au cercle (élément .special). Le titre reste toujours jaune ;
-    // sur une couleur claire, il reçoit un fin contour sombre (classe sur-couleur-claire, special.css).
-    function appliquerCouleur(element, { couleur, fonce }) {
+    // Applique cette couleur au cercle (élément .special). Le titre est jaune ; sur une couleur
+    // claire où le bordeaux se lit mieux, il passe en bordeaux (classe sur-couleur-claire, special.css).
+    function appliquerCouleur(element, { couleur }) {
         if (couleur) element.style.setProperty("--couleur-special", couleur);
         else element.style.removeProperty("--couleur-special");      // bleu intense par défaut
-        element.classList.toggle("sur-couleur-claire", Boolean(couleur) && !fonce);
+        element.classList.toggle("sur-couleur-claire", Boolean(couleur) && bordeauxPlusLisible(element, couleur));
+    }
+
+    /* ----------------------------------------------------------
+       COULEUR DU TITRE : JAUNE OU BORDEAUX
+       Les deux couleurs possibles sont dans couleurs.css
+       (--couleur-texte-special, --couleur-texte-special-sur-clair).
+       On garde celle qui contraste le plus avec le disque, d'après
+       le calcul de contraste des règles d'accessibilité du web
+       (WCAG) : de 1 (aucun contraste) à 21 (noir sur blanc).
+       ---------------------------------------------------------- */
+    const HEXA = /^#[0-9a-f]{6}$/i;
+
+    // "#rrggbb" → luminosité perçue, de 0 (noir) à 1 (blanc)
+    function luminance(hexa) {
+        const [r, g, b] = [1, 3, 5].map((debut) => {
+            const c = parseInt(hexa.slice(debut, debut + 2), 16) / 255;
+            return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    }
+
+    function contraste(hexa1, hexa2) {
+        const [claire, foncee] = [luminance(hexa1), luminance(hexa2)].sort((a, b) => b - a);
+        return (claire + 0.05) / (foncee + 0.05);
+    }
+
+    function bordeauxPlusLisible(element, couleurDisque) {
+        const style = getComputedStyle(element);
+        const jaune = style.getPropertyValue("--couleur-texte-special").trim();
+        const bordeaux = style.getPropertyValue("--couleur-texte-special-sur-clair").trim();
+        if (!HEXA.test(jaune) || !HEXA.test(bordeaux)) return false; // couleurs.css mal écrit : on garde le jaune
+        return contraste(couleurDisque, bordeaux) > contraste(couleurDisque, jaune);
     }
 
     /* ----------------------------------------------------------
@@ -231,17 +264,43 @@ const EvenementSpecial = (() => {
         cercle.querySelector(".special-courbe textPath").dataset.titre = choisi.titre;
     }
 
+    // Combien de pixels à l'écran vaut une unité du dessin d'un svg (son viewBox) ; 0 s'il n'est pas affiché
+    function pixelsParUnite(svg) {
+        const boite = svg.getBoundingClientRect();
+        const dessin = svg.viewBox.baseVal;
+        if (!dessin?.width || !dessin?.height) return 0;
+        return Math.min(boite.width / dessin.width, boite.height / dessin.height);
+    }
+
+    // La taille normale du titre : la même À L'ÉCRAN que le texte d'un autre disque de la page,
+    // désigné dans le HTML par l'attribut data-taille-comme du svg (ex. ".lien-1 text" = « Ressources »).
+    // Les deux dessins n'ont pas la même échelle : on passe par la taille en pixels.
+    // → taille en unités du dessin du cercle, ou null (on garde alors la taille écrite dans le CSS)
+    function tailleDeReference(svgCercle) {
+        const selecteur = svgCercle.dataset.tailleComme;
+        const reference = selecteur ? document.querySelector(selecteur) : null;
+        if (!reference?.ownerSVGElement) return null;
+        const echelleReference = pixelsParUnite(reference.ownerSVGElement);
+        const echelleCercle = pixelsParUnite(svgCercle);
+        if (!echelleReference || !echelleCercle) return null;
+        return parseFloat(getComputedStyle(reference).fontSize) * echelleReference / echelleCercle;
+    }
+
     // Écrit le titre et ajuste sa taille pour qu'il tienne sur le tracé.
-    // À appeler une fois le cercle VISIBLE (sinon le texte n'a pas de longueur), et
-    // quand les polices sont chargées (la longueur du texte change avec la police).
+    // À appeler une fois le cercle VISIBLE (sinon le texte n'a pas de longueur),
+    // quand les polices sont chargées (la longueur du texte change avec la police),
+    // et quand la fenêtre change de taille (voir suivreLaFenetre).
     function ajusterTitre(cercle) {
-        const texteSvg = cercle.querySelector(".special-courbe text");
-        const chemin = cercle.querySelector(".special-courbe path");
+        const svgCercle = cercle.querySelector(".special-courbe");
+        const texteSvg = svgCercle.querySelector("text");
+        const chemin = svgCercle.querySelector("path");
         const textPath = texteSvg.querySelector("textPath");
         const titre = textPath.dataset.titre ?? "";
 
         textPath.textContent = titre;
         texteSvg.style.removeProperty("font-size");
+        const tailleNormale = tailleDeReference(svgCercle);
+        if (tailleNormale) texteSvg.style.fontSize = `${tailleNormale}px`;
         const longueurMax = chemin.getTotalLength() * Number(texteSvg.dataset.partMax || 0.75);
         const longueur = texteSvg.getComputedTextLength();
         if (!longueur || longueur <= longueurMax) return; // pas affiché, ou il tient déjà
@@ -264,5 +323,19 @@ const EvenementSpecial = (() => {
         }
     }
 
-    return { choisir, texteDate, formePicots, jourAOuvrir, couleurDe, appliquerCouleur, remplir, ajusterTitre, T };
+    // À appeler une fois par page : quand la fenêtre change de taille (téléphone tourné,
+    // fenêtre agrandie…), les disques aussi, et le titre est réajusté (une fois par image affichée).
+    function suivreLaFenetre(cercle) {
+        let prevu = false;
+        window.addEventListener("resize", () => {
+            if (prevu) return;
+            prevu = true;
+            requestAnimationFrame(() => {
+                prevu = false;
+                if (!cercle.hidden) ajusterTitre(cercle);
+            });
+        });
+    }
+
+    return { choisir, texteDate, formePicots, jourAOuvrir, couleurDe, appliquerCouleur, remplir, ajusterTitre, suivreLaFenetre, T };
 })();

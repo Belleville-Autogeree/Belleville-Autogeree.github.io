@@ -61,8 +61,11 @@ h1 {
     left: 50%;
 }
 @media (max-width: 767px) {
+    .grain-scene {
+        --phrase-haut: 60%;       /* hauteur de la phrase sous le titre (le cercle spécial reste en dessous) */
+    }
     .textedynamique {
-        top: 60%;
+        top: var(--phrase-haut);
         left: 50;
         text-align: center;
     }
@@ -208,31 +211,45 @@ h1 {
     --special-d: 15cqw;           /* diamètre du disque bleu */
     --special-picot: calc(var(--special-d) / 2 * var(--proportion-picots)); /* longueur des picots au repos
                                                       (proportion du rayon : réglée dans special.css) */
-    --special-gauche: 6cqw;       /* distance entre le bord gauche de la page et le disque */
-    --special-sous-cercles: 31cqw; /* le haut des picots ne monte jamais plus haut :
-                                     il reste sous les cercles bleu et jaune */
+    --special-gauche: 17cqw;      /* distance entre le bord gauche de la page et le bout des picots.
+                                     17cqw = sous le centre du cercle jaune : le cercle spécial est
+                                     décalé vers la droite par rapport à Ressources et Calendrier */
+    --special-sous-cercles: 28cqw; /* le haut des picots ne monte jamais plus haut : décalé à droite,
+                                     le cercle passe ainsi sous le jaune sans le toucher */
+    --special-marge-bas: 2cqw;    /* ni plus bas : écart minimum avec le bas de la page (écrans peu hauts) */
 }
 
 @media (max-width: 767px) {
     .grain-scene {
-        --special-d: 36cqw;
-        --special-gauche: 6cqw;
+        --special-d: 46cqw;       /* plus grand : son titre a la taille de « Ressources », très grande sur téléphone */
+        --special-gauche: 3cqw;
+        --special-sous-phrase: calc(var(--phrase-haut) + 8cqw); /* le haut des picots ne monte jamais plus
+                                     haut : il reste sous la phrase (une ligne) qui suit le titre du site */
     }
 }
 
 .special {
     /* Centre du disque, dans la section.
-       Ordinateur : au milieu de la hauteur, à gauche (mais toujours sous les cercles bleu et jaune). */
+       Ordinateur : vers le milieu de la hauteur, sous les cercles bleu et jaune et à leur droite,
+       sans sortir par le bas de la page. */
     --special-cx: calc(var(--special-gauche) + var(--special-picot) + var(--special-d) / 2);
-    --special-cy: max(50%, calc(var(--special-sous-cercles) + var(--special-picot) + var(--special-d) / 2));
+    --special-cy: min(
+        max(50%, calc(var(--special-sous-cercles) + var(--special-picot) + var(--special-d) / 2)),
+        calc(100% - var(--special-marge-bas) - var(--special-picot) - var(--special-d) / 2)
+    );
     --rayon-special: calc(var(--special-d) / 2);
     transition: --rayon-special .8s ease;   /* même agrandissement que les autres cercles */
 }
 
-/* Téléphone : le titre occupe le milieu ; le cercle se met en bas à gauche, à côté du cercle noir */
+/* Téléphone : le titre occupe le milieu. Le cercle se met à gauche, plus haut que le cercle
+   noir « À propos » : son centre est à la hauteur du haut du cercle noir. Sur un écran peu
+   haut, il descend pour rester sous la phrase (il passe alors à côté du cercle noir, sans le toucher). */
 @media (max-width: 767px) {
     .special {
-        --special-cy: calc(100% - 5cqw - var(--special-picot) - var(--special-d) / 2);
+        --special-cy: max(
+            calc(100% - var(--noir-marge) - var(--noir-d)),
+            calc(var(--special-sous-phrase) + var(--special-picot) + var(--special-d) / 2)
+        );
     }
 }
 
@@ -260,11 +277,12 @@ h1 {
     border-radius: 50%;
 }
 
-/* Le titre le long du bord : taille en unités du disque (diamètre = 100), même police que
-   les liens des autres cercles. Un titre trop long est rapetissé par special.js. */
+/* Le titre le long du bord : même police que les liens des autres cercles. special.js lui
+   donne aussi la même taille à l'écran que « Ressources » (data-taille-comme dans home.html).
+   Un titre trop long est rapetissé par special.js. */
 .special-courbe text {
     font-family: 'raleway-bold', sans-serif;
-    font-size: 12px;
+    font-size: 12px;              /* taille de secours, en unités du disque (diamètre = 100) */
 }
 
 .special,

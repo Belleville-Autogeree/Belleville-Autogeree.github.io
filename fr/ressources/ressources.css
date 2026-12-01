@@ -35,8 +35,14 @@
 
     /* Previews */
     --couleur-carte: #f5f9a3;         /* fond du titre */
-    --couleur-socle: #913a4e;         /* socle révélé au survol, où sont écrites les infos */
+    --couleur-socle: #913a4e;         /* socle révélé au survol, où sont écrites les infos : bordeaux
+                                         pour un document sans sujet ; sinon, ressources.js le met de la
+                                         couleur du premier sujet du document */
+    /* Texte du socle : jaune, ou bordeaux sur un sujet de couleur claire (ressources.js garde
+       celle des deux qui se lit le mieux, comme pour le cercle de l'événement spécial).
+       ⚠️ Ces deux-là : toujours un code à 6 chiffres (#rrggbb), ressources.js les lit pour comparer. */
     --couleur-texte-socle: #f5f9a3;
+    --couleur-texte-socle-sur-clair: #913a4e;
     --grain-socle-melange: overlay;   /* grain du socle */
     --grain-socle-intensite: 1.2;
     --couleur-epingle: #2b1a1f;       /* rond derrière la punaise : sombre, visible sur toutes les images */
@@ -191,8 +197,9 @@ body {
 /* ==========================================================
    En-tête FIXE : les deux bandeaux de filtres.
    Il reste en haut de l'écran quand la liste défile ; les
-   previews passent dessous. Il laisse à droite la place des
-   disques (qui restent au-dessus de lui).
+   previews passent dessous. Il va jusqu'au bord droit de
+   l'écran : les disques, au-dessus de lui, cachent le bout
+   des bandeaux.
    Sa hauteur est mesurée par ressources.js (--hauteur-entete)
    pour que la liste commence juste en dessous.
    ========================================================== */
@@ -203,7 +210,7 @@ body {
     right: 0;
     z-index: 5;                       /* au-dessus des previews, sous les disques (9 à 11) */
     isolation: isolate;
-    padding: var(--espace) var(--place-cercle) var(--espace) var(--marge-page);
+    padding: var(--espace) 0 var(--espace) var(--marge-page);
     background: var(--couleur-fond);
     border-bottom: var(--epaisseur-ligne-entete) solid var(--couleur-ligne);
 }
@@ -232,8 +239,9 @@ html {
 }
 
 /* Un bandeau, sur UNE seule ligne : son titre (« Nature », « Sujet »), puis ses boutons.
-   S'il n'y a pas assez de place (fenêtre étroite, téléphone), les boutons défilent
-   de côté (au doigt, ou avec la molette + Maj) au lieu de passer à la ligne. */
+   S'il n'y a pas assez de place (fenêtre étroite, téléphone), les boutons passent sous
+   les disques et défilent de côté (au doigt, ou avec la molette + Maj) au lieu de
+   passer à la ligne. */
 .bandeau {
     display: flex;
     align-items: center;
@@ -256,17 +264,39 @@ html {
     letter-spacing: 0.05em;
 }
 
-.bandeau-boutons {
+/* La partie qui défile : les boutons (et « Effacer les filtres » au bout de la ligne
+   des sujets), jusqu'au bord droit de l'écran, sous les disques. */
+.bandeau-defilant {
+    flex: 1;
     display: flex;
-    flex-wrap: nowrap;
-    gap: 5px;
+    align-items: center;
+    gap: var(--espace);
     min-width: 0;
     overflow-x: auto;
     scrollbar-width: none;            /* barre de défilement cachée */
+    scroll-padding-inline-end: var(--place-cercle); /* un bouton atteint au clavier défile jusqu'à
+                                                       gauche des disques, pas dessous */
 }
 
-.bandeau-boutons::-webkit-scrollbar {
+.bandeau-defilant::-webkit-scrollbar {
     display: none;
+}
+
+/* Au bout de la ligne, une place vide de la largeur des disques : défilée jusqu'au bout,
+   la ligne s'arrête juste à gauche des disques (le dernier bouton n'est jamais caché).
+   (--place-cercle vient de disques.css) */
+.bandeau-defilant::after {
+    content: "";
+    flex: none;
+    width: calc(var(--place-cercle) - var(--espace)); /* - l'écart entre les éléments, déjà compté */
+    height: 1px;
+}
+
+.bandeau-boutons {
+    flex: none;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 5px;
 }
 
 /* Un filtre : rectangle à bords arrondis.
@@ -403,7 +433,8 @@ html {
      ┌──────────┐             ┌──────────┐
      │  image   │             │  image   ├─┐  ← l'image glisse en haut à gauche
      │   3:4    │             │          │i│
-     │          │             │          │n│  ← socle bordeaux grainé, coins en biais,
+     │          │             │          │n│  ← socle grainé (couleur du 1er sujet, bordeaux
+     │          │             │          │f│    sans sujet), coins en biais,
      ├──────────┤             └──────────┘f│    infos écrites dans sa tranche droite
      │ titre    │               └──────────┘
      └──────────┘               │ titre    │
@@ -559,6 +590,11 @@ html {
     syntax: "<length>";
     inherits: true;
     initial-value: 0px;
+}
+
+/* Socle de la couleur d'un sujet clair : texte bordeaux (sur une couleur foncée, il reste jaune) */
+.preview-infos--clair {
+    --couleur-texte-socle: var(--couleur-texte-socle-sur-clair);
 }
 
 /* Téléphone, écran tactile : pas de socle visible (les infos restent lues

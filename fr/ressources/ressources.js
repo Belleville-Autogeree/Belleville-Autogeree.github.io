@@ -249,10 +249,56 @@ function creerInfo(classe, etiquette, contenu) {
     return info;
 }
 
+/* Texte du socle : jaune, ou bordeaux sur un sujet de couleur claire.
+   Comme pour le titre du cercle de l'événement spécial (même calcul que dans
+   fr/special.js) : on garde celle des deux couleurs (--couleur-texte-socle et
+   --couleur-texte-socle-sur-clair, ressources.css) qui contraste le plus avec
+   le socle, d'après le calcul des règles d'accessibilité du web (WCAG). */
+const HEXA = /^#[0-9a-f]{6}$/i;
+
+// "#rrggbb" → luminosité perçue, de 0 (noir) à 1 (blanc)
+function luminance(hexa) {
+    const [r, g, b] = [1, 3, 5].map((debut) => {
+        const c = parseInt(hexa.slice(debut, debut + 2), 16) / 255;
+        return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+// De 1 (aucun contraste) à 21 (noir sur blanc)
+function contraste(hexa1, hexa2) {
+    const [claire, foncee] = [luminance(hexa1), luminance(hexa2)].sort((a, b) => b - a);
+    return (claire + 0.05) / (foncee + 0.05);
+}
+
+let couleursTexteSocle = null; // { jaune, bordeaux }, lues une seule fois dans ressources.css
+
+function bordeauxPlusLisible(couleurSocle) {
+    if (!couleursTexteSocle) {
+        const style = getComputedStyle(document.documentElement);
+        couleursTexteSocle = {
+            jaune: style.getPropertyValue("--couleur-texte-socle").trim(),
+            bordeaux: style.getPropertyValue("--couleur-texte-socle-sur-clair").trim(),
+        };
+    }
+    const { jaune, bordeaux } = couleursTexteSocle;
+    if (!HEXA.test(jaune) || !HEXA.test(bordeaux)) return false; // ressources.css mal écrit : on garde le jaune
+    return contraste(couleurSocle, bordeaux) > contraste(couleurSocle, jaune);
+}
+
 // Les infos écrites sur le socle, en 2 lignes : « NATURE · date », puis les sujets
 function creerInfos(doc) {
     const infos = creer("span", "preview-infos");
     const bloc = creer("span", "preview-infos-texte");
+
+    // Couleur du socle : celle du PREMIER sujet du document (comme les cartes de l'agenda).
+    // Sans sujet, ou sans couleur valable : le bordeaux (--couleur-socle, ressources.css).
+    // Sur une couleur claire, le texte passe en bordeaux (voir bordeauxPlusLisible).
+    const premierSujet = doc.sujets.length ? detailsSujets.get(doc.sujets[0]) : null;
+    if (premierSujet?.couleur) {
+        infos.style.setProperty("--couleur-socle", premierSujet.couleur);
+        if (bordeauxPlusLisible(premierSujet.couleur)) infos.classList.add("preview-infos--clair");
+    }
 
     const ligne1 = creer("span", "preview-ligne");
     if (doc.nature) ligne1.append(creerInfo("preview-nature", T.nature, natures.get(doc.nature)));

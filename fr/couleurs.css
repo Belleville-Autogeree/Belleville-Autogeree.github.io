@@ -25,8 +25,9 @@
        l'agenda). special.js la remplace alors directement sur le cercle. */
     --couleur-special: #2b279f;          /* le disque d'un événement sans sujet : bleu intense */
     --couleur-picots-special: #ffdd3e;   /* les picots autour : jaune soutenu (visible aussi sur le fond jaune de l'agenda) */
-    --couleur-texte-special: #f5f9a3;    /* titre écrit le long du disque : le jaune des titres des autres
-                                            cercles (« Ressources », « Accueil »…) */
-    --couleur-contour-titre-special: #2b1a1f; /* fin contour autour des lettres, seulement sur un
-                                                 sujet de couleur claire (pour que le jaune reste lisible) */
+    /* Le titre écrit le long du disque est jaune, ou bordeaux si le disque est d'une couleur
+       claire : special.js garde celle des deux qui se lit le mieux sur la couleur du disque.
+       ⚠️ Ces deux-là : toujours un code à 6 chiffres (#rrggbb), special.js les lit pour comparer. */
+    --couleur-texte-special: #f5f9a3;    /* le jaune des titres des autres cercles (« Ressources », « Accueil »…) */
+    --couleur-texte-special-sur-clair: #913a4e; /* le bordeaux du fond de l'accueil */
 }

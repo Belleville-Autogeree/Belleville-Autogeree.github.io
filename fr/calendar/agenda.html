@@ -98,8 +98,9 @@
             <!-- Le titre, écrit le long de l'arc. La boîte fait 240 × 120 unités :
                  disque de rayon 100 et picots de 20, centrés au milieu du bord bas (120,120).
                  Tracé : arc de rayon 80, de la gauche vers la droite en passant par le haut
-                 (50% = en haut). data-part-max : le titre occupe au plus 90 % de l'arc. -->
-            <svg class="special-courbe" viewBox="0 0 240 120" aria-hidden="true">
+                 (50% = en haut). data-part-max : le titre occupe au plus 90 % de l'arc.
+                 data-taille-comme : le titre a la même taille à l'écran que « Ressources » (special.js). -->
+            <svg class="special-courbe" viewBox="0 0 240 120" aria-hidden="true" data-taille-comme=".lien-ressources text">
                 <defs>
                     <path id="arc-special" d="M 40,120 A 80,80 0 0,1 200,120"/>
                 </defs>

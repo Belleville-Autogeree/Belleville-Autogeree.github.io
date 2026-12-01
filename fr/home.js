@@ -124,3 +124,5 @@ document.fonts.ready.then(() => {
     const lien = document.getElementById("special");
     if (!lien.hidden) EvenementSpecial.ajusterTitre(lien);
 });
+// La taille du titre suit celle de « Ressources », qui change avec la largeur de la fenêtre
+EvenementSpecial.suivreLaFenetre(document.getElementById("special"));

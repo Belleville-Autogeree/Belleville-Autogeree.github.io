@@ -64,15 +64,22 @@
     <header class="ressources-entete" id="ressources-entete">
         <div class="filtres" id="filtres" hidden>
             <!-- Bandeau 1 : nature du document -->
+            <!-- Dans chaque bandeau, la partie .bandeau-defilant va jusqu'au bord de l'écran :
+                 les boutons qui n'ont pas la place passent SOUS les disques (qui les cachent),
+                 et on les fait défiler de côté pour les voir. -->
             <div class="bandeau" role="group" aria-labelledby="titre-natures">
                 <span class="bandeau-titre" id="titre-natures"></span>
-                <div class="bandeau-boutons" id="bandeau-natures"></div>
+                <div class="bandeau-defilant">
+                    <div class="bandeau-boutons" id="bandeau-natures"></div>
+                </div>
             </div>
             <!-- Bandeau 2 : sujet, chaque bouton à la couleur de son sujet (+ « Effacer les filtres » au bout de la ligne) -->
             <div class="bandeau" role="group" aria-labelledby="titre-sujets">
                 <span class="bandeau-titre" id="titre-sujets"></span>
-                <div class="bandeau-boutons" id="bandeau-sujets"></div>
-                <button type="button" class="effacer-filtres" id="effacer-filtres" hidden></button>
+                <div class="bandeau-defilant">
+                    <div class="bandeau-boutons" id="bandeau-sujets"></div>
+                    <button type="button" class="effacer-filtres" id="effacer-filtres" hidden></button>
+                </div>
             </div>
         </div>
     </header>

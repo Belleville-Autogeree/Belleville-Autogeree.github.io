@@ -1096,6 +1096,8 @@ function preparerSpecial() {
     document.fonts.ready.then(() => {
         if (!bouton.hidden) EvenementSpecial.ajusterTitre(bouton);
     });
+    // La taille du titre suit celle de « Ressources », qui change avec la largeur de la fenêtre
+    EvenementSpecial.suivreLaFenetre(bouton);
 }
 
 function afficherMessage(contenu) {

@@ -73,8 +73,9 @@
                 <!-- Le titre, écrit le long du bord du disque (diamètre = 100 unités).
                      Tracé : centre (50,50), rayon 38, parti du BAS et tournant par la gauche :
                      0% = bas, 25% = gauche, 50% = haut, 75% = droite.
-                     data-part-max : le titre occupe au plus 75 % du tour (sinon il rapetisse). -->
-                <svg class="special-courbe" viewBox="0 0 100 100" aria-hidden="true">
+                     data-part-max : le titre occupe au plus 75 % du tour (sinon il rapetisse).
+                     data-taille-comme : le titre a la même taille à l'écran que « Ressources » (special.js). -->
+                <svg class="special-courbe" viewBox="0 0 100 100" aria-hidden="true" data-taille-comme=".lien-1 text">
                     <defs>
                         <path id="arc-special" d="M 50,88 A 38,38 0 1,1 50,12 A 38,38 0 1,1 50,88"/>
                     </defs>

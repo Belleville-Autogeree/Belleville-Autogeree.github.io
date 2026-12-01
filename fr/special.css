@@ -128,8 +128,10 @@
 }
 
 /* Le titre, écrit le long du bord du disque (comme les liens des autres cercles).
-   Le tracé et la taille du texte sont réglés dans le HTML et le CSS de chaque page ;
-   un titre trop long est rapetissé (puis coupé) par special.js. */
+   Le tracé est réglé dans le HTML de chaque page. Sa taille est celle, À L'ÉCRAN, du
+   texte d'un autre disque de la page (« Ressources ») : special.js la recopie, d'après
+   l'attribut data-taille-comme du svg (la taille écrite dans le CSS de chaque page ne
+   sert qu'en secours). Un titre trop long est rapetissé (puis coupé) par special.js. */
 .special-courbe {
     display: block;
     width: 100%;
@@ -142,14 +144,10 @@
     text-anchor: middle;              /* startOffset = milieu du titre */
 }
 
-/* Disque d'une couleur claire (special.js ajoute la classe) : le jaune se lirait mal,
-   il reçoit un fin contour sombre, dessiné SOUS les lettres (paint-order) pour ne pas
-   les amincir. Sur le bleu ou une couleur foncée : pas de contour. */
+/* Disque d'une couleur claire, sur laquelle le jaune se lirait mal (special.js ajoute
+   la classe) : le titre passe en bordeaux. Sur le bleu ou une couleur foncée : jaune. */
 .special.sur-couleur-claire .special-courbe text {
-    stroke: var(--couleur-contour-titre-special);
-    stroke-width: 1.6px;              /* en unités du dessin du cercle (voir le viewBox de chaque page) */
-    stroke-linejoin: round;
-    paint-order: stroke;
+    fill: var(--couleur-texte-special-sur-clair);
 }
 
 /* « Événement spécial : titre, date » : lu par les lecteurs d'écran, invisible à l'écran */

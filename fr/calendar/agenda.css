@@ -139,7 +139,15 @@
 }
 
 /* La page a exactement la hauteur de l'écran et ne défile pas :
-   barres en haut, puis la grille (<main>), seule zone qui défile. */
+   barres en haut, puis la grille (<main>), seule zone qui défile.
+   overflow: hidden sur <html> AUSSI : sinon c'est la fenêtre, et non <body>, qui
+   cache ce qui dépasse. Les textes des cercles du haut, qui dépassent à droite,
+   élargissaient alors la page sur téléphone : elle était dézoomée, et le
+   demi-cercle de l'événement spécial tombait sous le bas de l'écran. */
+html {
+    overflow: hidden;
+}
+
 body {
     /* largeur laissée aux cercles, à droite des barres (le rouge dépasse plus loin que le bleu) */
     --place-cercle: calc(var(--diametre-ressources) * (0.5 - var(--debord-ressources) + var(--rapport-accueil) / 2) + var(--espace));
@@ -838,8 +846,8 @@ body[data-mode="semaine"] .agenda {
 }
 
 /* Le titre le long de l'arc : un calque de la taille de la boîte (voir le svg dans agenda.html).
-   Taille du texte en unités de la boîte (disque de rayon 100) ; un titre trop long est
-   rapetissé par special.js. */
+   Même police que « Ressources » et « Accueil » ; special.js lui donne aussi la même taille
+   à l'écran que « Ressources ». Un titre trop long est rapetissé par special.js. */
 .special-texte {
     position: absolute;
     inset: 0;
@@ -848,7 +856,7 @@ body[data-mode="semaine"] .agenda {
 .special-courbe text {
     font-family: var(--police);
     font-weight: 700;
-    font-size: 17px;
+    font-size: 17px;                  /* taille de secours, en unités de la boîte (disque de rayon 100) */
 }
 
 /* Au clavier : le titre est souligné (le contour du bouton serait coupé par la forme) */

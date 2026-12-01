@@ -20,6 +20,8 @@
   isolation: isolate;
   container-type: inline-size; /* 1cqw = 1 % de la largeur du conteneur */
   min-height: 100vh; /* sans hauteur, la section fait 0px (enfants en absolute) et cache tout */
+  min-height: 100dvh; /* sur téléphone : la hauteur VISIBLE (100vh compte aussi l'espace caché
+                         sous la barre d'adresse : le bas de la page était caché) */
 }
 
 .grain-disc {
