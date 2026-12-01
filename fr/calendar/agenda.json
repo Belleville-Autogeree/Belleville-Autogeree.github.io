@@ -511,7 +511,7 @@
       ],
       "type": "manif",
       "importance": "important",
-      "special": false,
+      "special": true,
       "quoi": "Événement inter-ensa : accueil des architinérants et manif écoles de la culture",
       "qui": "tout le monde"
     },
@@ -584,20 +584,6 @@
       "qui": "Coordination Sans papier 75, Collectif des jeunes du parc de Belleville ",
       "ou": "Amphi",
       "description": "Le documentaire \"Les 88, l'art de la grève\" retrace la grève de 88 intérimaires sans papier du secteur du bâtiment.\nAu programme :\n- projection du documentaire\n- Intervention de la Coordination Sans Papier 75\n- discussion avec le Collectif des jeunes du parc de Belleville"
-    },
-    {
-      "titre": "event important",
-      "debut": "2026-12-02T12:00",
-      "fin": "2026-12-02T15:00",
-      "sujets": [
-        "fr/sujets/gazette-lacrymo.json"
-      ],
-      "type": "reunion",
-      "importance": "normal",
-      "special": true,
-      "quoi": "hoho",
-      "qui": "hihi",
-      "ou": "lala"
     }
   ]
 }
