@@ -569,6 +569,21 @@
       "special": false,
       "quoi": "Discussion sur les formes de pédagogie et l'impact spatial ",
       "ou": "Agora"
+    },
+    {
+      "titre": "Projection : LES 88, L'ART DE LA GRÈVE",
+      "debut": "2026-12-02T18:30",
+      "fin": "2026-12-02T20:00",
+      "sujets": [
+        "fr/sujets/reflexion.json"
+      ],
+      "type": "discussion",
+      "importance": "normal",
+      "special": false,
+      "quoi": "Projection du documentaire et discussion ",
+      "qui": "Coordination Sans papier 75, Collectif des jeunes du parc de Belleville ",
+      "ou": "Amphi",
+      "description": "Le documentaire \"Les 88, l'art de la grève\" retrace la grève de 88 intérimaires sans papier du secteur du bâtiment.\nAu programme :\n- projection du documentaire\n- Intervention de la Coordination Sans Papier 75\n- discussion avec le Collectif des jeunes du parc de Belleville"
     }
   ]
 }
