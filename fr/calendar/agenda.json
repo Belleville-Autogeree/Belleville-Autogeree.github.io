@@ -598,6 +598,21 @@
       "quoi": "Marche contre la répression et contre la séléction",
       "qui": "Tout le monde",
       "ou": "Place l'Italie"
+    },
+    {
+      "titre": "APRES LA REVOLUTION, lancement du nouveau numéro",
+      "debut": "2026-12-04T18:00",
+      "fin": "2026-12-04T20:00",
+      "sujets": [
+        "fr/sujets/reflexion.json",
+        "fr/sujets/rassemblement.json"
+      ],
+      "type": "intervention",
+      "importance": "important",
+      "special": false,
+      "quoi": "lancement du nouveau numéro de la revue APRES LA REVOLUTION",
+      "qui": "Xavier Wrona et l'équipe de rédation de la revue",
+      "ou": "agora"
     }
   ]
 }
