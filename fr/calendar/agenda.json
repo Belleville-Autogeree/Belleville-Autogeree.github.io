@@ -584,6 +584,20 @@
       "qui": "Coordination Sans papier 75, Collectif des jeunes du parc de Belleville ",
       "ou": "Amphi",
       "description": "Le documentaire \"Les 88, l'art de la grève\" retrace la grève de 88 intérimaires sans papier du secteur du bâtiment.\nAu programme :\n- projection du documentaire\n- Intervention de la Coordination Sans Papier 75\n- discussion avec le Collectif des jeunes du parc de Belleville"
+    },
+    {
+      "titre": "MANIF",
+      "debut": "2026-12-01T13:30",
+      "fin": "2026-12-01T18:00",
+      "sujets": [
+        "fr/sujets/rassemblement.json"
+      ],
+      "type": "manif",
+      "importance": "important",
+      "special": false,
+      "quoi": "Marche contre la répression et contre la séléction",
+      "qui": "Tout le monde",
+      "ou": "Place l'Italie"
     }
   ]
 }
