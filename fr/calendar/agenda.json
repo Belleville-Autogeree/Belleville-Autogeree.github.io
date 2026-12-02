@@ -613,6 +613,21 @@
       "quoi": "lancement et discussion avec l'équipe",
       "qui": "Xavier Wrona et l'équipe de rédation de la revue",
       "ou": "agora"
+    },
+    {
+      "titre": "Visite de l'école primaire Victor Hugo",
+      "debut": "2026-12-04T11:30",
+      "fin": "2026-12-04T16:00",
+      "sujets": [
+        "fr/sujets/lieux-d-enseignement.json"
+      ],
+      "type": "discussion",
+      "importance": "normal",
+      "special": false,
+      "quoi": "Discussion avec les enseignants, début des relevés, collecte de documents...",
+      "qui": "Tout le monde (prévenir de sa venue avant jeudi midi)",
+      "ou": "Créteil",
+      "description": "Pour plus de renseignements, rapprocher nous du groupe \"lieux d'enseignement\"."
     }
   ]
 }
