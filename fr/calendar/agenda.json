@@ -440,7 +440,7 @@
       "special": false,
       "quoi": "Projection du film et rencontre ",
       "qui": "Ugo Simon ",
-      "ou": "Amphi ",
+      "ou": "Amphi nord",
       "description": "Ce film s'inscrit dans le cycle autour des violences policières. Il suit le deuil et le combat pour la vérité de Mahamadou Camara, Diané Bah et Farid El Yamni, qui ont chacun perdu un frère à la suite d'une intervention de police.\nLeurs histoires sont loin d'être isolées: la France est l'un des pays d'Europe où la police est la plus meurtrière avec au moins 137 personnes tuées depuis 2024 et la situation s'aggrave encore aujourd'hui avec l'adoption au Sénat de la loi Permis de tuer…\nNous serons accompagné•es du réalisateur Ugo Simon qui viendra nous présenter son long-métrage et participera à un temps d'échange à la fin de la projection !",
       "image": "/generalitems/images/agenda/film.jpeg"
     },
@@ -583,7 +583,7 @@
       "special": false,
       "quoi": "Projection du documentaire et discussion ",
       "qui": "Coordination Sans papier 75, Collectif des jeunes du parc de Belleville ",
-      "ou": "Amphi",
+      "ou": "Amphi nord",
       "description": "Le documentaire \"Les 88, l'art de la grève\" retrace la grève de 88 intérimaires sans papier du secteur du bâtiment.\nAu programme :\n- projection du documentaire\n- Intervention de la Coordination Sans Papier 75\n- discussion avec le Collectif des jeunes du parc de Belleville"
     },
     {
@@ -610,7 +610,7 @@
       ],
       "type": "intervention",
       "importance": "important",
-      "special": false,
+      "special": true,
       "quoi": "lancement et discussion avec l'équipe",
       "qui": "Xavier Wrona et l'équipe de rédation de la revue",
       "ou": "agora"
