@@ -628,6 +628,20 @@
       "qui": "Tout le monde (prévenir de sa venue avant jeudi midi)",
       "ou": "Créteil",
       "description": "Pour plus de renseignements, rapprocher nous du groupe \"lieux d'enseignement\"."
+    },
+    {
+      "titre": "Visite du collège Françoise Dolto",
+      "debut": "2026-12-08T10:30",
+      "fin": "2026-12-08T13:00",
+      "sujets": [
+        "fr/sujets/lieux-d-enseignement.json"
+      ],
+      "type": "atelier",
+      "importance": "normal",
+      "special": false,
+      "quoi": "Visite, rencontre avec des élus CVC et membres de l'équipe pédagogique, relevés...",
+      "qui": "Tout le monde (s'inscrire auprès du groupe \"lieu d'enseignement\")",
+      "ou": "Paris 20e"
     }
   ]
 }
