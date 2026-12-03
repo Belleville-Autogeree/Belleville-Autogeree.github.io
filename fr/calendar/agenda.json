@@ -649,7 +649,7 @@
       "debut": "2026-12-09T18:00",
       "fin": "2026-12-09T19:00",
       "sujets": [
-        "fr/sujets/reflexion.json"
+        "fr/sujets/paysage.json"
       ],
       "type": "discussion",
       "importance": "normal",
