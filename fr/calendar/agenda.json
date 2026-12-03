@@ -643,6 +643,36 @@
       "quoi": "Visite, rencontre avec des élus CVC et membres de l'équipe pédagogique, relevés...",
       "qui": "Tout le monde (s'inscrire auprès du groupe \"lieu d'enseignement\")",
       "ou": "Paris 20e"
+    },
+    {
+      "titre": "Projection : Cabanes libres",
+      "debut": "2026-12-09T18:00",
+      "fin": "2026-12-09T19:00",
+      "sujets": [
+        "fr/sujets/reflexion.json"
+      ],
+      "type": "discussion",
+      "importance": "normal",
+      "special": false,
+      "quoi": "Projection et discussion",
+      "qui": "Tout le monde",
+      "ou": "Amphi Nord",
+      "description": "Le film « Cabanes libres » nous emmène entre les Alpes et les Pyrénées, découvrir les cabanes de montagne par celles et ceux qui les font vivre et revivre. Il a pour but de sensibiliser aux bonnes pratiques pour les utiliser, les préserver, les rénover, les bichonner et ainsi faire perdurer ce patrimoine exceptionnel.\n\nCes cabanes (ou refuges) libres sont le point de départ d’une réflexion qui décentre le regard sur le milieu urbain dans les études d’architecture pour venir questionner de nouvelles façons d’occuper le paysage. Ces exemples d’architectures libres, s’inscrivent dans une culture des espaces non gardés, libre à toustes et hors du système marchand. Loin d’être un cas d’étude isolé, c’est un système répandu qui permet de vivre et d’apprendre la gestion autonome d’un espace.\n\n\n\nFilm réalisé à bicyclette dans les Alpes par l'association Alpes Là en partenariat avec l'association \"Tous à Poêle\".",
+      "image": "/generalitems/images/agenda/affiche-film-cabane-libre.png"
+    },
+    {
+      "titre": "Table ronde : les paysages agricoles",
+      "debut": "2026-12-08T16:00",
+      "fin": "2026-12-08T17:30",
+      "sujets": [
+        "fr/sujets/paysage.json"
+      ],
+      "type": "table-ronde",
+      "importance": "normal",
+      "special": false,
+      "quoi": "Discussion avec la porte-parole de la Confédération paysanne d'IDF",
+      "qui": "Tout le monde",
+      "ou": "Agora"
     }
   ]
 }
