@@ -673,6 +673,36 @@
       "quoi": "Discussion avec la porte-parole de la Confédération paysanne d'IDF",
       "qui": "Tout le monde",
       "ou": "Agora"
+    },
+    {
+      "titre": "VOTE REPRESENTS INSTANCES",
+      "debut": "2026-12-07T09:00",
+      "fin": "2026-12-07T17:00",
+      "sujets": [
+        "fr/sujets/rassemblement.json"
+      ],
+      "type": "atelier",
+      "importance": "normal",
+      "special": false,
+      "quoi": "Élection des représentants CA / CFVE",
+      "qui": "Tout le monde",
+      "ou": "Amphi Huet",
+      "description": "Vote à l'urne, devant l'amphi Huet"
+    },
+    {
+      "titre": "VOTE REPRESENTS INSTANCES",
+      "debut": "2026-12-08T12:00",
+      "fin": "2026-12-08T14:00",
+      "sujets": [
+        "fr/sujets/rassemblement.json"
+      ],
+      "type": "atelier",
+      "importance": "normal",
+      "special": false,
+      "quoi": "Élection des représentants CA / CFVE",
+      "qui": "Tout le monde",
+      "ou": "Amphi Huet",
+      "description": "Vote à l'urne, devant l'amphi Huet"
     }
   ]
 }
