@@ -674,6 +674,21 @@
       "ou": "Agora"
     },
     {
+      "titre": "Présentation de travaux d'étudiants : les impacts socio-environnementaux des méga-projets",
+      "debut": "2026-12-07T11:30",
+      "fin": "2026-12-07T13:00",
+      "sujets": [
+        "fr/sujets/paysage.json"
+      ],
+      "type": "discussion",
+      "importance": "normal",
+      "special": false,
+      "quoi": "Présentation et échange sur des travaux d'étudiants de master",
+      "qui": "Églantine et Lenni, ouvert à tous.es",
+      "ou": "Agora",
+      "description": "Présentation de deux travaux d'étudiants consacrés à l'étude des impacts socio-environnementaux de 2 méga-projets :\n- Le Lyon-Turin (Ligne à Grande Vitesse) avec Églantine\n- Le canal Seine-Nord-Europe (transport fluvial) avec Lenni"
+    },
+    {
       "titre": "Table ronde : agriculture et ville",
       "debut": "2026-12-08T16:00",
       "fin": "2026-12-08T17:30",
@@ -704,19 +719,18 @@
       "image": "/generalitems/images/agenda/affiche-film-cabane-libre.png"
     },
     {
-      "titre": "Présentation de travaux d'étudiants : les impacts socio-environnementaux des méga-projets",
-      "debut": "2026-12-07T11:30",
-      "fin": "2026-12-07T13:00",
+      "titre": "Table ronde : les enjeux de la gouvernance écologique du territoire",
+      "debut": "2026-12-07T14:30",
+      "fin": "2026-12-07T15:30",
       "sujets": [
         "fr/sujets/paysage.json"
       ],
-      "type": "discussion",
+      "type": "table-ronde",
       "importance": "normal",
       "special": false,
-      "quoi": "Présentation et échange sur des travaux d'étudiants de master",
-      "qui": "Églantine et Lenni, ouvert à tous.es",
-      "ou": "Agora",
-      "description": "Présentation de deux travaux d'étudiants consacrés à l'étude des impacts socio-environnementaux de 2 méga-projets :\n- Le Lyon-Turin (Ligne à Grande Vitesse) avec Églantine\n- Le canal Seine-Nord-Europe (transport fluvial) avec Lenni"
+      "quoi": "Discussion sur les politiques publiques et les actions collectives en lien avec la gouvernance écologique",
+      "qui": "Fabienne Barataud, ingénieure de recherche à l'INRAE et scientifique engagée auprès du collectif Scientifiques en Rébellion",
+      "ou": "? (en visio)"
     }
   ]
 }
