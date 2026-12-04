@@ -682,8 +682,8 @@
         "fr/sujets/rassemblement.json"
       ],
       "type": "atelier",
-      "importance": "normal",
-      "special": false,
+      "importance": "important",
+      "special": true,
       "quoi": "Élection des représentants CA / CFVE",
       "qui": "Tout le monde",
       "ou": "Amphi Huet",
@@ -697,8 +697,8 @@
         "fr/sujets/rassemblement.json"
       ],
       "type": "atelier",
-      "importance": "normal",
-      "special": false,
+      "importance": "important",
+      "special": true,
       "quoi": "Élection des représentants CA / CFVE",
       "qui": "Tout le monde",
       "ou": "Amphi Huet",
