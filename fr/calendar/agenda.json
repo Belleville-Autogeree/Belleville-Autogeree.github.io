@@ -709,7 +709,7 @@
       "sujets": [
         "fr/sujets/paysage.json"
       ],
-      "type": "discussion",
+      "type": "table-ronde",
       "importance": "normal",
       "special": false,
       "quoi": "Le Grand Paris Express : choix d’un tracé, enjeux agricoles et contestations",
@@ -717,13 +717,13 @@
       "ou": "D1"
     },
     {
-      "titre": "Discussion avec Léonard Nguyen",
+      "titre": "Table ronde avec Léonard Nguyen",
       "debut": "2026-12-08T11:00",
       "fin": "2026-12-08T12:30",
       "sujets": [
         "fr/sujets/paysage.json"
       ],
-      "type": "discussion",
+      "type": "table-ronde",
       "importance": "normal",
       "special": false,
       "quoi": "Discussion sur l'agriculture urbaine, ses possibilités et ses limite",
