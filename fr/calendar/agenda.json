@@ -703,6 +703,20 @@
       "ou": "? (en visio)"
     },
     {
+      "titre": "Table ronde : Le Grand Paris Express",
+      "debut": "2026-12-07T15:30",
+      "fin": "2026-12-07T16:30",
+      "sujets": [
+        "fr/sujets/paysage.json"
+      ],
+      "type": "discussion",
+      "importance": "normal",
+      "special": false,
+      "quoi": "Le Grand Paris Express : choix d’un tracé, enjeux agricoles et contestations",
+      "qui": "Timothée Lyant, ouvert à tous.tes",
+      "ou": "D1"
+    },
+    {
       "titre": "Discussion avec Léonard Nguyen",
       "debut": "2026-12-08T11:00",
       "fin": "2026-12-08T12:30",
@@ -804,20 +818,6 @@
       "quoi": "Rencontre avec Gilles, le berger des Malassis et présentation de l'association Hyperlieu par Etienne Delprat",
       "qui": "Tout le monde",
       "ou": "Sur site, la cité des Malassis"
-    },
-    {
-      "titre": "Table ronde : Le Grand Paris Express",
-      "debut": "2026-12-07T15:30",
-      "fin": "2026-12-06T16:30",
-      "sujets": [
-        "fr/sujets/paysage.json"
-      ],
-      "type": "discussion",
-      "importance": "normal",
-      "special": false,
-      "quoi": "Le Grand Paris Express : choix d’un tracé, enjeux agricoles et contestations",
-      "qui": "Timothée Lyant, ouvert à tous.tes",
-      "ou": "D1"
     }
   ]
 }
