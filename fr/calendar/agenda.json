@@ -703,7 +703,7 @@
       "ou": "? (en visio)"
     },
     {
-      "titre": "Table ronde : agriculture et ville",
+      "titre": "Table ronde : une agriculture paysanne ?",
       "debut": "2026-12-08T16:00",
       "fin": "2026-12-08T17:30",
       "sujets": [
@@ -713,9 +713,23 @@
       "importance": "normal",
       "special": false,
       "quoi": "Discussion avec la porte-parole de la Confédération paysanne d'IDF",
-      "qui": "Aline AURIAS, porte-parole de la Confédération paysanne d'IDF, ouvert à tous",
+      "qui": "Aline Aurias, porte-parole de la Confédération paysanne d'IDF, ouvert à tous",
       "ou": "Agora",
       "description": "Présentation de la Confédération Paysanne \nL'agriculteur·ice comme concepteur·ice de paysages.\nComment la mise en concurrence mondiale des productions redessine-t-elle radicalement nos paysages agricoles ?"
+    },
+    {
+      "titre": "Discussion avec Léonard Nguyen",
+      "debut": "2026-12-08T11:00",
+      "fin": "2026-12-08T12:30",
+      "sujets": [
+        "fr/sujets/paysage.json"
+      ],
+      "type": "discussion",
+      "importance": "normal",
+      "special": false,
+      "quoi": "Discussion sur l'agriculture urbaine, ses possibilités et ses limite",
+      "qui": "Tout le monde",
+      "ou": "Agora"
     },
     {
       "titre": "Projection : Cabanes libres",
@@ -750,7 +764,7 @@
     {
       "titre": "Présentation de la cité des Malassis",
       "debut": "2026-12-11T11:00",
-      "fin": "2026-12-11T12:30",
+      "fin": "2026-12-11T12:00",
       "sujets": [
         "fr/sujets/paysage.json"
       ],
@@ -765,7 +779,7 @@
     {
       "titre": "Visite : arpentage de la cité des Malassis",
       "debut": "2026-12-11T13:00",
-      "fin": "2026-12-11T17:30",
+      "fin": "2026-12-11T17:00",
       "sujets": [
         "fr/sujets/paysage.json"
       ],
@@ -777,18 +791,19 @@
       "ou": "Sur site, la cité des Malassis"
     },
     {
-      "titre": "Discussion sur l'agriculture urbaine",
-      "debut": "2026-12-08T11:00",
-      "fin": "2026-12-08T12:00",
+      "titre": "Présentation de mémoire : l'archipel vertical",
+      "debut": "2026-12-09T11:00",
+      "fin": "2026-12-09T12:30",
       "sujets": [
         "fr/sujets/paysage.json"
       ],
       "type": "discussion",
       "importance": "normal",
       "special": false,
-      "quoi": "Discussion sur l'agriculture urbaine, ses possibilités et ses limites",
-      "qui": "Tous le monde",
-      "ou": "Agora"
+      "quoi": "Présentation de mémoire et échange",
+      "qui": "Camille Saavedra, M2 à l'ENSAP Versailles",
+      "ou": "Agora",
+      "description": "Présentation d'un travail de recherche sur les paysages agricoles au Pérou :\nLes pratiques agricoles andines s'ajustent-t-elles à une échelle climatique ?"
     }
   ]
 }
