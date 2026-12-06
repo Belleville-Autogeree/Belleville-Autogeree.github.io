@@ -703,6 +703,20 @@
       "ou": "? (en visio)"
     },
     {
+      "titre": "Discussion avec Léonard Nguyen",
+      "debut": "2026-12-08T11:00",
+      "fin": "2026-12-08T12:30",
+      "sujets": [
+        "fr/sujets/paysage.json"
+      ],
+      "type": "discussion",
+      "importance": "normal",
+      "special": false,
+      "quoi": "Discussion sur l'agriculture urbaine, ses possibilités et ses limite",
+      "qui": "Tout le monde",
+      "ou": "Agora"
+    },
+    {
       "titre": "Table ronde : une agriculture paysanne ?",
       "debut": "2026-12-08T16:00",
       "fin": "2026-12-08T17:30",
@@ -718,18 +732,19 @@
       "description": "Présentation de la Confédération Paysanne \nL'agriculteur·ice comme concepteur·ice de paysages.\nComment la mise en concurrence mondiale des productions redessine-t-elle radicalement nos paysages agricoles ?"
     },
     {
-      "titre": "Discussion avec Léonard Nguyen",
-      "debut": "2026-12-08T11:00",
-      "fin": "2026-12-08T12:30",
+      "titre": "Présentation de mémoire : l'archipel vertical",
+      "debut": "2026-12-09T11:00",
+      "fin": "2026-12-09T12:30",
       "sujets": [
         "fr/sujets/paysage.json"
       ],
       "type": "discussion",
       "importance": "normal",
       "special": false,
-      "quoi": "Discussion sur l'agriculture urbaine, ses possibilités et ses limite",
-      "qui": "Tout le monde",
-      "ou": "Agora"
+      "quoi": "Présentation de mémoire et échange",
+      "qui": "Camille Saavedra, M2 à l'ENSAP Versailles",
+      "ou": "Agora",
+      "description": "Présentation d'un travail de recherche sur les paysages agricoles au Pérou :\nLes pratiques agricoles andines s'ajustent-t-elles à une échelle climatique ?"
     },
     {
       "titre": "Projection : Cabanes libres",
@@ -791,19 +806,18 @@
       "ou": "Sur site, la cité des Malassis"
     },
     {
-      "titre": "Présentation de mémoire : l'archipel vertical",
-      "debut": "2026-12-09T11:00",
-      "fin": "2026-12-09T12:30",
+      "titre": "Table ronde : Le Grand Paris Express",
+      "debut": "2026-12-07T15:30",
+      "fin": "2026-12-06T16:30",
       "sujets": [
         "fr/sujets/paysage.json"
       ],
       "type": "discussion",
       "importance": "normal",
       "special": false,
-      "quoi": "Présentation de mémoire et échange",
-      "qui": "Camille Saavedra, M2 à l'ENSAP Versailles",
-      "ou": "Agora",
-      "description": "Présentation d'un travail de recherche sur les paysages agricoles au Pérou :\nLes pratiques agricoles andines s'ajustent-t-elles à une échelle climatique ?"
+      "quoi": "Le Grand Paris Express : choix d’un tracé, enjeux agricoles et contestations",
+      "qui": "Timothée Lyant, ouvert à tous.tes",
+      "ou": "D1"
     }
   ]
 }
