@@ -611,7 +611,6 @@ body[data-mode="semaine"] .agenda {
     margin-left: calc(100% * var(--colonne) / var(--nb-colonnes) + var(--ecart-cartes) / 2);
     min-height: 0;
 
-    display: flex;                    /* le contenu remplit toute la carte */
     padding: 0;
     border: var(--bordure-carte);
     background: none;                 /* la couleur est peinte sur la forme (::before) */
@@ -634,10 +633,15 @@ body[data-mode="semaine"] .agenda {
     clip-path: var(--forme, none);
 }
 
-/* Le texte de la carte */
+/* Le texte de la carte : posé en absolu sur toute la carte (inset: 0), il en prend
+   exactement la taille, et overflow: hidden coupe ce qui dépasse.
+   Pourquoi pas en flex, comme avant ? La carte est un <button>, et Safari avant
+   la version 18.4 (iPhone pas à jour) range le contenu d'un bouton à sa façon :
+   le texte ne s'étirait pas à la hauteur de la carte, n'était donc jamais coupé,
+   et coulait sous la carte. En absolu, tous les navigateurs font pareil. */
 .carte-contenu {
-    flex: 1;
-    min-width: 0;
+    position: absolute;
+    inset: 0;
     display: flex;
     flex-direction: column;
     gap: 3px;
