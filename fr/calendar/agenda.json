@@ -910,6 +910,21 @@
       "ou": "Agora / Hamphi Huet",
       "description": "Retrouver la mémoire : Le Centre d'Identification de Vincennes\n\nJEUDI 17 décembre à 18h\nouvert à toutes et à tous\n60 boulevard de la Villette\nCe sera l’occasion de nous interroger sur :\n- les méthodes d'enquête avec les techniques/ le savoir de l'architecture\n- ⁠Le rôle du témoignage et des souvenirs\n- les méthodes d'effacement et d'écriture de l'histoire dans les archives\n\nRencontre avec @beth_weinstein architecte et chercheuse à l'Université d'Arizona. Apres de longue années de pratique en agence (chez Jean Nouvel puis dans sa propre agence), elle enquête sur les lieux invisibles produits par les régimes politiques. Lors de cette rencontre, Beth Weinstein nous présentera ses méthodes de travail \"forensiques \" sur le Centre d'Identification de Vincennes. Construit par les allemands nazis, le centre était la principale destination des algériens et arabes raflés par la police dans les années 50/60.\n\nLes informations sont aussi présente sur notre site en bio.",
       "image": "/generalitems/images/agenda/screenshot-2026-12-14-at-20-26-28-instagram.png"
+    },
+    {
+      "titre": "AG inter-ENSAs",
+      "debut": "2026-12-15T12:00",
+      "fin": "2026-12-15T13:00",
+      "sujets": [
+        "fr/sujets/rassemblement.json"
+      ],
+      "type": "reunion",
+      "importance": "tres-important",
+      "special": false,
+      "quoi": "AG",
+      "qui": "Saint-Étienne, Montpellier, Nancy, Nantes, Lille, Paris",
+      "ou": "Amphi Huet",
+      "description": "Journée banalisée ! Il s'agit d'échanger pour voir la situation dans les autres écoles et de programmer la suite !"
     }
   ]
 }
