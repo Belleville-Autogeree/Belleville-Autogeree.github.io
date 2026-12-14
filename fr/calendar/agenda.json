@@ -867,6 +867,22 @@
       "quoi": "Arpentage de : La Guerre Globale Contre les peuples et Etats d'Urgence : Une histoire spatiale du continuum colonial français",
       "ou": "agora",
       "image": "/generalitems/images/agenda/whatsapp-image-2026-12-12-at-11-27-25.jpeg"
+    },
+    {
+      "titre": "Enfermer dans l'espace colonial francai, Linda Amiri",
+      "debut": "2026-12-16T11:30",
+      "fin": "2026-12-14T13:00",
+      "sujets": [
+        "fr/sujets/liberation-des-peuples.json",
+        "fr/sujets/investigation.json",
+        "fr/sujets/reflexion.json"
+      ],
+      "type": "atelier",
+      "importance": "normal",
+      "special": false,
+      "quoi": "Rencontre avec Linda Amiri autour des pratiques d'enfermement avec Linda Amiri",
+      "qui": "Linda Amiri",
+      "ou": "Agora"
     }
   ]
 }
