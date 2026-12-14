@@ -869,9 +869,9 @@
       "image": "/generalitems/images/agenda/whatsapp-image-2026-12-12-at-11-27-25.jpeg"
     },
     {
-      "titre": "Enfermer dans l'espace colonial francai, Linda Amiri",
-      "debut": "2026-12-16T11:30",
-      "fin": "2026-12-14T13:00",
+      "titre": "Enfermer dans l'espace colonial francais, Linda Amiri",
+      "debut": "2026-12-17T11:30",
+      "fin": "2026-12-17T13:00",
       "sujets": [
         "fr/sujets/liberation-des-peuples.json",
         "fr/sujets/investigation.json",
@@ -883,6 +883,33 @@
       "quoi": "Rencontre avec Linda Amiri autour des pratiques d'enfermement avec Linda Amiri",
       "qui": "Linda Amiri",
       "ou": "Agora"
+    },
+    {
+      "titre": "Rencontre avec Nacira Guénif-Souilamas",
+      "debut": "2026-12-17T20:22",
+      "fin": "2026-12-14T20:22",
+      "type": "atelier",
+      "importance": "normal",
+      "special": false,
+      "sujets": []
+    },
+    {
+      "titre": "Retrouver la mémoire, le centre d'identification de vincennes",
+      "debut": "2026-12-17T18:00",
+      "fin": "2026-12-17T20:00",
+      "sujets": [
+        "fr/sujets/liberation-des-peuples.json",
+        "fr/sujets/investigation.json",
+        "fr/sujets/reflexion.json"
+      ],
+      "type": "conference",
+      "importance": "normal",
+      "special": false,
+      "quoi": "Conference de Beth Weinstein",
+      "qui": "Beth Weinstein",
+      "ou": "Agora / Hamphi Huet",
+      "description": "Retrouver la mémoire : Le Centre d'Identification de Vincennes\n\nJEUDI 17 décembre à 18h\nouvert à toutes et à tous\n60 boulevard de la Villette\nCe sera l’occasion de nous interroger sur :\n- les méthodes d'enquête avec les techniques/ le savoir de l'architecture\n- ⁠Le rôle du témoignage et des souvenirs\n- les méthodes d'effacement et d'écriture de l'histoire dans les archives\n\nRencontre avec @beth_weinstein architecte et chercheuse à l'Université d'Arizona. Apres de longue années de pratique en agence (chez Jean Nouvel puis dans sa propre agence), elle enquête sur les lieux invisibles produits par les régimes politiques. Lors de cette rencontre, Beth Weinstein nous présentera ses méthodes de travail \"forensiques \" sur le Centre d'Identification de Vincennes. Construit par les allemands nazis, le centre était la principale destination des algériens et arabes raflés par la police dans les années 50/60.\n\nLes informations sont aussi présente sur notre site en bio.",
+      "image": "/generalitems/images/agenda/screenshot-2026-12-14-at-20-26-28-instagram.png"
     }
   ]
 }
