@@ -886,12 +886,19 @@
     },
     {
       "titre": "Rencontre avec Nacira Guénif-Souilamas",
-      "debut": "2026-12-17T20:22",
-      "fin": "2026-12-14T20:22",
+      "debut": "2026-12-18T16:00",
+      "fin": "2026-12-18T18:00",
+      "sujets": [
+        "fr/sujets/liberation-des-peuples.json",
+        "fr/sujets/reflexion.json"
+      ],
       "type": "atelier",
       "importance": "normal",
       "special": false,
-      "sujets": []
+      "quoi": "Le « garçon arabe » héritages coloniaux, racisme et féminisme",
+      "qui": "Nacira Guenif ",
+      "ou": "Agora",
+      "description": "Le « garçon arabe » : héritages coloniaux, racisme et féminismes\nNacira Guénif-Souilamas est invitée par @belleville_autogeree à l’occasion de la réédition de son texte sous le titre Wesh ! Le garçon arabe, vingt ans plus tard, enrichi d’une vingtaine de contributions.\n\nRendez-vous le vendredi 18 décembre à 16h\n60 Boulevard de la Villette\nOUVERT À TOUS\n\nVingt ans après la publication de l’ouvrage Les Féministes et le Garçon arabe, cette rencontre sera l’occasion d’interroger la persistance des imaginaires coloniaux dans les représentations contemporaines, l’articulation entre discriminations raciales et rapports de genre, ainsi que l’évolution des discours féministes et leur instrumentalisation à des fins d’exclusion.\n\nNous nous questionnerons notamment sur :\n- La construction de la figure du « garçon arabe » et sa filiation avec les représentations coloniales.\n- La persistance des stéréotypes raciaux et genrés dans la société française contemporaine.\n- L’instrumentalisation des luttes féministes pour légitimer certaines formes de discrimination et d’exclusion.\n- La construction des identités masculines et féminines postcoloniales et les assignations qui en découlent.\n\nNacira Guénif-Souilamas est sociologue et anthropologue. Ses recherches portent notamment sur l’articulation des rapports de genre et de race, les héritages postcoloniaux, les discriminations et les assignations identitaires."
     },
     {
       "titre": "Retrouver la mémoire, le centre d'identification de vincennes",
